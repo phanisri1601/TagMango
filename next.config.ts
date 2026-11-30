@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
 
+  // Editorial photography is served from Unsplash (free licence) through next/image. See src/lib/media.ts.
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+  },
+
   // Clean public addresses. The pages themselves still live under /web.
   async redirects() {
     return [
