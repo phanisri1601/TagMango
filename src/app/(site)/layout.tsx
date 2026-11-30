@@ -8,7 +8,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="theme-brand min-h-screen text-[#141413]">
       <Navbar light />
-      <main className="pt-20">{children}</main>
+      <main id="main" className="pt-[72px]">{children}</main>
       <Footer />
     </div>
   );
