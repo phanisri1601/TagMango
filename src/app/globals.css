@@ -304,3 +304,32 @@ body {
 .theme-brand .on-dark .bg-mango { background: #f4f2ed; color: #141413 !important; box-shadow: none; }
 .theme-brand .bg-mango { box-shadow: none; }
 .theme-brand [data-lottie], .theme-brand .lottie-box { filter: grayscale(1); }
+
+/* ---------- Home page motion ---------- */
+@keyframes line-up { from { transform: translateY(110%); } to { transform: none; } }
+.animate-line-up { animation: line-up 1.1s var(--ease-out-expo) both; animation-delay: var(--delay, 0s); }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.animate-orbit { animation: orbit 12s linear infinite; }
+.animate-orbit-slow { animation: orbit 70s linear infinite; }
+.animate-orbit-slow-reverse { animation: orbit 70s linear infinite reverse; }
+/* five lines share 15 seconds: each is visible for its own 3-second slot */
+@keyframes cycle { 0% { opacity: 0; transform: translateY(14px); } 4%, 17% { opacity: 1; transform: none; } 21%, 100% { opacity: 0; transform: translateY(-14px); } }
+.animate-cycle { opacity: 0; animation: cycle 15s var(--ease-out-expo) infinite; animation-delay: var(--delay, 0s); }
+@keyframes draw-path { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.animate-draw { stroke-dasharray: 1; animation: draw-path 2.4s var(--ease-out-expo) 0.9s both; }
+@keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.animate-marquee-reverse { animation: marquee-reverse 46s linear infinite; }
+@keyframes scroll-cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.animate-scroll-cue { animation: scroll-cue 1.8s ease-in-out infinite; }
+@keyframes fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+[data-inview="pending"] .animate-fill { transform: scaleX(0); }
+[data-inview="play"] .animate-fill { transform-origin: left; animation: fill-x 1.6s var(--ease-out-expo) both; animation-delay: calc(var(--delay, 0s) + 0.35s); }
+@keyframes ripple { 0% { transform: scale(0.25); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.animate-ripple { animation: ripple 8s linear infinite both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-line-up, .animate-orbit, .animate-orbit-slow, .animate-orbit-slow-reverse, .animate-cycle, .animate-draw, .animate-marquee-reverse, .animate-scroll-cue, .animate-ripple,
+  [data-inview] .animate-fill { animation: none !important; transform: none !important; }
+  .animate-draw { stroke-dasharray: none; }
+  .animate-cycle:first-of-type { opacity: 1; }
+}

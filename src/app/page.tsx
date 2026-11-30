@@ -1,31 +1,31 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Funnel from "@/components/Funnel";
-import MeetHer from "@/components/MeetHer";
-import PatternDemo from "@/components/PatternDemo";
-import ProductTabs from "@/components/ProductTabs";
-import DropOff from "@/components/DropOff";
-import OnePlace from "@/components/OnePlace";
-import Weeks from "@/components/Weeks";
-import Automation from "@/components/Automation";
-import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
+import MeetHer from "@/components/MeetHer";
+import Hero from "@/components/Hero";
+import Marquee from "@/components/home/Marquee";
+import Mirror from "@/components/home/Mirror";
+import Method from "@/components/home/Method";
+import SixWeeks from "@/components/home/SixWeeks";
+import Included from "@/components/home/Included";
+import Start from "@/components/home/Start";
+import Questions from "@/components/home/Questions";
+import { TopProgress } from "@/components/home/motion";
 
 export default function Home() {
   return (
     <div className="theme-brand">
+      <TopProgress />
       <Navbar />
       <main>
         <Hero />
+        <Marquee />
         <MeetHer />
-        <Funnel />
-        <PatternDemo />
-        <ProductTabs />
-        <DropOff />
-        <OnePlace />
-        <Weeks />
-        <Automation />
-        <Faq />
+        <Mirror />
+        <Method />
+        <SixWeeks />
+        <Included />
+        <Start />
+        <Questions />
         <Footer />
       </main>
     </div>

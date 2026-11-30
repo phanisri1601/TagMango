@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Arrow, GhostButton } from "./ui";
-import SplitHeading from "./SplitHeading";
 import Reveal from "./Reveal";
+import { Logo } from "./ui";
 import { BRAND } from "@/lib/brand";
+import { accent, eyebrow } from "./home/type";
 
 const links = [
   ["About", "/about"],
@@ -16,117 +16,39 @@ const links = [
   ["Creator login", "/login"],
 ];
 
-const C = "/tagmango/cta";
-const FADE_X = "linear-gradient(90deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%)";
-const FADE_Y = "linear-gradient(#000 0%, #000 28%, rgba(0,0,0,0.55) 46%, rgba(0,0,0,0.22) 60%, rgba(0,0,0,0.06) 72%, transparent 82%)";
+const legal = [["Contact", "/contact"], ["Press and media", "/press"], ["Privacy Policy", "/privacy"], ["Terms of Use", "/terms"], ["Refund Policy", "/refund-policy"]];
 
-/** 11 portrait strips (152×690) that scroll forever; neighbours move in opposite directions (~16px/s, as on tagmango.com). */
-function PhotoWall() {
-  return (
-    <>
-      <div className="pointer-events-none absolute inset-x-0 top-0 hidden overflow-hidden md:block" style={{ height: 781, maskImage: FADE_Y, WebkitMaskImage: FADE_Y }}>
-        <div className="absolute bottom-[2px] left-1/2 top-0 w-[max(1448px,100%)] -translate-x-1/2 overflow-hidden" style={{ maskImage: FADE_X, WebkitMaskImage: FADE_X }}>
-          <div className="absolute left-1/2 top-0 h-full w-[1772px] -translate-x-1/2">
-            {Array.from({ length: 11 }, (_, i) => (
-              <div key={i} className="absolute top-0 h-full w-[152px] overflow-hidden" style={{ left: i * 162 }}>
-                <div className={i % 2 ? "photo-wall-up" : "photo-wall-down"}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${C}/strip-${i}-v3.webp`} alt="" loading="lazy" className="block h-[690px] w-[152px]" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${C}/strip-${i}-v3.webp`} alt="" loading="lazy" className="block h-[690px] w-[152px]" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      {/* Mobile: two strips */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex h-[calc(100vw*360/390)] justify-center gap-2 overflow-hidden md:hidden" style={{ maskImage: FADE_Y, WebkitMaskImage: FADE_Y }}>
-        {["strip-m3-v1", "strip-m5-v1"].map((m, i) => (
-          <div key={m} className="w-[46%] overflow-hidden">
-            <div className={i ? "photo-wall-up" : "photo-wall-down"}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${C}/${m}.webp`} alt="" className="block w-full" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${C}/${m}.webp`} alt="" className="block w-full" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </>
-  );
-}
-
-const socials = [
-  "M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L6 22H2.9l7.5-8.6L2.5 2h6.6l4.5 6.6L18.9 2Z",
-  "M14 8V6c0-.9.6-1 1-1h3V1h-4c-4 0-5 3-5 5v2H6v4h3v11h5V12h3.5l.5-4Z",
-  "M12 7a5 5 0 1 0 5 5 5 5 0 0 0-5-5Zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3Zm5-9.5a1.2 1.2 0 1 0 1.2 1.2A1.2 1.2 0 0 0 17 5.5ZM16 2H8a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V8a6 6 0 0 0-6-6Z",
-  "M4 9h4v12H4Zm2-6a2 2 0 1 1-2 2 2 2 0 0 1 2-2Zm4 6h4v2c.6-1 2-2.3 4-2.3 4 0 4.5 2.6 4.5 6V21h-4v-5.3c0-1.3 0-3-1.8-3S15 14 15 15.6V21h-4Z",
-  "M23 7.2a3 3 0 0 0-2-2.1C19.2 4.6 12 4.6 12 4.6s-7.2 0-9 .5a3 3 0 0 0-2 2.1A31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2 2.1c1.8.5 9 .5 9 .5s7.2 0 9-.5a3 3 0 0 0 2-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l6 3Z",
-];
-
+/** Closing call to action and site links, shared by the home page and the public pages. */
 export default function Footer() {
   return (
-    <section className="relative bg-white px-2 pb-2">
-      <div className="on-dark relative overflow-hidden rounded-[32px] bg-ink text-white">
-        <PhotoWall />
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-[620px] hidden -translate-x-1/2 select-none font-display text-[min(11vw,170px)] font-bold leading-none tracking-tighter text-white/[0.07] md:block md:max-lg:top-[640px] lg:top-[570px]">{BRAND}</div>
-
-        <div className="relative mx-auto grid max-w-[1280px] gap-10 px-6 pt-[calc(100vw*360/390)] md:grid-cols-2 md:items-end md:px-10 md:pt-[390px] lg:px-20">
-          <div>
-            <SplitHeading
-              className="!justify-start font-display text-[34px] font-bold leading-[1.1] tracking-tight max-md:!justify-center md:text-[52px]"
-              segments={[{ text: "Launch or scale.", br: true }, { text: "We made both", br: true }, { text: "stupid" }, { text: "simple.", gradient: true }]}
-            />
-            <Reveal delay={0.4}>
-              <p className="mt-4 text-white/80">Every follow-up runs by itself. You step in where it matters.</p>
-            </Reveal>
-          </div>
-          <Reveal delay={0.5} className="flex flex-col gap-3 md:max-w-sm md:justify-self-end">
-            <Link
-              href="/signup"
-              className="bg-mango inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 font-semibold text-white"
-            >
-              Get Started <Arrow />
-            </Link>
-            <GhostButton>Book a Demo</GhostButton>
-            <p className="text-center text-[11px] uppercase tracking-wider text-white/40">
-              Thirty minutes. Walk out with a plan for your first launch, or your next one.
-            </p>
-          </Reveal>
+    <section className="relative bg-[#f4f2ed] px-2 pb-2 pt-2">
+      <div className="on-dark relative overflow-hidden rounded-[32px] bg-[#141413] text-white">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2">
+          {[0, 1, 2, 3].map((i) => <span key={i} className="animate-ripple absolute inset-0 rounded-full border border-white/15" style={{ animationDelay: `${i * 2}s` }} />)}
         </div>
-
-        <div aria-hidden className="pointer-events-none mx-auto mt-10 block select-none text-center font-display text-[13vw] font-bold leading-none tracking-tighter text-white/[0.07] md:hidden">{BRAND}</div>
-        <div className="hidden h-[calc(23px+(100vw-48px)*0.2)] md:block lg:h-[240px]" />
-
-        <div className="relative mx-auto grid max-w-[1280px] gap-10 px-6 pb-10 md:grid-cols-[1.2fr_2fr] md:px-10 lg:px-20">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/70">{BRAND}</p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/50">A coaching growth platform: lead capture, masterclass, discovery calls, payments, learning portal and automated follow-ups. Add your business address here.</p>
+        <Reveal className="relative mx-auto max-w-3xl px-6 pb-20 pt-24 text-center md:pb-28 md:pt-32">
+          <p className={`text-white/55 ${eyebrow}`}>The next move is yours</p>
+          <h2 className="mt-5 font-display text-[clamp(40px,7vw,86px)] font-bold leading-[1.02] tracking-[-0.025em]">Change what <span className={`block ${accent}`}>happens next.</span></h2>
+          <p className="mx-auto mt-6 max-w-md text-[17px] leading-relaxed text-white/65">Begin with the free Pattern Check. It takes about five minutes.</p>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/pattern-check" className="rounded-full bg-[#f4f2ed] px-8 py-4 text-[15px] font-semibold text-[#141413] transition hover:bg-white">Take the free Pattern Check</Link>
+            <Link href="/apply" className="rounded-full border border-white/20 px-8 py-4 text-[15px] font-semibold transition hover:border-white">Apply to the programme</Link>
           </div>
-          <div className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-            {links.map(([l, h]) => (
-              <a key={l} href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="text-white/80 transition hover:text-white">
-                {l}
-              </a>
-            ))}
+        </Reveal>
+
+        <div className="relative mx-auto grid max-w-[1180px] gap-10 border-t border-white/10 px-6 py-12 md:grid-cols-[1.1fr_2fr] md:px-10">
+          <div>
+            <Logo className="-ml-3" imageClassName="w-[190px]" src="/NR%20-%20Logo%20(2)-Photoroom.png" />
+            <p className="mt-1 max-w-xs text-[14px] leading-relaxed text-white/55">Transformational identity mentoring for capable people ready to respond differently.</p>
+          </div>
+          <div className="grid grid-cols-2 content-start gap-4 text-[14px] sm:grid-cols-3">
+            {links.map(([l, h]) => <Link key={l} href={h} className="w-fit text-white/75 transition hover:translate-x-1 hover:text-white">{l}</Link>)}
           </div>
         </div>
 
-        <div className="relative mx-auto flex max-w-[1280px] flex-col gap-6 border-t border-white/10 px-6 py-8 md:flex-row md:items-center md:justify-between md:px-10 lg:px-20">
-          <div className="flex gap-2">
-            {socials.map((d, i) => (
-              <a key={i} href="#" aria-label="Social link" className="grid h-9 w-9 place-items-center rounded-full bg-white/10 hover:bg-white/20">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d={d} /></svg>
-              </a>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/50">
-            {[["Contact", "/contact"], ["Press and media", "/press"], ["Privacy Policy", "/privacy"], ["Terms of Use", "/terms"], ["Refund Policy", "/refund-policy"]].map(([l, h]) => (
-              <Link key={l} href={h} className="hover:text-white">{l}</Link>
-            ))}
-          </div>
-          <p className="text-xs text-white/40">{BRAND} © {new Date().getFullYear()}. All rights reserved.</p>
+        <div className="relative mx-auto flex max-w-[1180px] flex-col gap-4 border-t border-white/10 px-6 py-7 text-[12.5px] text-white/45 md:flex-row md:items-center md:justify-between md:px-10">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">{legal.map(([l, h]) => <Link key={l} href={h} className="hover:text-white">{l}</Link>)}</div>
+          <p>{BRAND} © {new Date().getFullYear()}. All rights reserved.</p>
         </div>
       </div>
     </section>

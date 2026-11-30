@@ -36,7 +36,7 @@ export default function Hero() {
           ))}
         </div>
         {/* Orange glow band along the bottom edge */}
-        <div className="recolor absolute inset-x-0 bottom-0 hidden h-[186px] bg-[length:1360px_186px] bg-bottom bg-no-repeat md:block" style={{ backgroundImage: `url(${A}/hero/glow-band-v2.webp)` }} />
+        <div className="recolor absolute inset-x-0 bottom-0 hidden h-[186px] bg-[length:100%_186px] bg-bottom bg-no-repeat md:block" style={{ backgroundImage: `url(${A}/hero/glow-band-v2.webp)` }} />
         <div className="recolor absolute inset-x-0 bottom-0 aspect-[390/110] bg-cover bg-bottom md:hidden" style={{ backgroundImage: `url(${A}/hero/glow-band-mobile.webp)` }} />
       </div>
 
