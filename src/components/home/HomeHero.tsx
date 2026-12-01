@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { Award, Button, Check, Em, Play, Video, cx } from "./primitives";
-import { InView, Magnetic, Words } from "./motion";
+import { InView, Magnetic, Words, usePointerVars } from "./motion";
 import { idx } from "./stagger";
 import { MENTOR, START_HREF } from "@/lib/home/content";
 
@@ -12,9 +12,15 @@ const HIGHLIGHTS = [
   { k: "Verified", v: "certificate on completion" },
 ];
 
+const PERKS = [
+  { icon: Video, t: "Live classes" },
+  { icon: Check, t: "Progress" },
+  { icon: Award, t: "Certificate" },
+];
+
 const STRIP = [...MENTOR.institutions, "6-week programmes", "Live classes & replays", "Written feedback", "Verifiable certificates"];
 
-/** Floating layers move at different depths as the pointer crosses the hero. */
+/** Background layers move at different depths as the pointer crosses the hero. */
 function useDepth() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -54,7 +60,39 @@ function useDepth() {
   return ref;
 }
 
-/** Hero: editorial split. Copy left, mentor photography with product-preview cards right. */
+/** The square portrait: a curtain lifts, the photo settles, the frames slide out behind it, and it leans towards the pointer. */
+function Portrait() {
+  const tilt = usePointerVars<HTMLDivElement>(5);
+  return (
+    <div ref={tilt} className="relative mx-3 transition-transform duration-500 ease-out [transform-style:preserve-3d] sm:mx-0">
+      {/* solid square sliding out to the bottom right, then drifting */}
+      <div aria-hidden data-depth="-16" className="absolute inset-0 transition-[translate] duration-700 ease-out">
+        <div className="hp-block h-full w-full rounded-[24px] bg-mist" />
+      </div>
+      {/* hairline square that draws itself at the top left */}
+      <div aria-hidden data-depth="12" className="absolute inset-0 transition-[translate] duration-700 ease-out">
+        <svg className="hp-outline h-full w-full overflow-visible">
+          <rect className="hp-trace" x="0" y="0" width="100%" height="100%" rx="24" pathLength={1} fill="none" stroke="#141413" strokeOpacity="0.35" />
+        </svg>
+      </div>
+
+      <div className="hp-card relative aspect-square w-full overflow-hidden rounded-[24px] bg-dark ds-shadow-lg">
+        <div className="hp-breathe absolute inset-0">
+          <Image src={MENTOR.photo} alt={`${MENTOR.name}, ${MENTOR.role}`} fill priority sizes="(min-width: 1024px) 520px, (min-width: 640px) 520px, 100vw" className="hp-zoom object-cover object-[50%_8%]" />
+        </div>
+        <span aria-hidden className="hp-curtain absolute inset-0 bg-ink" />
+        <span aria-hidden className="hp-curtain hp-curtain-2 absolute inset-0 bg-mist" />
+        <span aria-hidden className="hp-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+      </div>
+
+      {/* corner marks that close in around the photo */}
+      <span aria-hidden className="hp-corner hp-corner-tr absolute -right-5 -top-5 h-12 w-12 rounded-tr-[18px] border-r-2 border-t-2 border-ink" />
+      <span aria-hidden className="hp-corner hp-corner-bl absolute -bottom-5 -left-5 h-12 w-12 rounded-bl-[18px] border-b-2 border-l-2 border-ink" />
+    </div>
+  );
+}
+
+/** Hero: editorial split. Copy left, mentor portrait right with what learners get listed underneath. */
 export default function HomeHero({ programme }: { programme: string }) {
   const stage = useDepth();
   return (
@@ -66,7 +104,7 @@ export default function HomeHero({ programme }: { programme: string }) {
         <span className="m-spin-slow absolute inset-0 [animation-duration:24s]"><span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink/70" /></span>
       </div>
 
-      <div className="ds-container relative grid items-center gap-14 pb-20 pt-10 sm:pb-16 sm:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-16 xl:gap-16">
+      <div className="ds-container relative grid items-center gap-14 pb-20 pt-10 sm:pb-16 sm:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-14 lg:pt-9 xl:gap-16">
         <InView className="lg:col-span-6" threshold={0}>
           <p className="m-blur inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-white/70 py-1.5 pl-1.5 pr-4 text-[13px] font-medium text-graphite backdrop-blur">
             <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">Featured</span>
@@ -109,63 +147,26 @@ export default function HomeHero({ programme }: { programme: string }) {
           </dl>
         </InView>
 
-        {/* Visual */}
-        <InView className="relative mx-auto w-full max-w-[520px] lg:col-span-6 lg:max-w-none" threshold={0} base={200}>
-          <div data-depth="12" className="m-scale relative ml-auto aspect-[4/4.6] w-[86%] overflow-hidden rounded-[24px] bg-dark ds-shadow-lg transition-[translate] duration-700 ease-out sm:w-[80%] lg:w-[84%]">
-            <Image src={MENTOR.photo} alt={`${MENTOR.name}, ${MENTOR.role}`} fill priority sizes="(min-width: 1024px) 45vw, (min-width: 640px) 70vw, 86vw" className="m-kenburns object-cover object-[50%_20%]" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 hidden text-white lg:block">
-              <p className="text-[15px] font-semibold">{MENTOR.name}</p>
-              <p className="text-[13px] text-white/70">{MENTOR.role}</p>
-            </div>
-          </div>
+        {/* Visual: the portrait stands alone; everything else sits underneath it, never on top of her */}
+        <InView className="relative mx-auto w-full max-w-[520px] lg:col-span-6 lg:mr-0 lg:max-w-[clamp(400px,calc(100svh-262px),520px)]" threshold={0} base={200}>
+          <figure>
+            <Portrait />
 
-          {/* Product preview: learner portal progress */}
-          <div data-depth="-26" className="absolute -bottom-8 left-0 transition-[translate] duration-500 ease-out sm:bottom-auto sm:top-[12%]" style={{ ["--m-base" as string]: "700ms" }}>
-            <div className="m-left">
-              <div className="m-float w-[210px] rounded-2xl border border-line bg-white p-4 ds-shadow-lg sm:w-[260px] sm:p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-graphite">Learner portal</p>
-                <p className="mt-2 text-[15px] font-semibold text-ink">Your progress</p>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-mist">
-                  <div className="ds-progress-fill h-full w-1/2 rounded-full bg-ink" />
-                </div>
-                <ul className="mt-4 space-y-2 text-[13px] text-graphite">
-                  {["Lesson completed", "Assignment submitted", "Feedback received"].map((t, i) => (
-                    <li key={t} className="m-up flex items-center gap-2" style={{ ["--i" as string]: i, ["--m-base" as string]: "1100ms", ["--m-step" as string]: "160ms" }}>
-                      <span className="grid h-5 w-5 place-items-center rounded-full bg-ink text-white"><Check className="h-3 w-3" /></span>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+            <figcaption className="relative mt-8 overflow-hidden rounded-[20px] border border-line bg-white ds-shadow" style={{ ["--m-base" as string]: "700ms" }}>
+              <div className="m-up flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-2.5" style={idx(0)}>
+                <p className="font-display text-[17px] font-bold tracking-tight text-ink">{MENTOR.name}</p>
+                <p className="text-[12.5px] text-graphite">{MENTOR.role}</p>
               </div>
-            </div>
-          </div>
-
-          {/* Live class card */}
-          <div data-depth="-40" className="absolute -bottom-6 right-[-8px] hidden transition-[translate] duration-500 ease-out sm:block lg:bottom-[14%] lg:right-[-24px]" style={{ ["--m-base" as string]: "900ms" }}>
-            <div className="m-right">
-              <div className="m-float flex w-[290px] items-center gap-3 rounded-2xl border border-line bg-white p-3.5 ds-shadow-lg" style={{ ["--float-d" as string]: "-2.5s" }}>
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink text-white"><Video className="h-5 w-5" /></span>
-                <div className="min-w-0">
-                  <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
-                    <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40" /><span className="relative inline-flex h-2 w-2 rounded-full bg-ink" /></span>
-                    Live class
-                  </p>
-                  <p className="text-[12.5px] text-graphite">Join from your portal · replay after</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Certificate chip */}
-          <div data-depth="-18" className="absolute bottom-[22%] left-[2%] hidden transition-[translate] duration-500 ease-out sm:block lg:hidden xl:block" style={{ ["--m-base" as string]: "1100ms" }}>
-            <div className="m-scale">
-              <div className="m-float flex items-center gap-2.5 rounded-full border border-line bg-white py-2 pl-2 pr-4 ds-shadow" style={{ ["--float-d" as string]: "-1.2s" }}>
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-paper text-ink"><Award className="h-4 w-4" /></span>
-                <span className="text-[13px] font-semibold text-ink">Certificate, verifiable online</span>
-              </div>
-            </div>
-          </div>
+              <ul className="grid divide-y divide-line border-t border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {PERKS.map((p, i) => (
+                  <li key={p.t} className="m-up flex items-center gap-2.5 px-5 py-2.5 sm:justify-center sm:px-3" style={idx(i + 1)}>
+                    <span className="hp-pop grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink text-white" style={idx(i)}><p.icon className="h-4 w-4" /></span>
+                    <span className="text-[13px] font-semibold leading-tight text-ink">{p.t}</span>
+                  </li>
+                ))}
+              </ul>
+            </figcaption>
+          </figure>
         </InView>
       </div>
 

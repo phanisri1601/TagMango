@@ -25,6 +25,8 @@ export const MENTOR = {
   name: "Nitienaa Rao",
   role: "Transformational Identity Mentor",
   photo: "/nitienaa-rao.webp",
+  /** Colour portrait (arms crossed) used in the home page hero. */
+  heroPhoto: "/nitienaa-rao-portrait.jpg",
   institutions: ["Harvard", "IIM Bangalore", "Symbiosis"],
   facts: [
     { value: "20+", label: "Years in brand and communications" },

@@ -1,0 +1,183 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useMemo, useRef, useState } from "react";
+import Icon from "./icon";
+import { InView } from "./motion";
+import { ArrowRight, ArrowUpRight, Em, TextLink, cx } from "./primitives";
+import { CATEGORY_LIST, categoryOf, coursesIn, type Course } from "@/lib/courses/catalog";
+import { photo } from "@/lib/media";
+
+/** Courses standing on the shelf at once; the rest sit behind the last "more" spine. */
+const SHELF = 5;
+const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function Cover({ c, className }: { c: Course; className: string }) {
+  // a creator's own cover can live behind our file API, so it is served as it is
+  // eslint-disable-next-line @next/next/no-img-element
+  if (c.imageUrl) return <img src={c.imageUrl} alt="" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", className)} />;
+  return <Image src={photo(c.image).src} alt="" fill sizes="(min-width: 1024px) 480px, 100vw" className={cx("object-cover", className)} />;
+}
+
+/** One course on the shelf: a narrow spine until opened, then a spread with the details and its picture. */
+function Volume({ c, n, open, onOpen, onHover, onDone }: { c: Course; n: number; open: boolean; onOpen: () => void; onHover: () => void; onDone: () => void }) {
+  const cat = categoryOf(c.category);
+  const flag = c.sample ? "Sample" : c.free ? "Free" : c.isNew ? "New" : "Programme";
+  const cta = c.sample ? "View sample details" : c.free ? "Start free" : "View course";
+  return (
+    <li
+      onPointerEnter={(e) => e.pointerType === "mouse" && onHover()}
+      className={cx("cd-volume relative min-w-0 overflow-hidden rounded-[22px] bg-ink text-white transition-[flex-grow,height] duration-700 motion-reduce:transition-none lg:h-full lg:basis-0", EASE, open ? "h-[600px] sm:h-[620px] lg:grow-[8]" : "h-[84px] lg:grow")}
+    >
+      {/* picture: fills the spine, then moves aside so nothing is written over it */}
+      <div aria-hidden className={cx("absolute right-0 top-0 overflow-hidden transition-[width,height,left] duration-700 motion-reduce:transition-none", EASE, open ? "h-[240px] w-full lg:h-full lg:w-[42%]" : "h-full w-full")}>
+        <Cover c={c} className={cx("object-[50%_18%] transition-[filter,transform] duration-1000", EASE, open ? "scale-100 grayscale-[0.25]" : "scale-110 grayscale brightness-[0.55]")} />
+        <span className={cx("absolute inset-0 bg-gradient-to-t from-ink to-transparent transition-opacity duration-700 lg:bg-gradient-to-r", open ? "opacity-100 lg:via-transparent" : "opacity-60 lg:opacity-30")} />
+      </div>
+
+      {/* spine */}
+      <div className={cx("pointer-events-none absolute inset-0 flex items-center gap-4 px-5 transition-opacity duration-300 lg:flex-col lg:justify-between lg:px-0 lg:py-6", open ? "opacity-0" : "opacity-100 delay-200")}>
+        <span className="font-serif text-[26px] font-medium italic leading-none">{pad(n)}</span>
+        <span className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-tight lg:flex-none lg:rotate-180 lg:max-h-[360px] lg:[writing-mode:vertical-rl]">{c.title}</span>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/40"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M12 5v14M5 12h14" /></svg></span>
+      </div>
+      {!open && <button type="button" onClick={onOpen} onFocus={onOpen} aria-expanded={false} aria-label={`Open ${c.title}`} className="absolute inset-0 z-[2] cursor-pointer" />}
+
+      {/* the spread */}
+      <div inert={!open} className={cx("absolute inset-x-0 bottom-0 top-[240px] z-[1] flex flex-col p-6 sm:p-8 lg:right-auto lg:top-0 lg:w-[calc(58%+16px)] lg:min-w-[330px] xl:p-10", open ? "opacity-100" : "pointer-events-none opacity-0")}>
+        <div className={cx("cd-line flex flex-wrap items-center gap-2.5", open && "cd-in")} style={{ ["--cd" as string]: "0.2s" }}>
+          <span className="rounded-full bg-paper px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-ink">{flag}</span>
+          <span className="flex items-center gap-1.5 text-[13px] text-white/65"><Icon name={cat.icon} className="h-4 w-4" />{cat.title}</span>
+        </div>
+        <h3 className={cx("cd-line mt-4 font-display text-[27px] font-bold leading-[1.1] tracking-[-0.025em] lg:mt-6 xl:text-[38px]", open && "cd-in")} style={{ ["--cd" as string]: "0.28s" }}>{c.title}</h3>
+        <p className={cx("cd-line mt-3 line-clamp-3 lg:line-clamp-4 text-[14.5px] leading-relaxed text-white/70 xl:text-[16px]", open && "cd-in")} style={{ ["--cd" as string]: "0.36s" }}>{c.desc}</p>
+
+        {c.outcomes && (
+          <ul className={cx("cd-line mt-5 hidden space-y-2 lg:block", open && "cd-in")} style={{ ["--cd" as string]: "0.44s" }}>
+            {c.outcomes.slice(0, 3).map((o) => (
+              <li key={o} className="flex items-start gap-2.5 text-[14px] text-white/85">
+                <svg viewBox="0 0 24 24" className="mt-1 h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                {o}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-auto">
+          <dl className={cx("cd-line grid grid-cols-3 border-y border-white/15 py-3", open && "cd-in")} style={{ ["--cd" as string]: "0.5s" }}>
+            {[["Format", c.format], ["Length", c.duration || "Self-paced"], ["Level", c.level]].map(([k, v], i) => (
+              <div key={k} className={cx("min-w-0 pr-2", i > 0 && "border-l border-white/15 pl-3 sm:pl-4")}>
+                <dt className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/45">{k}</dt>
+                <dd className="mt-1 truncate text-[13.5px] font-semibold xl:text-[14.5px]">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className={cx("cd-line mt-5 flex flex-wrap items-center gap-x-5 gap-y-3", open && "cd-in")} style={{ ["--cd" as string]: "0.58s" }}>
+            <Link href={c.href} className="group/cta inline-flex items-center gap-3 rounded-full bg-paper py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-ink transition-colors hover:bg-white">
+              {cta}
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover/cta:rotate-45"><ArrowUpRight className="h-4 w-4" /></span>
+            </Link>
+            <span className="text-[13px] text-white/55">{c.instructor ? `With ${c.instructor}` : "Instructor to be confirmed"}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* reading time: moves to the next course when it fills */}
+      {open && <span aria-hidden onAnimationEnd={onDone} className="cd-progress absolute left-0 top-0 z-[3] h-[3px] w-full origin-left bg-paper" />}
+    </li>
+  );
+}
+
+/**
+ * Homepage course discovery as a shelf: each course is a spine that opens into a spread. Featured / New / Free
+ * filters sit above, the subject index below. It turns the page by itself until a visitor takes over.
+ */
+export default function CourseDiscovery({ courses }: { courses: Course[] }) {
+  const tabs = useMemo(() => {
+    const t: { key: string; label: string; list: Course[] }[] = [
+      { key: "featured", label: "Featured", list: [...courses.filter((c) => c.featured), ...courses.filter((c) => !c.featured)] },
+      { key: "new", label: "New", list: courses.filter((c) => c.isNew) },
+      { key: "free", label: "Free to start", list: courses.filter((c) => c.free) },
+    ];
+    return t.filter((x) => x.list.length);
+  }, [courses]);
+  const [tab, setTab] = useState(tabs[0]?.key);
+  const [active, setActive] = useState(0);
+  const locked = useRef(0);
+  const list = (tabs.find((t) => t.key === tab) || tabs[0])?.list || [];
+  const shelf = list.slice(0, SHELF);
+  const more = list.length - shelf.length;
+
+  // ignore hovers while the shelf is still sliding, so spines passing under the pointer do not open
+  const hover = (i: number) => {
+    // hover opens only the side-by-side shelf; stacked on narrow screens it opens on tap
+    if (i === active || Date.now() < locked.current || !window.matchMedia("(min-width: 1024px)").matches) return;
+    locked.current = Date.now() + 600;
+    setActive(i);
+  };
+
+  return (
+    <section id="courses" aria-labelledby="courses-title" className="ds-section bg-paper">
+      <div className="ds-container">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-graphite"><span aria-hidden className="h-px w-10 bg-ink" />Course discovery</p>
+            <h2 id="courses-title" className="mt-5 font-display text-[36px] font-bold leading-[1.06] tracking-[-0.03em] text-ink sm:text-[50px]">Start with a course built to <Em className="text-graphite">change how you work</Em></h2>
+            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-graphite">Expert-led programmes, live sessions and free ways in. Open one to look inside.</p>
+          </div>
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <div role="tablist" aria-label="Course lists" className="flex max-w-full gap-6 overflow-x-auto border-b border-line-strong">
+              {tabs.map((t) => (
+                <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => { setTab(t.key); setActive(0); }} className={cx("relative whitespace-nowrap pb-3 text-[15px] font-semibold transition-colors", tab === t.key ? "text-ink" : "text-graphite hover:text-ink")}>
+                  {t.label}<sup className="ml-1 text-[11px] font-semibold">{pad(t.list.length)}</sup>
+                  <span aria-hidden className={cx("absolute inset-x-0 -bottom-px h-[2px] origin-left bg-ink transition-transform duration-500", EASE, tab === t.key ? "scale-x-100" : "scale-x-0")} />
+                </button>
+              ))}
+            </div>
+            <TextLink href="/courses">Explore all courses</TextLink>
+          </div>
+        </div>
+
+        <InView key={tab} threshold={0.15} step={70} className="cd-shelf mt-10 lg:mt-14">
+          <ol className="flex flex-col gap-2.5 lg:h-[580px] lg:flex-row lg:gap-3">
+            {shelf.map((c, i) => (
+              <Volume key={c.slug} c={c} n={i + 1} open={i === active} onOpen={() => setActive(i)} onHover={() => hover(i)} onDone={() => setActive((i + 1) % shelf.length)} />
+            ))}
+            {more > 0 && (
+              <li className="min-w-0 lg:grow lg:basis-0">
+                <Link href="/courses" className="group flex h-[84px] items-center justify-between gap-4 rounded-[22px] border border-dashed border-ink/40 px-5 text-ink transition-colors hover:border-solid hover:bg-ink hover:text-white lg:h-full lg:flex-col lg:px-0 lg:py-6">
+                  <span className="font-serif text-[26px] font-medium italic leading-none">+{more}</span>
+                  <span className="text-[15px] font-semibold lg:rotate-180 lg:[writing-mode:vertical-rl]">More courses</span>
+                  <span className="grid h-9 w-9 place-items-center rounded-full border border-current"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+                </Link>
+              </li>
+            )}
+          </ol>
+        </InView>
+
+        {/* subject index */}
+        <div className="mt-14">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-graphite">Browse the index</p>
+          <ul className="mt-4 grid border-t border-ink/25 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-4">
+            {CATEGORY_LIST.map((c) => {
+              const n = coursesIn(c.key, courses).length;
+              return (
+                <li key={c.key} className="border-b border-ink/25">
+                  <Link href={`/courses?category=${c.key}#all`} className="group flex items-center gap-3 py-4 text-ink">
+                    <Icon name={c.icon} className="h-[18px] w-[18px] shrink-0" />
+                    <span className="min-w-0 flex-1 truncate text-[14.5px] font-semibold transition-transform duration-300 group-hover:translate-x-1">{c.title}</span>
+                    <span className="font-serif text-[17px] italic text-graphite">{pad(n)}</span>
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="border-b border-ink/25">
+              <Link href="/courses" className="group flex items-center justify-between py-4 text-[14.5px] font-semibold text-ink">All courses<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

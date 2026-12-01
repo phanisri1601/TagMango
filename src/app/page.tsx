@@ -12,6 +12,7 @@ import PlatformFeatures from "@/components/home/PlatformFeatures";
 import Stories from "@/components/home/Stories";
 import Stats from "@/components/home/Stats";
 import FinalCta from "@/components/home/FinalCta";
+import Preview from "@/components/home/Preview";
 import { ScrollProgress } from "@/components/home/motion";
 import { homeData } from "@/lib/home/data";
 import { allCourses } from "@/lib/courses/data";
@@ -42,6 +43,7 @@ export default async function Home() {
         <Categories courses={catalog} />
         <WhyLearn />
         <Journey />
+        <Preview />
         <Paths />
         <Community />
         <PlatformFeatures />

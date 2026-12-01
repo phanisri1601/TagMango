@@ -1,160 +1,111 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, SectionHeader, cx } from "./primitives";
-import Photo from "./Photo";
-import { InView, Spot } from "./motion";
-import { idx } from "./stagger";
+import { useRef, useState } from "react";
+import { InView } from "./motion";
+import { ArrowUpRight, cx } from "./primitives";
 import { PATHS } from "@/lib/home/content";
+import { photo } from "@/lib/media";
+
+const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+// the path people can join today comes first, so it is the one open when the section appears
+const LIST = [...PATHS].sort((a, b) => Number(b.status === "open") - Number(a.status === "open"));
+
+/** Pill button whose label and arrow roll over on hover. */
+function Cta({ href, label, title, open }: { href: string; label: string; title: string; open: boolean }) {
+  return (
+    <Link href={href} aria-label={`${label}: ${title}`} className={cx("group/cta inline-flex h-14 shrink-0 items-center gap-2.5 rounded-full px-5 text-[16px] font-semibold transition-colors duration-500", open ? "bg-paper text-ink hover:bg-white" : "bg-ink text-white hover:bg-dark")}>
+      <span aria-hidden className="relative block h-[1.25em] overflow-hidden whitespace-nowrap leading-[1.25em]">
+        <span className={cx("block transition-transform duration-500 group-hover/cta:-translate-y-full", EASE)}>{label}</span>
+        <span className={cx("absolute inset-x-0 top-full block transition-transform duration-500 group-hover/cta:-translate-y-full", EASE)}>{label}</span>
+      </span>
+      <span aria-hidden className="relative block h-6 w-6 overflow-hidden">
+        <ArrowUpRight className={cx("absolute inset-1 h-4 w-4 transition-transform duration-500 group-hover/cta:-translate-y-6 group-hover/cta:translate-x-6", EASE)} />
+        <ArrowUpRight className={cx("absolute inset-1 h-4 w-4 -translate-x-6 translate-y-6 transition-transform duration-500 group-hover/cta:translate-x-0 group-hover/cta:translate-y-0", EASE)} />
+      </span>
+    </Link>
+  );
+}
 
 /**
- * Learning paths on a snap-scrolling track: cards sweep in from the right, drag with the mouse, tilt with a
- * spotlight on hover, and a scrubber under the track shows where you are.
+ * Learning paths as full-width numbered rows. One row is open at a time, showing the picture, what the path
+ * covers and its skills over a dark backdrop. Rows open on hover, tap or keyboard focus.
  */
 export default function Paths() {
-  const track = useRef<HTMLUListElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
-  const [pos, setPos] = useState({ p: 0, w: 0.3 });
-  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
-
-  const update = useCallback(() => {
-    const t = track.current;
-    if (!t) return;
-    setEdge({ start: t.scrollLeft < 8, end: t.scrollLeft + t.clientWidth >= t.scrollWidth - 8 });
-    const max = Math.max(1, t.scrollWidth - t.clientWidth);
-    setPos({ p: t.scrollLeft / max, w: Math.min(1, t.clientWidth / t.scrollWidth) });
-  }, []);
-  useEffect(() => {
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [update]);
-
-  const move = (dir: 1 | -1) => {
-    const t = track.current;
-    const card = t?.querySelector("li");
-    if (!t || !card) return;
-    t.scrollBy({ left: dir * (card.getBoundingClientRect().width + 24), behavior: "smooth" });
-  };
-
-  // drag to scroll with a mouse; touch keeps native scrolling
-  const onDown = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !track.current) return;
-    drag.current = { x: e.clientX, left: track.current.scrollLeft, moved: false };
-  };
-  const onMove = (e: React.PointerEvent) => {
-    const d = drag.current;
-    const t = track.current;
-    if (!d || !t) return;
-    const dx = e.clientX - d.x;
-    if (Math.abs(dx) > 5 && !d.moved) {
-      d.moved = true;
-      t.style.scrollSnapType = "none";
-      t.style.scrollBehavior = "auto";
-    }
-    if (d.moved) t.scrollLeft = d.left - dx;
-  };
-  const onUp = () => {
-    const t = track.current;
-    if (t && drag.current?.moved) {
-      t.style.scrollSnapType = "";
-      t.style.scrollBehavior = "";
-    }
-    // keep the flag one tick so the click that ends a drag does not follow the card link
-    setTimeout(() => (drag.current = null), 0);
-  };
-  const onClickCapture = (e: React.MouseEvent) => {
-    if (drag.current?.moved) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  };
-
-  const Arrow = ({ dir }: { dir: 1 | -1 }) => {
-    const disabled = dir === -1 ? edge.start : edge.end;
-    return (
-      <button
-        type="button"
-        onClick={() => move(dir)}
-        disabled={disabled}
-        aria-label={dir === -1 ? "Previous learning paths" : "Next learning paths"}
-        className="group grid h-12 w-12 place-items-center rounded-full border border-line-strong bg-white text-ink transition-all duration-300 hover:scale-110 hover:border-ink hover:bg-ink hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-35"
-      >
-        {dir === -1 ? <ChevronLeft className="h-5 w-5 transition-transform group-hover:-translate-x-0.5" /> : <ChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />}
-      </button>
-    );
+  const [active, setActive] = useState(0);
+  const locked = useRef(0);
+  // Only real pointer movement opens a row, and not while the last one is still moving,
+  // so rows sliding under a resting mouse do not set each other off.
+  const hover = (i: number, e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || i === active || Date.now() < locked.current) return;
+    locked.current = Date.now() + 650;
+    setActive(i);
   };
 
   return (
-    <section id="paths" aria-labelledby="paths-title" className="ds-section overflow-hidden bg-paper">
-      <div className="ds-container">
-        <SectionHeader
-          id="paths-title"
-          eyebrow="Popular learning paths"
-          title="Structured programmes with a clear destination"
-          description="Each path strings courses, practice and feedback into one journey. Register your interest in upcoming paths and we will tell you first when they open."
-          action={<div className="hidden gap-3 md:flex"><Arrow dir={-1} /><Arrow dir={1} /></div>}
-        />
-      </div>
-
-      <InView step={110} base={150} threshold={0.1}>
-        <ul
-          ref={track}
-          onScroll={update}
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerLeave={onUp}
-          onClickCapture={onClickCapture}
-          aria-label="Learning paths"
-          className="ds-track mt-12 flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth scroll-px-5 px-5 pb-6 pt-2 select-none active:cursor-grabbing sm:scroll-px-8 sm:px-8 lg:mt-16 xl:scroll-px-[max(40px,calc((100vw-1240px)/2+40px))] xl:px-[max(40px,calc((100vw-1240px)/2+40px))]"
-        >
-          {PATHS.map((p, i) => {
-            const open = p.status === "open";
-            return (
-              <li key={p.title} className="m-right w-[84%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[372px]" style={idx(i)}>
-                <Spot tilt={4} className="h-full rounded-2xl before:z-10">
-                  <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-[box-shadow] duration-300 hover:ds-shadow-lg">
-                    <div className="m-sheen relative aspect-[4/3] overflow-hidden">
-                      <Photo k={p.photo} className="h-full w-full" sizes="(min-width: 1280px) 372px, (min-width: 640px) 50vw, 84vw" />
-                      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
-                      <span aria-hidden className="absolute bottom-4 left-5 font-serif text-[48px] font-medium italic leading-none text-white">{String(i + 1).padStart(2, "0")}</span>
-                      <span className={cx("absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11.5px] font-semibold uppercase tracking-wider", open ? "bg-white text-ink ds-shadow-sm" : "bg-ink/70 text-white ring-1 ring-white/20 backdrop-blur")}>
-                        {open && <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/50" /><span className="relative h-1.5 w-1.5 rounded-full bg-ink" /></span>}
-                        {open ? "Enrolling" : "Coming soon"}
-                      </span>
-                    </div>
-                    <div className="flex flex-1 flex-col p-6 sm:p-7">
-                      <h3 className="font-display text-[22px] font-semibold tracking-tight text-ink">{p.title}</h3>
-                      <p className="mt-2 text-[15px] leading-relaxed text-graphite">{p.desc}</p>
-                      <ul className="mt-5 flex flex-wrap gap-2" aria-label="Skills covered">
-                        {p.skills.map((s, k) => (
-                          <li key={s} className="rounded-md border border-line bg-paper px-2.5 py-1 text-[12.5px] font-medium text-ink/80 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-line-strong" style={{ transitionDelay: `${k * 40}ms` }}>{s}</li>
-                        ))}
-                      </ul>
-                      <Link href={p.href} draggable={false} className="mt-auto inline-flex items-center gap-1.5 pt-7 text-[14.5px] font-semibold text-ink after:absolute after:inset-0 focus-visible:underline">
-                        <span className="m-underline group-hover:[background-size:100%_1px]">{open ? "View programme" : "Register interest"}</span>
-                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                      </Link>
-                    </div>
-                  </article>
-                </Spot>
-              </li>
-            );
-          })}
-        </ul>
+    <section id="paths" aria-labelledby="paths-title" className="bg-paper py-20 md:py-24">
+      <InView className="ds-container text-center" threshold={0.2}>
+        <h2 id="paths-title" className="m-up font-display text-[38px] font-bold leading-[1.15] tracking-[-0.025em] text-ink sm:text-[52px] lg:text-[64px]">Popular learning paths</h2>
+        <p className="m-up mx-auto mt-5 max-w-2xl text-[17px] font-medium leading-relaxed text-graphite sm:text-[18px]" style={{ ["--i" as string]: 1 }}>Structured programmes with a clear destination. Register your interest in upcoming paths and we will tell you first when they open.</p>
       </InView>
 
-      {/* scrubber */}
-      <div className="ds-container mt-6 flex items-center gap-6">
-        <div aria-hidden className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-line-strong">
-          <span className="absolute inset-y-0 rounded-full bg-ink transition-[left] duration-150 ease-out" style={{ width: `${pos.w * 100}%`, left: `${pos.p * (1 - pos.w) * 100}%` }} />
-        </div>
-        <div className="flex gap-3 md:hidden">
-          <Arrow dir={-1} />
-          <Arrow dir={1} />
-        </div>
-      </div>
+      <ul className="mt-14 border-b border-ink/30">
+        {LIST.map((p, i) => {
+          const open = i === active;
+          const live = p.status === "open";
+          const src = photo(p.photo).src;
+          return (
+            <li key={p.title} onPointerMove={(e) => hover(i, e)} onFocus={() => setActive(i)} className={cx("relative border-t border-ink/30 transition-colors duration-700", open ? "bg-ink text-white" : "text-ink")}>
+              {/* backdrop: the path picture, blurred and darkened */}
+              <div aria-hidden className={cx("pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-700", open ? "opacity-100" : "opacity-0")}>
+                <Image src={src} alt="" fill sizes="100vw" className={cx("object-cover blur-2xl brightness-[0.55] grayscale transition-transform duration-[2s]", EASE, open ? "scale-[1.45]" : "scale-125")} />
+                <span className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-ink/75" />
+              </div>
+
+              {!open && <button type="button" onClick={() => setActive(i)} aria-expanded={false} aria-label={`Show ${p.title}`} className="absolute inset-0 z-[1] w-full cursor-pointer" />}
+
+              <div className="ds-container relative grid gap-x-8 py-8 md:py-10 lg:grid-cols-[435px_1fr]">
+                {/* left: number and picture */}
+                <div className="flex items-start gap-6">
+                  <span className="w-8 shrink-0 text-[20px] font-semibold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <div className={cx("relative hidden flex-1 overflow-hidden rounded-[20px] transition-[height,opacity] duration-700 motion-reduce:transition-none lg:block", EASE, open ? "h-[500px] opacity-100" : "h-0 opacity-0")}>
+                    <Image src={src} alt="" fill sizes="390px" className={cx("object-cover grayscale-[0.9] contrast-[1.05] transition-transform duration-[1.4s]", EASE, open ? "scale-100" : "scale-125")} />
+                  </div>
+                </div>
+
+                {/* right: title and button, then the details */}
+                <div className={cx("mt-3 flex min-w-0 flex-col justify-between lg:mt-0", open ? "lg:min-h-[500px]" : "lg:min-h-[118px]")}>
+                  <div className="flex flex-wrap items-center justify-between gap-5 xl:flex-nowrap">
+                    <div className="min-w-0">
+                      <p className={cx("flex items-center gap-2 text-[16px] font-medium transition-colors duration-500", open ? "text-white/80" : "text-graphite")}>
+                        {live && <span aria-hidden className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-60" /><span className="relative h-2 w-2 rounded-full bg-current" /></span>}
+                        {live ? "Enrolling now" : "Coming soon"}
+                      </p>
+                      <h3 className="mt-3 font-display text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[36px] xl:text-[40px]">{p.title}</h3>
+                    </div>
+                    <div className="relative z-[2]"><Cta href={p.href} title={p.title} open={open} label={live ? "View programme" : "Register interest"} /></div>
+                  </div>
+
+                  <div inert={!open} className={cx("grid transition-[grid-template-rows,opacity] duration-700 motion-reduce:transition-none", EASE, open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+                    <div className="min-h-0 overflow-hidden">
+                      <div className={cx("pt-8 transition-transform delay-100 duration-700", EASE, open ? "translate-y-0" : "translate-y-8")}>
+                        <div className="relative mb-6 aspect-[4/3] w-full overflow-hidden rounded-[20px] lg:hidden"><Image src={src} alt="" fill sizes="100vw" className="object-cover grayscale-[0.9]" /></div>
+                        <p className="text-[24px] font-bold leading-tight sm:text-[32px]"><span className="mr-2 text-[40px] sm:text-[48px]">{p.skills.length}</span>skills covered</p>
+                        <p className="mt-4 max-w-[720px] text-[16px] font-medium leading-relaxed text-white/85 sm:text-[18px]">{p.desc}</p>
+                        <ul aria-label="Skills covered" className="mt-6 flex flex-wrap gap-2.5 sm:gap-3">
+                          {p.skills.map((s, k) => (
+                            <li key={s} className={cx("flex min-h-[48px] items-center justify-center rounded-[14px] bg-paper px-5 py-2.5 text-center text-[14px] font-medium leading-snug text-ink transition-all duration-700 sm:min-h-[56px] sm:min-w-[132px] sm:text-[15px]", EASE, open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0")} style={{ transitionDelay: open ? `${200 + k * 90}ms` : "0ms" }}>{s}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

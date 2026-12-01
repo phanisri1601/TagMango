@@ -18,7 +18,7 @@ export type HomeCourse = {
   badge?: string;
 };
 
-export type HomeStory = { id: string; name: string; role?: string; text: string; photo?: string; rating?: number };
+export type HomeStory = { id: string; name: string; role?: string; text: string; quote?: string; highlight?: string; photo?: string; rating?: number };
 export type HomeStat = { value: string; label: string };
 export type HomeEvent = { id: string; title: string; startsAt: string; duration?: number; seats?: number; href?: string };
 export type HomePost = { slug: string; title: string; excerpt: string; date: string; image?: string; minutes: number };
@@ -93,6 +93,9 @@ export async function homeData(): Promise<{ courses: HomeCourse[]; stories: Home
         role: s(t.role || t.title) || undefined,
         // testimonials store the learner's written answers; the first is the headline quote
         text: ((t.answers as unknown[]) || []).map(s).filter(Boolean).slice(0, 2).join(" ") || s(t.text || t.quote),
+        // the card shows the first answer as the quote and the second one in bold
+        quote: ((t.answers as unknown[]) || []).map(s).filter(Boolean)[0],
+        highlight: ((t.answers as unknown[]) || []).map(s).filter(Boolean)[1],
         photo: s(t.photo || t.image) || undefined,
         rating: Number(t.rating) || undefined,
       })).filter((t) => t.text);
