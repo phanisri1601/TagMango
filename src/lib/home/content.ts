@@ -23,14 +23,13 @@ export const START_HREF = "/apply";
 /** Mentor facts (published on /about). */
 export const MENTOR = {
   name: "Nitienaa Rao",
-  role: "Transformational Identity Mentor",
+  role: "Transformational Identity and Leadership Coach",
   photo: "/nitienaa-rao.webp",
   /** Colour portrait (arms crossed) used in the home page hero. */
   heroPhoto: "/nitienaa-rao-portrait.jpg",
   institutions: ["Harvard", "IIM Bangalore", "Symbiosis"],
   facts: [
-    { value: "20+", label: "Years in brand and communications" },
-    { value: "₹170 Cr+", label: "Growth capital raised as co-founder" },
+    { value: "25+", label: "Years in brand, PR and communications" },
     { value: "3", label: "Institutions: Harvard, IIM Bangalore, Symbiosis" },
   ],
 };
@@ -55,10 +54,10 @@ export const BENEFITS = [
 
 export const JOURNEY = [
   { title: "Discover your interests", desc: "Start with a free masterclass or resource and see what fits where you are now.", meta: "Free masterclass · Free resource" },
-  { title: "Choose your learning path", desc: "Pick a structured programme with a clear outcome, schedule and price.", meta: "Programme page · Apply" },
+  { title: "Choose your programme", desc: "Pick a structured programme with a clear outcome, schedule and price.", meta: "Programme page · Apply" },
   { title: "Learn from expert instructors", desc: "Live classes with a mentor who has done the work, plus short weekly lessons.", meta: "Live classes · Weekly lessons" },
   { title: "Practise your skills", desc: "Apply each week's idea in a real assignment and get written feedback on it.", meta: "Assignments · Feedback" },
-  { title: "Track your progress", desc: "Your learner portal shows what is done, what is next and what you missed.", meta: "Learner portal · Reminders" },
+  { title: "Track your progress", desc: "Your programme portal shows what is done, what is next and what you missed.", meta: "Programme portal · Reminders" },
   { title: "Achieve your goals", desc: "Finish with a verifiable certificate and a clear next step.", meta: "Certificate · Next step" },
 ] as const;
 
@@ -76,32 +75,31 @@ export const PATHS: { title: string; desc: string; skills: string[]; status: "op
 
 /** Only features that exist in the product today (learner portal, course player, certificates). */
 export const FEATURES = [
-  { title: "Personal learner dashboard", desc: "One portal for your programme: this week's lesson, live classes, assignments and updates from your mentor.", icon: "grid" },
+  { title: "Personal participant dashboard", desc: "One portal for your programme: this week's lesson, live classes, assignments and updates from your mentor.", icon: "grid" },
   { title: "Progress tracking", desc: "Lessons completed, classes attended and an overall progress bar, saved as you go.", icon: "chart" },
   { title: "Live classes & replays", desc: "Join from your portal. Missed one? The recording is waiting for you.", icon: "video" },
   { title: "Assignments with feedback", desc: "Submit your work each week and read written feedback from your mentor.", icon: "message" },
   { title: "Verifiable certificates", desc: "Finish the programme and receive a certificate anyone can verify online.", icon: "award" },
   { title: "Learning resources", desc: "Lesson notes, videos and files sit next to each week's work.", icon: "book" },
-  { title: "Mobile-friendly learning", desc: "The portal and course player work on any phone, tablet or laptop.", icon: "phone" },
+  { title: "Mobile-friendly learning", desc: "The portal and programme player work on any phone, tablet or laptop.", icon: "phone" },
 ] as const;
 
 /** Add profile URLs to show the icons in the footer. Empty entries are hidden. */
 export const SOCIALS: { name: "Instagram" | "LinkedIn" | "YouTube" | "X" | "Facebook"; href: string }[] = [
-  { name: "Instagram", href: "" },
-  { name: "LinkedIn", href: "" },
+  { name: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "" },
+  { name: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL || "" },
   { name: "YouTube", href: "" },
   { name: "X", href: "" },
   { name: "Facebook", href: "" },
 ];
 
 export const FOOTER_COLUMNS = [
-  { title: "Explore", links: [["All courses", "/courses"], ["Learning categories", "/courses#all"], ["Learning paths", "/#paths"], ["Featured courses", "/#courses"], ["THE HUMAN OS™", "/programme"]] },
-  { title: "Platform", links: [["About us", "/about"], ["Our method", "/method"], ["Learner stories", "/stories"], ["Events", "/events"], ["Blog", "/blog"]] },
-  { title: "Resources", links: [["Learning resources", "/free-resource"], ["FAQs", "/programme#faq"], ["Contact us", "/contact"], ["Help and support", "/contact"], ["Learner login", "/portal"], ["Press and media", "/press"]] },
+  { title: "Programmes", links: [["THE HUMAN OS™", "/the-human-os"], ["Private Mentorship", "/private-mentorship"], ["Workshops", "/workshops"], ["For Organisations", "/for-organisations"]] },
+  { title: "Explore", links: [["About", "/about"], ["Method", "/method"], ["Proof", "/proof"], ["Journal", "/journal"], ["The Pattern Check", "/pattern-check"]] },
+  { title: "Contact", links: [["Contact", "/contact"], ["Press and Media", "/press"], ["Apply", "/apply"]] },
 ] as const;
 
 export const LEGAL = [
-  ["Privacy Policy", "/privacy"],
-  ["Terms & Conditions", "/terms"],
-  ["Refund Policy", "/refund-policy"],
+  ["Privacy", "/privacy"],
+  ["Terms and Refunds", "/terms"],
 ] as const;

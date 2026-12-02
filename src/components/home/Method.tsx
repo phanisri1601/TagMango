@@ -15,7 +15,7 @@ export default function Method() {
       <div className="mx-auto max-w-[1080px]">
         <Reveal className="text-center">
           <p className={`text-[#5c5a55] ${eyebrow}`}>The method</p>
-          <h2 className="mt-4 font-display text-[clamp(34px,5vw,62px)] font-bold leading-[1.05] tracking-[-0.02em]">Three moves, <span className={accent}>in this order.</span></h2>
+          <h2 className="mt-4 font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Three moves, <span className={accent}>in this order.</span></h2>
         </Reveal>
         <ol className="mt-12 space-y-8 md:space-y-[14vh]">
           {STEPS.map((s, i) => (

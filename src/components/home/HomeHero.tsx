@@ -111,7 +111,7 @@ export default function HomeHero({ programme }: { programme: string }) {
             {programme}, a live cohort programme
           </p>
 
-          <h1 id="hero-title" className="mt-7 font-display text-[44px] font-bold leading-[1.02] tracking-[-0.035em] text-ink sm:text-[60px] lg:text-[54px] xl:text-[72px] 2xl:text-[80px]" style={{ ["--m-base" as string]: "150ms" }}>
+          <h1 id="hero-title" className="mt-7 font-display text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]" style={{ ["--m-base" as string]: "150ms" }}>
             <Words>
               Learn today.
               <br />
@@ -120,12 +120,12 @@ export default function HomeHero({ programme }: { programme: string }) {
           </h1>
 
           <p className="m-blur mt-6 max-w-[520px] text-[17px] leading-relaxed text-graphite sm:text-[19px]" style={{ ["--m-base" as string]: "500ms" }}>
-            Discover new skills, explore expert-led courses and build the knowledge you need to achieve your goals.
+            Discover new skills, explore expert-led programmes and build the knowledge you need to achieve your goals.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row" style={{ ["--m-base" as string]: "650ms" }}>
             <span className="m-up" style={idx(0)}>
-              <Magnetic className="w-full sm:w-auto"><Button href="/#courses" size="lg" arrow className="m-sheen w-full">Explore Courses</Button></Magnetic>
+              <Magnetic className="w-full sm:w-auto"><Button href="#ways-in" size="lg" arrow className="m-sheen w-full">Explore Courses</Button></Magnetic>
             </span>
             <span className="m-up" style={idx(1)}>
               <Magnetic className="w-full sm:w-auto">

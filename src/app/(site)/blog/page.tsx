@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site/facts";
 import Link from "next/link";
 import SiteForm from "@/components/site/SiteForm";
 import { siteData, sitePosts } from "@/lib/site/data";
@@ -12,6 +13,7 @@ import { BlogGrid, Cover, type PostCard } from "@/components/editorial/Blog";
 import Photo from "@/components/home/Photo";
 
 export const metadata = {
+  alternates: { canonical: `${SITE.url}/journal` },
   title: "Blog",
   description: "Articles and ideas on patterns, choices and growth, from Nitienaa Rao.",
 };
@@ -32,7 +34,7 @@ export default async function Blog() {
         <div className="ds-container grid gap-14 pb-16 pt-14 lg:grid-cols-12 lg:items-center lg:pb-24">
           <InView className="lg:col-span-7" threshold={0}>
             <Kicker n="—" className="m-up">The journal</Kicker>
-            <Display id="blog-title" className="mt-7 text-[52px] text-ink sm:text-[80px] lg:text-[96px]">
+            <Display id="blog-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">
               Ideas that inspire learning and <Em className="text-graphite">growth.</Em>
             </Display>
             <p className="m-blur mt-8 max-w-[520px] text-[18px] leading-relaxed text-graphite" style={{ ["--m-base" as string]: "600ms" }}>
@@ -64,7 +66,7 @@ export default async function Blog() {
               </div>
               <div className="lg:col-span-5">
                 <p className="m-up text-[12px] font-semibold uppercase tracking-[0.18em] text-graphite" style={idx(1)}>Article · {fmt(featured.date)} · {featured.minutes} min read</p>
-                <h2 id="featured-article" className="m-up mt-5 font-display text-[36px] font-bold leading-[1.04] tracking-[-0.035em] text-ink sm:text-[48px]" style={idx(2)}>
+                <h2 id="featured-article" className="m-up mt-5 font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]" style={idx(2)}>
                   <Link href={`/blog/${featured.slug}`} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_3px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 after:absolute after:inset-0 group-hover:bg-[length:100%_3px]">{featured.title}</Link>
                 </h2>
                 <p className="m-up mt-5 text-[18px] leading-relaxed text-graphite" style={idx(3)}>{featured.excerpt}</p>
@@ -141,7 +143,7 @@ export default async function Blog() {
         <div className="ds-container grid gap-12 lg:grid-cols-12 lg:items-center">
           <InView className="lg:col-span-6">
             <Kicker n="03" inverse className="m-up">Free guide</Kicker>
-            <Display as="h2" id="guide-title" className="mt-5 text-[38px] text-white sm:text-[54px]">Want to name your <Em className="text-mist">own pattern?</Em></Display>
+            <Display as="h2" id="guide-title" className="mt-5 text-white text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Want to name your <Em className="text-mist">own pattern?</Em></Display>
             <p className="m-blur mt-5 max-w-md text-[17px] leading-relaxed text-white/65" style={{ ["--m-base" as string]: "500ms" }}>Get the free guide by email and take the five-minute Pattern Check.</p>
           </InView>
           <InView className="lg:col-span-5 lg:col-start-8">

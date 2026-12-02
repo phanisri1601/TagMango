@@ -1,10 +1,13 @@
+import { COHORT, PRICE, SITE } from "@/lib/site/facts";
+import { Facts } from "@/components/site/pg";
 import { Button, Card, H1, Label, Rule, Section, serif } from "@/components/site/ui";
 import { siteData } from "@/lib/site/data";
 import { PROGRAMME_WEEKS } from "@/lib/site/content";
 
 import { Head, Cards, Steps, Checks, Questions, CtaBand } from "@/components/site/blocks";
 
-export const metadata = { title: "THE HUMAN OS™" };
+export const metadata = {
+  alternates: { canonical: `${SITE.url}/the-human-os` }, title: "THE HUMAN OS™" };
 
 /** Name, price and description appear exactly as entered on the programme's mango in the dashboard. */
 export default async function Programme() {
@@ -34,6 +37,11 @@ export default async function Programme() {
         {g?.kickoff ? <p className="mt-8 text-[15px] text-[#5c5a55]">Kick-off: {g.kickoff}</p> : null}
       </Section>
     </>
+      <Section>
+        <Head label="Price and dates" title="What it costs" />
+        <div className="mt-6"><Facts rows={[["Price", PRICE.text], ["Next cohort", COHORT.start], ["Seats left", COHORT.seatsLeft ? `${COHORT.seatsLeft} of ${COHORT.seats}` : ""], ["Applications close", COHORT.applyBy]]} /></div>
+        <p className="mt-4 text-[14px] text-[#5c5a55]">By application. Six weeks, 20 to 25 seats. <a className="underline" href="/the-human-os">More on THE HUMAN OS™</a>.</p>
+      </Section>
       <Section><Head label="Who it is for" title="Is this right for you?" /><Cards cols={2} items={[
         { t: "A good fit if", d: "You notice the same reaction in work, family or money, you can give about four hours a week for six weeks, and you want a method with feedback." },
         { t: "Not the right time if", d: "You are in a crisis or need clinical care, or you cannot set aside weekly time. We will say so honestly and point you to the right support." },

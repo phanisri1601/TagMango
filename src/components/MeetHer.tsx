@@ -3,8 +3,7 @@ import Reveal from "./Reveal";
 import SplitHeading from "./SplitHeading";
 
 const STATS = [
-  { v: "20+", l: "years in brand and communications" },
-  { v: "₹170 Cr+", l: "growth capital raised as co-founder" },
+  { v: "25+", l: "years in brand, PR and communications" },
   { v: "3", l: "institutions: Harvard, IIM Bangalore, Symbiosis" },
 ];
 
@@ -21,7 +20,7 @@ export default function MeetHer() {
         <div className="md:max-w-[560px]">
           <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-ink/50">Meet your mentor</p>
           <SplitHeading className="mt-3 justify-start text-left font-display text-[36px] font-bold leading-[1.05] tracking-tight text-ink md:text-[52px]" segments={[{ text: "Nitienaa Rao" }]} />
-          <p className="mt-1 text-[15px] font-medium text-ink/60">Transformational Identity Mentor</p>
+          <p className="mt-1 text-[15px] font-medium text-ink/60">Transformational Identity and Leadership Coach</p>
           <Reveal delay={0.1}>
             <p className="mt-6 text-[17px] leading-relaxed text-ink/75">
               Twenty-plus years in boardrooms and high-performance rooms. Now she helps capable people see the pattern that keeps them stuck, and change it.

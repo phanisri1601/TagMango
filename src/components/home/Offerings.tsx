@@ -30,7 +30,7 @@ function Picture({ c, className, sizes }: { c: Course; className: string; sizes:
 
 /** Pill button whose label and arrow roll over on hover. */
 function Cta({ c, open }: { c: Course; open: boolean }) {
-  const label = c.free ? "Start free" : "View course";
+  const label = c.free ? "Start free" : "View programme";
   return (
     <Link href={c.href} aria-label={`${label}: ${c.title}`} className={cx("group/cta inline-flex h-14 shrink-0 items-center gap-2.5 rounded-full px-5 text-[16px] font-semibold transition-colors duration-500", open ? "bg-paper text-ink hover:bg-white" : "bg-ink text-white hover:bg-dark")}>
       <span aria-hidden className="relative block h-[1.25em] overflow-hidden leading-[1.25em]">
@@ -65,7 +65,7 @@ export default function Offerings({ courses }: { courses: Course[] }) {
   return (
     <section id="courses" aria-labelledby="courses-title" className="bg-paper py-20 md:py-24">
       <InView className="ds-container text-center" threshold={0.2}>
-        <h2 id="courses-title" className="m-up font-display text-[38px] font-bold leading-[1.15] tracking-[-0.025em] text-ink sm:text-[52px] lg:text-[64px]">What we offer / Courses</h2>
+        <h2 id="courses-title" className="m-up font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">What we offer / Courses</h2>
         <p className="m-up mx-auto mt-5 max-w-xl text-[17px] font-medium leading-relaxed text-graphite sm:text-[18px]" style={{ ["--i" as string]: 1 }}>Live cohorts, free classes and guides to help you see your pattern and change it.</p>
       </InView>
 

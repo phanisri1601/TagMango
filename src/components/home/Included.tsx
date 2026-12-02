@@ -20,7 +20,7 @@ export default function Included() {
       <div className="mx-auto max-w-[1180px]">
         <Reveal>
           <p className={`text-[#5c5a55] ${eyebrow}`}>Inside the six weeks</p>
-          <h2 className="mt-4 max-w-3xl font-display text-[clamp(34px,5vw,62px)] font-bold leading-[1.05] tracking-[-0.02em]">You are not left <span className={accent}>to do it alone.</span></h2>
+          <h2 className="mt-4 max-w-3xl font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">You are not left <span className={accent}>to do it alone.</span></h2>
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-6">
           <Card dark className="md:col-span-3" title="Live classes" text="A join link waits in your portal, and reminders arrive before every session. No extra app to install.">

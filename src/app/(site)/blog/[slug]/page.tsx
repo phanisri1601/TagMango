@@ -48,7 +48,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
             </Link>
             <InView className="mx-auto mt-12 max-w-4xl text-center" threshold={0}>
               <Kicker className="m-up justify-center">{fmt(post.date)} · {minutes} min read</Kicker>
-              <Display id="article-title" className="mt-7 text-[40px] text-ink sm:text-[60px] lg:text-[72px]">{post.title}</Display>
+              <Display id="article-title" className="mt-7 text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">{post.title}</Display>
               {post.excerpt && <p className="m-blur mx-auto mt-6 max-w-2xl text-[19px] leading-relaxed text-graphite" style={{ ["--m-base" as string]: "500ms" }}>{post.excerpt}</p>}
               <div className="m-up mt-10 flex flex-wrap items-center justify-center gap-6" style={{ ["--m-base" as string]: "650ms" }}>
                 <span className="flex items-center gap-3">
@@ -130,7 +130,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
             <div className="flex items-end justify-between gap-6">
               <InView>
                 <Kicker className="m-up">Keep reading</Kicker>
-                <Display as="h2" id="related-title" className="mt-4 text-[34px] text-ink sm:text-[46px]">Related <Em className="text-graphite">articles</Em></Display>
+                <Display as="h2" id="related-title" className="mt-4 text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Related <Em className="text-graphite">articles</Em></Display>
               </InView>
               <Link href="/blog" className="hidden items-center gap-1.5 text-[15px] font-semibold text-ink sm:inline-flex"><span className="m-underline">All articles</span> <ArrowRight className="h-4 w-4" /></Link>
             </div>

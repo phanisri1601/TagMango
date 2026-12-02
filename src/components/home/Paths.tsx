@@ -45,7 +45,7 @@ export default function Paths() {
   return (
     <section id="paths" aria-labelledby="paths-title" className="bg-paper py-20 md:py-24">
       <InView className="ds-container text-center" threshold={0.2}>
-        <h2 id="paths-title" className="m-up font-display text-[38px] font-bold leading-[1.15] tracking-[-0.025em] text-ink sm:text-[52px] lg:text-[64px]">Popular learning paths</h2>
+        <h2 id="paths-title" className="m-up font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Popular programmes</h2>
         <p className="m-up mx-auto mt-5 max-w-2xl text-[17px] font-medium leading-relaxed text-graphite sm:text-[18px]" style={{ ["--i" as string]: 1 }}>Structured programmes with a clear destination. Register your interest in upcoming paths and we will tell you first when they open.</p>
       </InView>
 

@@ -27,7 +27,7 @@ export default function Categories({ courses }: { courses: Course[] }) {
           <p className="flex items-center justify-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-graphite">
             <span aria-hidden className="h-px w-8 bg-ink" />Learning categories<span aria-hidden className="h-px w-8 bg-ink" />
           </p>
-          <h2 id="categories-title" className="mt-5 font-display text-[36px] font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[50px]">Find the skills that <Em className="text-graphite">move your work forward</Em></h2>
+          <h2 id="categories-title" className="mt-5 font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Find the skills that <Em className="text-graphite">move your work forward</Em></h2>
           <p className="mt-4 text-[17px] leading-relaxed text-graphite">Practical learning, grouped by the outcomes you want at work and in life.</p>
         </div>
 
@@ -45,7 +45,7 @@ export default function Categories({ courses }: { courses: Course[] }) {
 
                   <span className="relative flex items-start justify-between gap-2">
                     <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:rotate-[360deg] sm:h-11 sm:w-11"><Icon name={c.icon} className="h-5 w-5" /></span>
-                    <span className="whitespace-nowrap rounded-full border border-white/25 bg-ink/45 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur">{n ? <>{pad(n)}<span className={big ? "" : "hidden sm:inline"}> {n === 1 ? "course" : "courses"}</span></> : "Soon"}</span>
+                    <span className="whitespace-nowrap rounded-full border border-white/25 bg-ink/45 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur">{n ? <>{pad(n)}<span className={big ? "" : "hidden sm:inline"}> {n === 1 ? "programme" : "programmes"}</span></> : "Soon"}</span>
                   </span>
 
                   <span className="relative block">
@@ -73,7 +73,7 @@ export default function Categories({ courses }: { courses: Course[] }) {
               <span className="font-serif text-[56px] font-medium italic leading-none">{pad(courses.length)}</span>
               <span className="flex items-end justify-between gap-3">
                 <span>
-                  <span className="block font-display text-[22px] font-bold tracking-[-0.02em]">Browse every course</span>
+                  <span className="block font-display text-[22px] font-bold tracking-[-0.02em]">Browse every programme</span>
                   <span className="mt-1 block text-[13.5px] opacity-70">All subjects in one place</span>
                 </span>
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-white transition-colors duration-500 group-hover:bg-white group-hover:text-ink"><ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" /></span>

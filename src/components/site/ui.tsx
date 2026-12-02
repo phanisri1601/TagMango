@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const serif = { fontFamily: "var(--font-vietnam), system-ui, sans-serif" } as const;
+export const serif = { fontFamily: "var(--font-cert-serif), Georgia, serif" } as const;
 export const wrap = "mx-auto w-full max-w-[1080px] px-5 sm:px-8";
 
 /** Small spaced capitals, used for section labels. */
@@ -9,10 +9,10 @@ export const Label = ({ children, className = "" }: { children: React.ReactNode;
 );
 
 export const H1 = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <h1 className={`text-[40px] font-bold leading-[1.08] tracking-tight sm:text-[56px] ${className}`} style={serif}>{children}</h1>
+  <h1 className={`text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em] ${className}`} style={serif}>{children}</h1>
 );
 export const H2 = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <h2 className={`text-[30px] font-bold leading-[1.15] tracking-tight sm:text-[38px] ${className}`} style={serif}>{children}</h2>
+  <h2 className={`text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em] ${className}`} style={serif}>{children}</h2>
 );
 
 export const Rule = ({ className = "" }: { className?: string }) => <hr className={`border-0 border-t border-[#141413] ${className}`} />;

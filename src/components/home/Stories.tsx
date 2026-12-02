@@ -18,19 +18,19 @@ type Card = {
 
 /** Shown in production while there are no approved stories: how they get here, never invented quotes. */
 const HOW: Card[] = [
-  { id: "how-1", note: true, quote: "Every story is asked for after the programme, and written by the learner.", highlight: "Nobody’s words are written for them.", name: "How stories work", role: "Step 1" },
-  { id: "how-2", note: true, quote: "A story appears only when the learner has given permission to share it.", highlight: "You decide whether your words are shown.", name: "How stories work", role: "Step 2" },
+  { id: "how-1", note: true, quote: "Every story is asked for after the programme, and written by the participant.", highlight: "Nobody’s words are written for them.", name: "How stories work", role: "Step 1" },
+  { id: "how-2", note: true, quote: "A story appears only when the participant has given permission to share it.", highlight: "You decide whether your words are shown.", name: "How stories work", role: "Step 2" },
   { id: "how-3", note: true, quote: "Each one is named, and approved before it goes on this page.", highlight: "No made-up numbers or ratings.", name: "How stories work", role: "Step 3" },
-  { id: "how-4", note: true, quote: "The first stories from our learners will appear here, in their own words.", highlight: "Join the programme and tell yours.", name: "Your story", role: "Coming soon" },
+  { id: "how-4", note: true, quote: "The first stories from our participants will appear here, in their own words.", highlight: "Join the programme and tell yours.", name: "Your story", role: "Coming soon" },
 ];
 
 /** Development only, so the design can be seen before real stories exist. Hidden on the live site. */
 const SAMPLES: Card[] = [1, 2, 3, 4].map((n) => ({
   id: `sample-${n}`,
   tag: "Sample, not real",
-  quote: "Sample text. A learner’s first answer appears here, in their own words, a few lines long.",
+  quote: "Sample text. A participant’s first answer appears here, in their own words, a few lines long.",
   highlight: "Sample highlight. What changed for them goes here.",
-  name: `Sample learner ${n}`,
+  name: `Sample participant ${n}`,
   role: "Placeholder",
   rating: 5,
 }));
@@ -250,8 +250,8 @@ export default function Stories({ stories }: { stories: HomeStory[] }) {
 
   const title = (
     <>
-      <h2 id="stories-title" className="font-display text-[42px] font-bold leading-[1.15] tracking-[-0.025em] sm:text-[52px] xl:text-[64px]">Learner success<br />stories.</h2>
-      <p className="mx-auto mt-6 max-w-[452px] text-[17px] font-medium leading-relaxed lg:max-w-[400px] xl:max-w-[452px] xl:text-[18px]">Real learners, in their own words. Every story is named, shared with permission and approved before it appears.</p>
+      <h2 id="stories-title" className="font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Success<br />stories.</h2>
+      <p className="mx-auto mt-6 max-w-[452px] text-[17px] font-medium leading-relaxed lg:max-w-[400px] xl:max-w-[452px] xl:text-[18px]">Real participants, in their own words. Every story is named, shared with permission and approved before it appears.</p>
     </>
   );
 
@@ -263,7 +263,7 @@ export default function Stories({ stories }: { stories: HomeStory[] }) {
         <ul className="mx-auto mt-14 grid max-w-[900px] justify-items-center gap-8 px-5 md:grid-cols-2">
           {cards.map((c) => <li key={c.id} className="flex w-full justify-center"><ReviewCard c={c} /></li>)}
         </ul>
-        <div className="mt-14 flex justify-center"><Button href="/stories" variant="secondary" arrow>Read learner stories</Button></div>
+        <div className="mt-14 flex justify-center"><Button href="/stories" variant="secondary" arrow>Read their stories</Button></div>
       </section>
     );
   }
@@ -298,7 +298,7 @@ export default function Stories({ stories }: { stories: HomeStory[] }) {
         <div className="absolute inset-x-0 bottom-6 z-30 flex justify-center">
           <p aria-hidden className={cx("flex flex-col items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/55 transition-opacity duration-500", step ? "pointer-events-none opacity-0" : "opacity-100")}>Scroll<span className="block h-8 w-px overflow-hidden bg-white/15"><span className="st-cue block h-full w-full bg-white" /></span></p>
           <div className={cx("absolute bottom-0 transition-all duration-500", step === cards.length ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0")}>
-            <Button href="/stories" variant="secondary" arrow>Read learner stories</Button>
+            <Button href="/stories" variant="secondary" arrow>Read their stories</Button>
           </div>
         </div>
       </div>

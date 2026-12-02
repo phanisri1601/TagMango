@@ -22,7 +22,7 @@ export default function SixWeeks() {
       <div className="relative mx-auto max-w-[1080px]">
         <Reveal className="text-center">
           <p className={`text-white/55 ${eyebrow}`}>THE HUMAN OS™</p>
-          <h2 className="mt-4 font-display text-[clamp(34px,5vw,62px)] font-bold leading-[1.05] tracking-[-0.02em]">Six weeks, <span className={accent}>one new way to respond.</span></h2>
+          <h2 className="mt-4 font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Six weeks, <span className={accent}>one new way to respond.</span></h2>
         </Reveal>
         <ol ref={ref} className="relative mt-16">
           <span aria-hidden className="absolute bottom-0 left-[19px] top-0 w-px bg-white/12 md:left-1/2" />

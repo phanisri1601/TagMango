@@ -36,7 +36,7 @@ export default function PlatformFeatures() {
             id="features-title"
             eyebrow="Platform features"
             title={<>Everything you need to <Em className="text-graphite">keep going</Em></>}
-            description="A personal learner portal that keeps lessons, live classes, feedback and progress in one place."
+            description="A personal programme portal that keeps lessons, live classes, feedback and progress in one place."
           />
           <InView as="ul" step={70} base={300} className="mt-10 space-y-1" role="tablist" aria-label="Platform features" aria-orientation="vertical">
             {FEATURES.map((f, i) => {
@@ -84,7 +84,7 @@ export default function PlatformFeatures() {
               {/* top bar */}
               <div className="flex items-center justify-between border-b border-line pb-4">
                 <div>
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-graphite">Learner portal</p>
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-graphite">Programme portal</p>
                   <p className="mt-0.5 text-[16px] font-semibold text-ink">Welcome back</p>
                 </div>
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-mist text-[12px] font-semibold text-ink">You</span>
@@ -138,7 +138,7 @@ export default function PlatformFeatures() {
                 </div>
               </div>
             </div>
-            <p className="relative mt-5 text-center text-[12px] text-graphite">Preview of the learner portal layout, with sample content.</p>
+            <p className="relative mt-5 text-center text-[12px] text-graphite">Preview of the programme portal layout, with sample content.</p>
           </div>
         </InView>
       </div>

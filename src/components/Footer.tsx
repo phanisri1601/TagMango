@@ -5,6 +5,7 @@ import { InView, Magnetic, Words } from "./home/motion";
 import { idx } from "./home/stagger";
 import FooterNewsletter from "./nav/FooterNewsletter";
 import { BRAND } from "@/lib/brand";
+import { SITE } from "@/lib/site/facts";
 import { FOOTER_COLUMNS, LEGAL, MENTOR, SOCIALS } from "@/lib/home/content";
 
 const SOCIAL_PATHS: Record<(typeof SOCIALS)[number]["name"], string> = {
@@ -28,9 +29,9 @@ export default function Footer() {
           <div className="m-up lg:col-span-5">
             <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-white/50">Newsletter</p>
             <p className="mt-3 font-display text-[32px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[40px]">
-              Keep learning. <em className="font-serif font-medium italic text-mist">Keep growing.</em>
+              One note a fortnight. <em className="font-serif font-medium italic text-mist">Unsubscribe whenever.</em>
             </p>
-            <p className="mt-3 max-w-md text-[15.5px] leading-relaxed text-white/60">Get learning insights, platform updates and useful resources delivered to your inbox.</p>
+            <p className="mt-3 max-w-md text-[15.5px] leading-relaxed text-white/60">Sign up and get The Pattern Check, then the occasional note from Nitienaa.</p>
           </div>
           <div className="m-up lg:col-span-6 lg:col-start-7" style={idx(1)}>
             <FooterNewsletter />
@@ -43,12 +44,13 @@ export default function Footer() {
         <div className="m-up lg:col-span-4">
           <Logo src="/NR%20-%20Logo%20(2)-Photoroom.png" imageClassName="w-[148px]" />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/60">
-            Expert-led programmes, live classes and a personal learner portal, built to help you learn new skills and grow your career.
+            {SITE.name}, {SITE.title}. Working with capable senior professionals who are stuck in a pattern they can see but can&apos;t stop.
           </p>
           <div className="mt-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 pr-5">
             <Image src={MENTOR.photo} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover object-top grayscale" />
             <p className="text-[13.5px] leading-snug text-white/70"><span className="font-serif text-[16px] italic text-white">&ldquo;When a pattern has a name, it loses some of its grip.&rdquo;</span><br />{MENTOR.name}</p>
           </div>
+          {SITE.email && <p className="mt-5 text-[15px]"><a href={`mailto:${SITE.email}`} className="underline underline-offset-4 hover:text-white/80">{SITE.email}</a></p>}
           {socials.length > 0 && (
             <ul className="mt-6 flex gap-2" aria-label="Social media">
               {socials.map((s) => (

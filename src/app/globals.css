@@ -552,3 +552,14 @@ em .m-wordwrap { padding-inline: 0.06em 0.16em; margin-inline: -0.06em -0.16em; 
 [data-in="true"] .pv-bubble { animation-name: pv-pop; animation-duration: 0.9s; }
 @media (prefers-reduced-motion: reduce) { [data-in] :is(.pv-title, .pv-frame, .pv-bubble) { animation: none !important; opacity: 1 !important; } }
 
+
+/* ---------- Public website typography: Cormorant Garamond for headlines, Jost for text (Brand Book) ---------- */
+.theme-brand {
+  --font-sans: var(--font-cert-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cert-serif), ui-serif, Georgia, serif;
+  font-family: var(--font-sans);
+}
+/* Cormorant has a small x-height, so headlines are scaled to read at the same visual size */
+.theme-brand .font-display { font-size-adjust: 0.5; }
+
+@keyframes fc-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }

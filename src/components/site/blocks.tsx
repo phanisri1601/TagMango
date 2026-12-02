@@ -85,7 +85,7 @@ export function CtaBand({ title, text, primary, secondary }: { title: string; te
       <Reveal>
         <div className="on-dark relative overflow-hidden rounded-[32px] bg-[#141413] px-6 py-14 text-center text-white sm:px-12">
           <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full opacity-40 blur-[90px]" style={{ background: "var(--ac1)" }} />
-          <h2 className="relative font-display text-[28px] font-bold leading-tight tracking-tight sm:text-[38px]">{title}</h2>
+          <h2 className="relative font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">{title}</h2>
           {text ? <p className="relative mx-auto mt-3 max-w-xl text-white/65">{text}</p> : null}
           <div className="relative mt-7 flex flex-wrap justify-center gap-3">
             <Link href={primary[1]} className="bg-mango rounded-full px-8 py-3.5 text-[15px] font-semibold text-white transition hover:brightness-110">{primary[0]}</Link>

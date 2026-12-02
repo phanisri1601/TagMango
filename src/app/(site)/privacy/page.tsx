@@ -1,19 +1,31 @@
 import { Policy } from "@/components/growth/Policy";
-export const metadata = { title: "Privacy policy" };
+import { SITE, meta } from "@/lib/site/facts";
+
+export const metadata = meta("Privacy policy | Nitienaa Rao", "What Nitienaa Rao collects when you use the website forms, and which tools receive it.", "/privacy");
+
+const Contact = () => SITE.email ? <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> : <a className="underline" href="/contact">the contact page</a>;
+
 export default function Privacy() {
   return (
     <Policy title="Privacy policy">
-      <p>This explains what we collect when you use our forms, the Pattern Check, masterclass registration, call booking and learning portal, and how we use it.</p>
+      <p>This explains what {SITE.name} collects when you use our forms, the Pattern Check, masterclass registration, call booking and learning portal, and how we use it.</p>
       <h2>What we collect</h2>
-      <ul><li>Your name, email address and WhatsApp number.</li><li>Your Pattern Check answers and the scores calculated from them.</li><li>Your masterclass registration, call booking, attendance and programme progress.</li><li>Which link or platform brought you to us, and basic usage such as email opens and clicks.</li></ul>
+      <ul><li>Your name, email address and, if you give it, your WhatsApp number.</li><li>What you write in the Apply and Contact forms, and your Pattern Check answers and scores.</li><li>Your masterclass registration, call booking, attendance and programme progress.</li><li>Which link or page brought you here.</li><li>Anonymous visit statistics, only if you accept analytics cookies.</li></ul>
       <h2>How we use it</h2>
-      <p><b>Your answers will be used to prepare for our conversation.</b> We also use your details to send the messages you asked for (your result, reminders, class notices) and to run the programme.</p>
-      <h2>WhatsApp and email</h2>
-      <p>We message you on WhatsApp only if you ticked the opt-in box. Every email can be unsubscribed from. You can ask us to stop at any time.</p>
+      <p>To reply to you, to read your application, to send what you asked for (such as your result, reminders and class notices) and to run the programme. We send the occasional note only if you ticked the box. Every email can be unsubscribed from. We message you on WhatsApp only if you opted in.</p>
+      <h2>Tools that receive your data</h2>
+      <ul>
+        <li><b>Database and hosting:</b> Google Firebase and Vercel, where your entries are stored.</li>
+        <li><b>Email:</b> EmailJS, which sends our emails.</li>
+        <li><b>WhatsApp:</b> Twilio, which sends the WhatsApp messages you opted in to.</li>
+        <li><b>Payments:</b> Razorpay, if you pay for a workshop or programme. Card details go to Razorpay, never to us.</li>
+        <li><b>Files and video:</b> Cloudinary and Metered, which store images and run live sessions.</li>
+        <li><b>Analytics and advertising, only after you accept cookies:</b> Google Analytics 4 and Tag Manager, the Meta pixel and the LinkedIn Insight tag.</li>
+      </ul>
       <h2>Who can see your record</h2>
-      <p>Only [coach name] and named team members. We do not sell your data. Service providers that store or send data for us (database, email, messaging) process it on our behalf.</p>
+      <p>Only {SITE.name} and named team members. We do not sell your data. The tools above process it on our behalf.</p>
       <h2>Your rights</h2>
-      <p>You can ask to see, correct or delete your data by writing to [contact email].</p>
+      <p>You can ask to see, correct or delete your data, or withdraw consent, by writing to <Contact />.</p>
     </Policy>
   );
 }

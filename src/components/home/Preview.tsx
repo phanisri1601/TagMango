@@ -38,7 +38,7 @@ export default function Preview() {
     <section ref={ref} id="preview" data-in={shown} aria-labelledby="preview-title" className="bg-ink py-16 text-white sm:py-24">
       <div className="ds-container">
         <div className="text-center">
-          <h2 id="preview-title" className="pv-title font-display text-[36px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-[55px]">
+          <h2 id="preview-title" className="pv-title font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">
             See it<br /><span className="font-serif font-medium italic tracking-normal text-mist">before you buy it.</span>
           </h2>
           <p className="pv-title mt-5 text-[16px] text-white/60" style={{ ["--pv-d" as string]: "0.12s" }}>No email required. Just press play.</p>

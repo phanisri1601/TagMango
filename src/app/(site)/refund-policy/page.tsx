@@ -1,12 +1,17 @@
 import { Policy } from "@/components/growth/Policy";
-export const metadata = { title: "Refund policy" };
+import { SITE, meta } from "@/lib/site/facts";
+
+export const metadata = meta("Refund policy | Nitienaa Rao", `How refunds work for ${SITE.programme}, Private Mentorship and workshops.`, "/refund-policy");
+
+const Contact = () => SITE.email ? <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> : <a className="underline" href="/contact">the contact page</a>;
+
 export default function Refund() {
   return (
     <Policy title="Refund policy">
       <h2>Programme fee</h2>
-      <p>[Describe when a refund is available, for example within X days of enrolment and before the first live class.]</p>
+      <p>The refund terms for each programme are written in your offer email before you pay, so you know them before you commit. They are also part of the <a className="underline" href="/terms#refunds">Terms and Refunds</a>.</p>
       <h2>How to ask</h2>
-      <p>Write to [contact email] with the email you enrolled with. We reply within [N] working days.</p>
+      <p>Write to <Contact /> with the email you enrolled with. We reply within two working days.</p>
       <h2>What happens next</h2>
       <p>Approved refunds are returned to the original payment method. You will get a confirmation email, and portal access ends on refund.</p>
     </Policy>

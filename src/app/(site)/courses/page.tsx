@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site/facts";
 import Link from "next/link";
 import { allCourses } from "@/lib/courses/data";
 import { CATEGORY_LIST, coursesIn } from "@/lib/courses/catalog";
@@ -12,11 +13,12 @@ import CourseCard from "@/components/courses/CourseCard";
 import CourseExplorer from "@/components/courses/CourseExplorer";
 
 export const metadata = {
-  title: "Explore courses",
+  alternates: { canonical: `${SITE.url}/programmes` },
+  title: "Explore programmes",
   description: "Browse expert-led programmes, free live masterclasses and guides. Search and filter by category, level and format.",
 };
 
-export default async function Courses({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+export default async function Programmes({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category } = await searchParams;
   const courses = await allCourses();
   const featured = courses.find((c) => c.featured && !c.sample) || courses[0];
@@ -28,9 +30,9 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
       <section aria-labelledby="courses-title" className="relative overflow-hidden bg-paper">
         <div className="ds-container grid gap-12 pb-16 pt-12 lg:grid-cols-12 lg:items-center lg:pb-20">
           <InView className="lg:col-span-6" threshold={0}>
-            <Kicker n="—" className="m-up">Explore courses</Kicker>
-            <Display id="courses-title" className="mt-7 text-[50px] text-ink sm:text-[72px] lg:text-[80px]">
-              Find the course that <Em className="text-graphite">moves you</Em> forward.
+            <Kicker n="—" className="m-up">Explore programmes</Kicker>
+            <Display id="courses-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">
+              Find the programme that <Em className="text-graphite">moves you</Em> forward.
             </Display>
             <p className="m-blur mt-7 max-w-[500px] text-[18px] leading-relaxed text-graphite" style={{ ["--m-base" as string]: "550ms" }}>
               Expert-led programmes, free live masterclasses and guides. Search, filter, and start with what fits where you are now.
@@ -68,8 +70,8 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
       {/* Featured */}
       <section aria-labelledby="featured-course" className="bg-white py-20 sm:py-24">
         <div className="ds-container">
-          <Kicker n="01" className="mb-8">Featured course</Kicker>
-          <h2 id="featured-course" className="sr-only">Featured course</h2>
+          <Kicker n="01" className="mb-8">Featured programme</Kicker>
+          <h2 id="featured-course" className="sr-only">Featured programme</h2>
           <InView><div className="m-scale"><CourseCard c={featured} variant="feature" /></div></InView>
         </div>
       </section>
@@ -77,7 +79,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
       {/* All courses with search and filters */}
       <section id="all" aria-labelledby="all-courses" className="scroll-mt-20 bg-paper py-20 sm:py-24">
         <div className="ds-container">
-          <Heading n="02" kicker="All courses" id="all-courses" title={<>Search, filter, <Em className="text-graphite">begin</Em></>} className="mb-10" />
+          <Heading n="02" kicker="All programmes" id="all-courses" title={<>Search, filter, <Em className="text-graphite">begin</Em></>} className="mb-10" />
           <CourseExplorer courses={courses} initialCategory={category} />
         </div>
       </section>
@@ -94,7 +96,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
                   <Link href={`/courses?category=${c.key}#all`} className="group relative flex h-full min-h-[220px] flex-col justify-end overflow-hidden rounded-[22px] p-6 text-white">
                     <Photo k={c.image} alt="" className="!absolute inset-0" sizes={i === 0 ? "50vw" : "25vw"} />
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
-                    <span className="relative flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70"><Icon name={c.icon} className="h-4 w-4" />{n ? `${n} ${n === 1 ? "course" : "courses"}` : "Coming soon"}</span>
+                    <span className="relative flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70"><Icon name={c.icon} className="h-4 w-4" />{n ? `${n} ${n === 1 ? "programme" : "programmes"}` : "Coming soon"}</span>
                     <span className={cx("relative mt-2 font-display font-bold tracking-tight", i === 0 ? "text-[32px]" : "text-[21px]")}>{c.title}</span>
                     {i === 0 && <span className="relative mt-2 max-w-sm text-[15px] text-white/75">{c.desc}</span>}
                     <ArrowRight className="relative mt-3 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -109,7 +111,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
       {/* Learning paths */}
       <section aria-labelledby="paths-title" className="bg-ink py-20 text-white sm:py-28">
         <div className="ds-container">
-          <Heading n="04" inverse kicker="Learning paths" id="paths-title" title={<>Structured journeys with a <Em className="text-mist">clear destination</Em></>} />
+          <Heading n="04" inverse kicker="Programmes" id="paths-title" title={<>Structured journeys with a <Em className="text-mist">clear destination</Em></>} />
           <InView as="ol" className="mt-12 divide-y divide-white/10 border-y border-white/10" step={80}>
             {PATHS.map((p, i) => (
               <li key={p.title} className="m-up" style={idx(i)}>

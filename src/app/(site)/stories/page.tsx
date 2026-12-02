@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site/facts";
 import { siteData, siteStories } from "@/lib/site/data";
 import { Button, cx } from "@/components/home/primitives";
 import { InView, Spot } from "@/components/home/motion";
@@ -7,8 +8,9 @@ import StoriesGrid, { type Story } from "@/components/editorial/StoriesGrid";
 import Photo from "@/components/home/Photo";
 
 export const metadata = {
+  alternates: { canonical: `${SITE.url}/proof` },
   title: "Stories and proof",
-  description: "Real, named learner stories, shared with permission and approved before they appear.",
+  description: "Real, named stories, shared with permission and approved before they appear.",
 };
 
 const QUESTIONS = ["What was the situation before you began?", "What changed for you?", "What would you tell someone considering it?"];
@@ -18,7 +20,7 @@ export default async function Stories() {
   const { g } = await siteData();
   const rows = g ? await siteStories(g.userId) : [];
   const stories: Story[] = rows
-    .map((t) => ({ id: String(t.id), name: String(t.name || "Learner"), answers: ((t.answers as unknown[]) || []).map((a) => String(a || "").trim()), voiceUrl: t.voiceUrl ? String(t.voiceUrl) : undefined, featured: t.featured === true }))
+    .map((t) => ({ id: String(t.id), name: String(t.name || "Participant"), answers: ((t.answers as unknown[]) || []).map((a) => String(a || "").trim()), voiceUrl: t.voiceUrl ? String(t.voiceUrl) : undefined, featured: t.featured === true }))
     .filter((s) => s.answers.some(Boolean));
   const featured = stories.find((s) => (s as Story & { featured: boolean }).featured) || stories[0];
   const rest = stories.filter((s) => s !== featured);
@@ -31,11 +33,11 @@ export default async function Stories() {
         <div className="ds-container grid gap-14 pb-20 pt-14 lg:min-h-[calc(100vh-72px)] lg:grid-cols-12 lg:items-center">
           <InView className="lg:col-span-7" threshold={0}>
             <Kicker n="—" className="m-up">Stories</Kicker>
-            <Display id="stories-title" className="mt-7 text-[52px] text-ink sm:text-[80px] lg:text-[96px]">
+            <Display id="stories-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">
               Every learning journey has a <Em className="text-graphite">story.</Em>
             </Display>
             <p className="m-blur mt-8 max-w-[520px] text-[18px] leading-relaxed text-graphite" style={{ ["--m-base" as string]: "600ms" }}>
-              In their own words: where learners started, what changed, and what they would tell you. Every story is named, shared with permission and approved before it appears.
+              In their own words: where participants started, what changed, and what they would tell you. Every story is named, shared with permission and approved before it appears.
             </p>
             <div className="m-up mt-12" style={{ ["--m-base" as string]: "800ms" }}><ScrollCue /></div>
           </InView>
@@ -73,7 +75,7 @@ export default async function Stories() {
                   <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-[15px] font-semibold text-ink">{featured.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join("")}</span>
                   <div>
                     <p className="text-[17px] font-semibold">{featured.name}</p>
-                    <p className="text-[14px] text-white/55">Learner{g?.programme ? `, ${g.programme}` : ""}</p>
+                    <p className="text-[14px] text-white/55">Participant{g?.programme ? `, ${g.programme}` : ""}</p>
                   </div>
                 </div>
               </div>
@@ -91,8 +93,8 @@ export default async function Stories() {
             </InView>
           ) : (
             <InView className="mt-12 grid gap-10 lg:grid-cols-12">
-              <p className="m-blur font-serif text-[34px] font-medium italic leading-[1.2] text-white sm:text-[50px] lg:col-span-8">The first featured story will appear here, in the learner&apos;s own words.</p>
-              <p className="m-up text-[16px] leading-relaxed text-white/60 lg:col-span-4" style={idx(1)}>We ask learners three short questions after the programme. Only named answers shared with permission, and approved by the coach, are published.</p>
+              <p className="m-blur font-serif text-[34px] font-medium italic leading-[1.2] text-white sm:text-[50px] lg:col-span-8">The first featured story will appear here, in the participant&apos;s own words.</p>
+              <p className="m-up text-[16px] leading-relaxed text-white/60 lg:col-span-4" style={idx(1)}>We ask participants three short questions after the programme. Only named answers shared with permission, and approved by the coach, are published.</p>
             </InView>
           )}
         </div>
@@ -101,7 +103,7 @@ export default async function Stories() {
       {/* Learner journeys: the arc every story follows */}
       <section aria-labelledby="journeys-title" className="bg-white py-24 sm:py-32">
         <div className="ds-container">
-          <Heading kicker="Learner journeys" id="journeys-title" title={<>Every story has the same <Em className="text-graphite">three chapters</Em></>} lead="Where someone started, what changed over the six weeks, and what they would tell you now." />
+          <Heading kicker="Journeys" id="journeys-title" title={<>Every story has the same <Em className="text-graphite">three chapters</Em></>} lead="Where someone started, what changed over the six weeks, and what they would tell you now." />
           <InView as="ol" className="mt-14 grid gap-5 md:grid-cols-3" step={140}>
             {[
               { k: "journaling" as const, t: "Before", d: "The situation that kept repeating: the same reaction, the same regret, a different day." },
@@ -149,12 +151,12 @@ export default async function Stories() {
       {/* 3/4/8 — Stories grid with load more */}
       <section aria-labelledby="all-title" className="bg-paper py-24 sm:py-32">
         <div className="ds-container">
-          <Heading n="02" kicker="All stories" id="all-title" title={<>Learners, <Em className="text-graphite">in their own words</Em></>} />
+          <Heading n="02" kicker="All stories" id="all-title" title={<>Participants, <Em className="text-graphite">in their own words</Em></>} />
           <div className="mt-14">
             {rest.length ? (
               <StoriesGrid stories={rest} />
             ) : (
-              <EmptyNote title={stories.length ? "More stories are on their way." : "Stories from learners will appear here once they are approved."} text="No made-up quotes and no anonymous numbers. A learner can ask for a story to be removed at any time." action={<Button href="/programme" variant="secondary" arrow>See the programme</Button>} />
+              <EmptyNote title={stories.length ? "More stories are on their way." : "Stories from participants will appear here once they are approved."} text="No made-up quotes and no anonymous numbers. A participant can ask for a story to be removed at any time." action={<Button href="/programme" variant="secondary" arrow>See the programme</Button>} />
             )}
           </div>
         </div>
@@ -162,7 +164,7 @@ export default async function Stories() {
 
       {/* 5 — Oversized learner quotes */}
       {quotes.length > 0 && (
-        <section aria-label="Learner quotes" className="bg-white py-24 sm:py-32">
+        <section aria-label="Participant quotes" className="bg-white py-24 sm:py-32">
           <div className="ds-container space-y-24">
             {quotes.map((q, i) => (
               <QuoteBlock key={q.id} quote={q.answers[1]} by={q.name} role="What changed for them" className={cx("max-w-4xl", i % 2 === 1 && "ml-auto text-right [&_figcaption]:justify-end")} />
@@ -175,13 +177,13 @@ export default async function Stories() {
       <section aria-labelledby="proof-title" className="bg-white py-24 sm:py-32">
         <div className="ds-container grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Heading n="03" kicker="Why proof matters" id="proof-title" title={<>We only show <Em className="text-graphite">real, named</Em> stories</>} lead="Every story here is from a learner who gave permission, and the coach approves each one before it appears." />
+            <Heading n="03" kicker="Why proof matters" id="proof-title" title={<>We only show <Em className="text-graphite">real, named</Em> stories</>} lead="Every story here is from a participant who gave permission, and the coach approves each one before it appears." />
           </div>
           <InView as="ol" className="grid gap-4 sm:grid-cols-3 lg:col-span-7" step={120}>
             {[
               { t: "Asked after the programme", d: "Three short questions, in writing or a voice-note link, with a tick to say we may use the answer." },
               { t: "Named and approved", d: "No made-up quotes and no anonymous numbers." },
-              { t: "Your choice", d: "A learner can ask for a story to be removed at any time." },
+              { t: "Your choice", d: "A participant can ask for a story to be removed at any time." },
             ].map((x, i) => (
               <li key={x.t} className={cx("m-up flex flex-col rounded-[22px] p-7", i === 1 ? "bg-ink text-white sm:translate-y-10" : "border border-line bg-paper")} style={idx(i)}>
                 <span className={cx("font-serif text-[48px] italic leading-none", i === 1 ? "text-white/30" : "text-ink/20")}>{String(i + 1).padStart(2, "0")}</span>

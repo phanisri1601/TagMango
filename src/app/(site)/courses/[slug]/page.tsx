@@ -11,7 +11,7 @@ import CourseCard from "@/components/courses/CourseCard";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = STATIC_COURSES.find((x) => x.slug === slug);
-  return { title: c ? c.title : "Course", robots: c?.sample ? { index: false } : undefined };
+  return { title: c ? c.title : "Programme", robots: c?.sample ? { index: false } : undefined };
 }
 
 /**
@@ -29,14 +29,14 @@ export default async function CourseDetail({ params }: { params: Promise<{ slug:
   return (
     <>
       <div className="border-b border-[#e8d77a] bg-[#fff8d6]">
-        <p className="ds-container py-3 text-[13.5px] text-[#5a4a00]"><strong>Sample course.</strong> This page is a development placeholder, not a real course, and is hidden in production.</p>
+        <p className="ds-container py-3 text-[13.5px] text-[#5a4a00]"><strong>Sample programme.</strong> This page is a development placeholder, not a real programme, and is hidden in production.</p>
       </div>
       <section aria-labelledby="course-title" className="bg-paper">
         <div className="ds-container grid gap-12 pb-16 pt-10 lg:grid-cols-12 lg:items-center">
           <InView className="lg:col-span-6" threshold={0}>
             <Link href="/courses" className="m-up group inline-flex items-center gap-2 text-[14px] font-semibold text-ink"><ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> All courses</Link>
             <Kicker className="m-up mt-10">{cat.title}</Kicker>
-            <Display id="course-title" className="mt-6 text-[42px] text-ink sm:text-[60px]">{c.title}</Display>
+            <Display id="course-title" className="mt-6 text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">{c.title}</Display>
             <p className="m-blur mt-6 max-w-lg text-[18px] leading-relaxed text-graphite" style={{ ["--m-base" as string]: "500ms" }}>{c.desc}</p>
             <div className="m-up mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-graphite" style={{ ["--m-base" as string]: "650ms" }}>
               {c.duration && <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4" />{c.duration}</span>}

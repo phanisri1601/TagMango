@@ -16,7 +16,7 @@ export default function FooterNewsletter() {
     return (
       <div role="status" className="rounded-2xl border border-white/15 bg-white/[0.04] p-5">
         <p className="text-[16px] font-semibold text-white">You&apos;re on the list.</p>
-        <p className="mt-1 text-[14px] text-white/60">Check your inbox: your free guide is on its way.</p>
+        <p className="mt-1 text-[14px] text-white/60">Check your inbox: The Pattern Check is on its way.</p>
       </div>
     );
 
@@ -52,7 +52,7 @@ export default function FooterNewsletter() {
       </div>
       <label className="flex items-start gap-2.5 text-[13px] leading-snug text-white/55">
         <input type="checkbox" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} className="mt-0.5 h-4 w-4 accent-white" />
-        <span>Email me the free guide, learning insights and updates. I can unsubscribe any time. I have read the <a href="/privacy" className="underline underline-offset-2 hover:text-white">privacy policy</a>.</span>
+        <span>Send me The Pattern Check and one note a fortnight. I can unsubscribe any time. I have read the <a href="/privacy" className="underline underline-offset-2 hover:text-white">privacy policy</a>.</span>
       </label>
       {err && <p role="alert" className="text-[13.5px] text-[#ffb4a8]">{err}</p>}
       <button disabled={state === "busy"} className={cx("m-sheen inline-flex h-12 w-full items-center justify-center rounded-[10px] bg-white px-6 text-[15px] font-semibold text-ink transition hover:bg-paper disabled:opacity-60 sm:w-auto")}>

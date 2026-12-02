@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site/facts";
 import { store } from "@/lib/db";
 import { siteData, siteMasterclasses } from "@/lib/site/data";
 import { Button, cx } from "@/components/home/primitives";
@@ -10,6 +11,7 @@ import Link from "next/link";
 import { ArrowRight } from "@/components/home/primitives";
 
 export const metadata = {
+  alternates: { canonical: `${SITE.url}/workshops` },
   title: "Events and workshops",
   description: "Free live masterclasses and workshops. Reserve a seat, get reminders, and catch the replay if you miss it.",
 };
@@ -55,7 +57,7 @@ export default async function Events() {
         <div className="ds-container grid gap-14 pb-20 pt-14 lg:min-h-[calc(100vh-72px)] lg:grid-cols-12 lg:items-center">
           <InView className="lg:col-span-7" threshold={0}>
             <Kicker n="—" className="m-up">Events and workshops</Kicker>
-            <Display id="events-title" className="mt-7 text-[50px] text-ink sm:text-[76px] lg:text-[88px]">
+            <Display id="events-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">
               Where ideas, people and learning <Em className="text-graphite">come together.</Em>
             </Display>
             <p className="m-blur mt-8 max-w-[520px] text-[18px] leading-relaxed text-graphite" style={{ ["--m-base" as string]: "600ms" }}>
@@ -103,7 +105,7 @@ export default async function Events() {
             <InView className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-end" step={120}>
               <div className="lg:col-span-7">
                 <p className="m-up text-[12px] font-semibold uppercase tracking-[0.2em] text-white/50">Free live masterclass · Online</p>
-                <h2 id="featured-event" className="m-up mt-5 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[60px] lg:text-[72px]" style={idx(1)}>{String(next.title)}</h2>
+                <h2 id="featured-event" className="m-up mt-5 font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]" style={idx(1)}>{String(next.title)}</h2>
                 {next.description ? <p className="m-up mt-6 max-w-xl text-[17px] leading-relaxed text-white/65" style={idx(2)}>{String(next.description)}</p> : null}
               </div>
               <dl className="m-right grid grid-cols-2 gap-px overflow-hidden rounded-[22px] bg-white/10 lg:col-span-5" style={idx(2)}>
@@ -127,7 +129,7 @@ export default async function Events() {
             </InView>
           ) : (
             <InView className="mt-12 grid gap-10 lg:grid-cols-12">
-              <h2 id="featured-event" className="m-blur font-serif text-[34px] font-medium italic leading-[1.2] sm:text-[50px] lg:col-span-8">The next free masterclass will be announced here.</h2>
+              <h2 id="featured-event" className="m-blur font-serif italic lg:col-span-8 text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">The next free masterclass will be announced here.</h2>
               <div className="m-up lg:col-span-4" style={idx(1)}>
                 <p className="text-[16px] leading-relaxed text-white/60">Get the free resource and you will hear about the next date first.</p>
                 <div className="mt-6"><Button href="/free-resource" variant="inverse" arrow>Get the free resource</Button></div>

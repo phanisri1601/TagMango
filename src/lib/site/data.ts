@@ -18,13 +18,19 @@ export async function siteData() {
   return { g, mango: mango?.mango || null };
 }
 
+/** One question per line: "Question? | Answer". */
+const parseFaq = (v: unknown): [string, string][] | undefined => {
+  const out = String(v || "").split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0] && x[1]).map((x) => [x[0], x.slice(1).join(" | ")] as [string, string]);
+  return out.length ? out : undefined;
+};
+
 export async function sitePosts(userId?: string): Promise<{ posts: Post[]; sample: boolean }> {
   const rows = userId ? (await store.find("blogPosts", [["userId", userId]])).filter((p) => p.published !== false) : [];
-  if (!rows.length) return { posts: BLOG_SAMPLES, sample: true };
+  if (!rows.length) return { posts: BLOG_SAMPLES, sample: false };
   return {
     sample: false,
     posts: rows.sort((a, b) => String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt))).map((p) => ({
-      slug: String(p.slug), title: String(p.title), excerpt: String(p.excerpt || ""), body: String(p.body || ""), date: String(p.date || p.createdAt).slice(0, 10), image: p.image ? String(p.image) : undefined,
+      slug: String(p.slug), title: String(p.title), excerpt: String(p.excerpt || ""), body: String(p.body || ""), date: String(p.date || p.createdAt).slice(0, 10), image: p.image ? String(p.image) : undefined, directAnswer: p.directAnswer ? String(p.directAnswer) : undefined, tryThis: p.tryThis ? String(p.tryThis) : undefined, faq: parseFaq(p.faqText),
     })),
   };
 }

@@ -47,7 +47,7 @@ export function SectionHeader({
     <InView className={cx("flex flex-col gap-6", center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between")}>
       <div className={cx(center ? "max-w-2xl" : "max-w-[640px]")}>
         {eyebrow && <Eyebrow inverse={inverse} className="m-up">{eyebrow}</Eyebrow>}
-        <h2 id={id} className={cx("mt-4 font-display text-[32px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[40px] lg:text-[48px]", inverse ? "text-white" : "text-ink")} style={{ ["--m-base" as string]: "120ms" }}>
+        <h2 id={id} className={cx("mt-4 font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]", inverse ? "text-white" : "text-ink")} style={{ ["--m-base" as string]: "120ms" }}>
           <Words>{title}</Words>
         </h2>
         {description && <p className={cx("m-blur mt-4 text-[16px] leading-relaxed sm:text-[17px]", inverse ? "text-white/65" : "text-graphite")} style={{ ["--m-base" as string]: "450ms" }}>{description}</p>}

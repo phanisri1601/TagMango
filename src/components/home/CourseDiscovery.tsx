@@ -32,7 +32,7 @@ function StackCard({ c, n, total }: { c: Course; n: number; total: number }) {
   const t = TONES[(n - 1) % TONES.length];
   const cat = categoryOf(c.category);
   const flag = c.sample ? "Sample" : c.free ? "Free" : c.isNew ? "New" : "Programme";
-  const cta = c.sample ? "View sample details" : c.free ? "Start free" : "View course";
+  const cta = c.sample ? "View sample details" : c.free ? "Start free" : "View programme";
   return (
     <article className={cx("sc-card group relative grid origin-top overflow-hidden rounded-[28px] border shadow-[0_-18px_50px_-30px_rgba(20,20,19,0.5)] lg:h-[520px] lg:grid-cols-[1.05fr_1fr]", t.card)}>
       <div className="order-2 flex min-w-0 flex-col p-6 sm:p-9 lg:order-1 lg:p-11">
@@ -153,12 +153,12 @@ export default function CourseDiscovery({ courses }: { courses: Course[] }) {
       <div className="ds-container">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-graphite"><span aria-hidden className="h-px w-10 bg-ink" />Course discovery</p>
-            <h2 id="courses-title" className="mt-5 font-display text-[36px] font-bold leading-[1.06] tracking-[-0.03em] text-ink sm:text-[50px]">Start with a course built to <Em className="text-graphite">change how you work</Em></h2>
+            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-graphite"><span aria-hidden className="h-px w-10 bg-ink" />Programme discovery</p>
+            <h2 id="courses-title" className="mt-5 font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Start with a course built to <Em className="text-graphite">change how you work</Em></h2>
             <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-graphite">Expert-led programmes, live sessions and free ways in. Scroll to look through them.</p>
           </div>
           <div className="flex flex-col items-start gap-4 lg:items-end">
-            <div role="tablist" aria-label="Course lists" className="flex max-w-full gap-6 overflow-x-auto border-b border-line-strong">
+            <div role="tablist" aria-label="Programme lists" className="flex max-w-full gap-6 overflow-x-auto border-b border-line-strong">
               {tabs.map((t) => (
                 <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className={cx("relative whitespace-nowrap pb-3 text-[15px] font-semibold transition-colors", tab === t.key ? "text-ink" : "text-graphite hover:text-ink")}>
                   {t.label}<sup className="ml-1 text-[11px] font-semibold">{pad(t.list.length)}</sup>

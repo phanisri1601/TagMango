@@ -16,7 +16,7 @@ export default function Start() {
       <div className="mx-auto max-w-[1180px]">
         <Reveal className="text-center">
           <p className={`text-[#5c5a55] ${eyebrow}`}>Where to begin</p>
-          <h2 className="mt-4 font-display text-[clamp(34px,5vw,62px)] font-bold leading-[1.05] tracking-[-0.02em]">Start free. <span className={accent}>Go further when ready.</span></h2>
+          <h2 className="mt-4 font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Start free. <span className={accent}>Go further when ready.</span></h2>
         </Reveal>
         <div className="relative mt-16">
           <Reveal className="pointer-events-none absolute inset-x-[12%] top-[27px] hidden lg:block"><div className="h-px origin-left bg-[#141413] [animation:draw-line_1.8s_var(--ease-out-expo)_both_0.3s]" /></Reveal>

@@ -26,7 +26,7 @@ export function Kicker({ n, children, inverse = false, className = "" }: { n?: s
 export function Display({ children, as = "h1", className = "", id }: { children: React.ReactNode; as?: "h1" | "h2"; className?: string; id?: string }) {
   const Tag = as;
   return (
-    <Tag id={id} className={cx("font-display font-bold leading-[0.98] tracking-[-0.04em]", className)} style={{ ["--m-base" as string]: "120ms" }}>
+    <Tag id={id} className={cx("font-display", className)} style={{ ["--m-base" as string]: "120ms" }}>
       <Words>{children}</Words>
     </Tag>
   );
@@ -37,7 +37,7 @@ export function Heading({ n, kicker, title, lead, inverse = false, center = fals
   return (
     <InView className={cx(center ? "mx-auto max-w-3xl text-center" : "max-w-3xl", className)}>
       <Kicker n={n} inverse={inverse} className={cx("m-up", center && "justify-center")}>{kicker}</Kicker>
-      <Display as="h2" id={id} className={cx("mt-5 text-[34px] sm:text-[46px] lg:text-[56px]", inverse ? "text-white" : "text-ink")}>{title}</Display>
+      <Display as="h2" id={id} className={cx("mt-5 text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]", inverse ? "text-white" : "text-ink")}>{title}</Display>
       {lead && <p className={cx("m-blur mt-5 text-[17px] leading-relaxed sm:text-[18px]", inverse ? "text-white/65" : "text-graphite", center && "mx-auto max-w-2xl")} style={{ ["--m-base" as string]: "450ms" }}>{lead}</p>}
     </InView>
   );
@@ -125,7 +125,7 @@ export function PageCta({ kicker, title, text, primary, secondary }: { kicker?: 
               <div className="relative z-[1] grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
                 <div>
                   {kicker && <Kicker inverse className="m-up">{kicker}</Kicker>}
-                  <Display as="h2" className="mt-5 text-[38px] text-white sm:text-[54px] lg:text-[64px]">{title}</Display>
+                  <Display as="h2" className="mt-5 text-white text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">{title}</Display>
                   {text && <p className="m-blur mt-5 max-w-lg text-[17px] leading-relaxed text-white/65" style={{ ["--m-base" as string]: "500ms" }}>{text}</p>}
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row lg:justify-end" style={{ ["--m-base" as string]: "650ms" }}>

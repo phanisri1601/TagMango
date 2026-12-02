@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const PRIVATE = ["/admin/:path*", "/admin", "/reviewer", "/web/:path*", "/login", "/signup/:path*", "/signup", "/api/:path*", "/invoice/:path*", "/portal", "/learn/:path*", "/learn"];
+const PRIVATE = ["/admin/:path*", "/admin", "/reviewer", "/web/:path*", "/login", "/signup/:path*", "/signup", "/api/:path*", "/invoice/:path*", "/portal", "/learn/:path*", "/learn", "/enrol", "/confirmation", "/unsubscribe"];
 
 const nextConfig: NextConfig = {
   // Lets a second dev server (e.g. an automated test run) use its own build folder instead of corrupting .next

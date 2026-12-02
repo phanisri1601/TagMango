@@ -1,19 +1,18 @@
+import { meta } from "@/lib/site/facts";
 import Image from "next/image";
 import { siteData } from "@/lib/site/data";
 import { MENTOR } from "@/lib/home/content";
 import { Button, cx } from "@/components/home/primitives";
 import { InView, Spot } from "@/components/home/motion";
 import { idx } from "@/components/home/stagger";
-import { Display, EditorialImage, Em, Heading, Kicker, PageCta, QuoteBlock, ScrollCue, Statement, WordBand } from "@/components/editorial/Editorial";
+import { Display, EditorialImage, Em, Heading, Kicker, PageCta, QuoteBlock, ScrollCue, WordBand } from "@/components/editorial/Editorial";
 import SectionNav from "@/components/editorial/SectionNav";
 import Photo from "@/components/home/Photo";
-import Icon from "@/components/home/icon";
-import { FEATURES } from "@/lib/home/content";
+import JsonLd, { personSchema } from "@/components/site/JsonLd";
+import { Band, Lines } from "@/components/site/pg";
+import { CREDENTIALS, SITE } from "@/lib/site/facts";
 
-export const metadata = {
-  title: "About",
-  description: "The story, mission and philosophy behind Nitienaa Rao's learning platform and THE HUMAN OS™ programme.",
-};
+export const metadata = meta("About Nitienaa Rao | Identity and Leadership Coach", "Nitienaa Rao is a Transformational Identity and Leadership Coach with 25+ years of experience, working with senior professionals stuck in a pattern.", "/about");
 
 const BELIEFS = [
   { t: "A pattern is not a flaw.", d: "It formed for a good reason and kept running. Seeing it clearly is not blame. It is the first step to choosing a different response." },
@@ -53,21 +52,21 @@ export default async function About() {
 
   const CHAPTERS = [
     { k: "Foundations", t: "Educated at Harvard, IIM Bangalore and Symbiosis", d: "Three institutions that shaped how she thinks about people, brands and decisions." },
-    { k: "Two decades", t: "20+ years in brand and communications", d: "Boardrooms and high-performance rooms, where the same human patterns show up under pressure." },
-    { k: "Building", t: "₹170 Cr+ in growth capital raised as a co-founder", d: "First-hand experience of how capable people decide, stall and recover." },
+    { k: "25+ years", t: "25+ years in brand, PR and communications", d: "Boardrooms and high-performance rooms, where the same human patterns show up under pressure." },
     { k: "The shift", t: `${coach}, ${MENTOR.role}`, d: "Helping capable people see the pattern that keeps them stuck, and change it." },
     { k: "Today", t: programme, d: "A six-week path from seeing the pattern to changing how you respond, with live classes, practice and feedback." },
   ];
 
   return (
     <>
+      <JsonLd data={personSchema} />
       {/* 1 — Cinematic brand hero: magazine cover */}
       <section aria-labelledby="about-title" className="relative overflow-hidden bg-paper">
         <div aria-hidden className="pointer-events-none absolute -left-10 top-6 select-none font-display text-[34vw] font-bold leading-none tracking-[-0.06em] text-ink/[0.035] lg:text-[26vw]">About</div>
         <div className="ds-container relative grid gap-12 pb-16 pt-12 lg:min-h-[calc(100vh-72px)] lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-20">
           <InView className="lg:col-span-7" threshold={0}>
             <Kicker n="01" className="m-up">About the platform</Kicker>
-            <Display id="about-title" className="mt-7 text-[52px] text-ink sm:text-[76px] lg:text-[92px] xl:text-[108px]">
+            <Display id="about-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">
               Learning that <Em className="text-graphite">changes</Em> how you respond.
             </Display>
             <p className="m-blur mt-8 max-w-[520px] text-[18px] leading-relaxed text-graphite" style={{ ["--m-base" as string]: "600ms" }}>
@@ -84,8 +83,8 @@ export default async function About() {
             <EditorialImage src={MENTOR.photo} alt={`${coach}, ${MENTOR.role}`} priority sizes="(min-width: 1024px) 40vw, 90vw" className="aspect-[4/5] rounded-[24px] ds-shadow-lg" imgClassName="object-cover object-[50%_18%]" base={200} />
             <InView className="absolute -bottom-6 -left-4 sm:-left-10" threshold={0}>
               <div className="m-left rounded-2xl border border-line bg-white px-5 py-4 ds-shadow-lg" style={{ ["--m-base" as string]: "1000ms" }}>
-                <p className="font-serif text-[30px] font-medium italic leading-none text-ink">20+</p>
-                <p className="mt-1 text-[12.5px] text-graphite">years in brand and communications</p>
+                <p className="font-serif text-[30px] font-medium italic leading-none text-ink">25+</p>
+                <p className="mt-1 text-[12.5px] text-graphite">years in brand, PR and communications</p>
               </div>
             </InView>
           </div>
@@ -95,16 +94,30 @@ export default async function About() {
       <WordBand words={["Notice", "Name", "Map", "Change", "Hold"]} inverse speed={45} />
 
       {/* 2 — Brand introduction */}
-      <section aria-labelledby="intro-title" className="bg-white py-24 sm:py-32">
+      <section aria-labelledby="intro-title" className="bg-white py-20 sm:py-24">
         <div className="ds-container">
-          <Kicker n="02" className="mb-10">Introduction</Kicker>
-          <h2 id="intro-title" className="sr-only">Introduction</h2>
-          <Statement className="max-w-5xl">
-            Most of what we call personality is a set of <Em className="text-graphite">patterns</Em> that formed for good reasons and now run without a vote.
-          </Statement>
-          <InView className="mt-16 grid gap-10 md:grid-cols-12" step={120}>
-            <p className="m-up text-[18px] leading-relaxed text-graphite md:col-span-5 md:col-start-6">{coach} works with people who are capable, well-liked and still stuck in a loop: the same reaction, the same regret, a different day.</p>
-            <p className="m-up text-[18px] leading-relaxed text-graphite md:col-span-5 md:col-start-6" style={idx(1)}>When a pattern has a name, it loses some of its grip. {programme} is the programme built from that idea: a six-week path from seeing the pattern to changing how you respond.</p>
+          <InView threshold={0.15} step={110}>
+            <Kicker n="02" className="m-up">Introduction</Kicker>
+            <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
+              <h2 id="intro-title" className="m-up font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink lg:col-span-7" style={idx(1)}>
+                Most of what we call personality is a set of <Em className="text-graphite">patterns</Em> that formed for good reasons and now run without a vote.
+              </h2>
+              <p className="m-up self-end border-l-2 border-ink pl-6 text-[17px] leading-relaxed text-graphite lg:col-span-5" style={idx(2)}>{coach} works with people who are capable, well-liked and still stuck in a loop: the same reaction, the same regret, a different day.</p>
+            </div>
+          </InView>
+
+          <InView as="ul" step={110} className="mt-12 grid overflow-hidden rounded-[24px] border border-ink/15 bg-paper md:grid-cols-3 md:divide-x md:divide-ink/15" threshold={0.1}>
+            {[
+              ["Capable, and still stuck", "Not a lack of skill. A response run so often it stopped being a choice."],
+              ["A name loosens the grip", "Plain, accurate and without blame. A named pattern loses some of its hold."],
+              ["A six-week path", `${programme}: from seeing the pattern to changing how you respond.`],
+            ].map(([t, d], i) => (
+              <li key={t} className="m-up border-b border-ink/15 p-7 last:border-b-0 md:border-b-0" style={idx(i)}>
+                <span className="font-display text-[15px] font-semibold text-graphite [font-variant-numeric:lining-nums]">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 font-display text-[clamp(18px,1.7vw,21px)] font-semibold leading-snug text-ink">{t}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-graphite">{d}</p>
+              </li>
+            ))}
           </InView>
         </div>
       </section>
@@ -124,12 +137,12 @@ export default async function About() {
             <span aria-hidden className="absolute bottom-2 left-[27px] top-2 w-px bg-line-strong" />
             {CHAPTERS.map((c, i) => (
               <li key={c.k}>
-                <InView className="relative grid grid-cols-[56px_1fr] gap-6 pb-14 last:pb-0">
+                <InView className="relative grid grid-cols-[56px_1fr] gap-6 pb-10 last:pb-0">
                   <span className="m-scale relative z-10 grid h-14 w-14 place-items-center rounded-full border border-ink bg-paper font-serif text-[20px] italic text-ink">{String(i + 1).padStart(2, "0")}</span>
                   <div className="pt-2">
                     <p className="m-up text-[12px] font-semibold uppercase tracking-[0.2em] text-graphite">{c.k}</p>
-                    <h3 className="m-up mt-3 font-display text-[24px] font-semibold leading-tight tracking-tight text-ink sm:text-[30px]" style={idx(1)}>{c.t}</h3>
-                    <p className="m-up mt-3 max-w-md text-[16px] leading-relaxed text-graphite" style={idx(2)}>{c.d}</p>
+                    <h3 className="m-up mt-3 font-display text-[clamp(18px,1.7vw,21px)] font-semibold leading-snug text-ink" style={idx(1)}>{c.t}</h3>
+                    <p className="m-up mt-2 max-w-md text-[15px] leading-relaxed text-graphite" style={idx(2)}>{c.d}</p>
                   </div>
                 </InView>
               </li>
@@ -187,9 +200,9 @@ export default async function About() {
           <InView as="ul" className="mt-16 border-t border-ink" step={120}>
             {BELIEFS.map((b, i) => (
               <li key={b.t} className="m-up group border-b border-line" style={idx(i)}>
-                <div tabIndex={0} className="grid gap-4 py-10 outline-none transition-colors duration-500 focus-visible:bg-paper md:grid-cols-12 md:items-baseline">
+                <div tabIndex={0} className="grid gap-4 py-7 outline-none transition-colors duration-500 focus-visible:bg-paper md:grid-cols-12 md:items-baseline">
                   <span className="font-serif text-[22px] italic text-graphite md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="font-display text-[34px] font-bold leading-[1.05] tracking-[-0.035em] text-ink transition-transform duration-500 group-hover:translate-x-3 sm:text-[52px] lg:text-[64px] md:col-span-7">{b.t}</p>
+                  <p className="font-display text-[clamp(22px,2.4vw,32px)] font-semibold leading-[1.15] tracking-[-0.015em] text-ink transition-transform duration-500 group-hover:translate-x-3 md:col-span-7">{b.t}</p>
                   <p className="text-[16px] leading-relaxed text-graphite transition-all duration-500 md:col-span-4 md:translate-y-2 md:opacity-60 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">{b.d}</p>
                 </div>
               </li>
@@ -238,7 +251,7 @@ export default async function About() {
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/10" />
               <InView className="absolute inset-x-0 bottom-0 p-8 text-white sm:p-14">
                 <Kicker n="07" inverse className="m-up">What makes us different</Kicker>
-                <Display as="h2" id="difference-title" className="mt-6 text-[40px] text-white sm:text-[56px]">Built for people who want a <Em className="text-mist">method</Em>.</Display>
+                <Display as="h2" id="difference-title" className="mt-6 text-white text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Built for people who want a <Em className="text-mist">method</Em>.</Display>
               </InView>
             </div>
           </div>
@@ -263,7 +276,7 @@ export default async function About() {
         <div className="ds-container grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Heading n="08" kicker="Learning community" id="community-title" title={<>People who are capable and <Em className="text-graphite">still stuck</Em> in a loop</>} lead="You do well at work and for others. The same reaction keeps coming back anyway. You are in good company." />
-            <div className="mt-10"><Button href="/stories" variant="secondary" arrow>Read learner stories</Button></div>
+            <div className="mt-10"><Button href="/stories" variant="secondary" arrow>Read their stories</Button></div>
             <InView aria-hidden className="mt-12 grid grid-cols-2 gap-3" step={140}>
               <div className="m-clip group relative aspect-[4/5] overflow-hidden rounded-[20px]"><Photo k="mentorWindow" alt="" className="h-full w-full" sizes="(min-width: 1024px) 20vw, 50vw" /></div>
               <div className="m-clip group relative mt-10 aspect-[4/5] overflow-hidden rounded-[20px]" style={{ ["--m-base" as string]: "200ms" }}><Photo k="casualTalk" alt="" className="h-full w-full" sizes="(min-width: 1024px) 20vw, 50vw" /></div>
@@ -284,26 +297,10 @@ export default async function About() {
       </section>
 
       {/* Platform highlights */}
-      <section id="highlights" aria-labelledby="highlights-title" className="scroll-mt-24 bg-ink py-24 text-white sm:py-32">
-        <div className="ds-container grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Heading inverse kicker="Platform highlights" id="highlights-title" title={<>Everything in <Em className="text-mist">one portal</Em></>} lead="What you get as a learner, today." />
-            <div className="group relative mt-10 aspect-[4/3] overflow-hidden rounded-[22px]"><Photo k="laptopLearner" className="h-full w-full" sizes="(min-width: 1024px) 40vw, 100vw" /></div>
-          </div>
-          <InView as="ul" className="grid gap-px self-start overflow-hidden rounded-[22px] border border-white/10 bg-white/10 sm:grid-cols-2 lg:col-span-7" step={70}>
-            {FEATURES.map((f, i) => (
-              <li key={f.title} className="m-up bg-ink p-7" style={idx(i)}>
-                <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/15"><Icon name={f.icon} className="h-5 w-5" /></span>
-                <h3 className="mt-5 text-[17px] font-semibold">{f.title}</h3>
-                <p className="mt-1.5 text-[14.5px] leading-relaxed text-white/60">{f.desc}</p>
-              </li>
-            ))}
-          </InView>
-        </div>
-      </section>
+      <SectionNav items={[{ id: "story", label: "Story" }, { id: "mission", label: "Mission" }, { id: "approach", label: "Approach" }, { id: "philosophy", label: "Philosophy" }, { id: "values", label: "Values" }, { id: "difference", label: "Difference" }, { id: "community", label: "Community" }]} />
 
-      <SectionNav items={[{ id: "story", label: "Story" }, { id: "mission", label: "Mission" }, { id: "approach", label: "Approach" }, { id: "philosophy", label: "Philosophy" }, { id: "values", label: "Values" }, { id: "difference", label: "Difference" }, { id: "community", label: "Community" }, { id: "highlights", label: "Platform" }]} />
-
+      {/* Added from the scope review: credentials and beliefs */}
+      <Band label="Background" title="Credentials"><Lines items={[`${SITE.years} years in ${SITE.background}`, ...CREDENTIALS.map((c) => `${c.place}: ${c.what}${c.when ? `, ${c.when}` : ""}`)]} /></Band>
       {/* 9 — Final CTA */}
       <PageCta kicker="Begin" title={<>Start by naming your <Em className="text-mist">pattern</Em>.</>} text="The free Pattern Check takes five minutes. Or apply for the programme and we will be in touch." primary={["Get the free resource", "/free-resource"]} secondary={["Apply", "/apply"]} />
     </>

@@ -26,7 +26,7 @@ export default function Mirror() {
       <div className="mx-auto max-w-[1180px]">
         <Reveal>
           <p className={`text-[#5c5a55] ${eyebrow}`}>The Pattern Check</p>
-          <h2 className="mt-4 max-w-3xl font-display text-[clamp(34px,5vw,62px)] font-bold leading-[1.05] tracking-[-0.02em]">Which one sounds <span className={accent}>like you?</span></h2>
+          <h2 className="mt-4 max-w-3xl font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Which one sounds <span className={accent}>like you?</span></h2>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#5c5a55]">Tick the statements that feel true. Watch which pattern is running the loudest.</p>
         </Reveal>
 

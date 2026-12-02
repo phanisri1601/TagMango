@@ -53,7 +53,7 @@ export default function Hero() {
           <p className={`animate-rise inline-flex items-center gap-2.5 rounded-full border border-white/15 px-4 py-2 text-white/75 ${eyebrow} !text-[11px]`}>
             <span className="animate-glow h-1.5 w-1.5 rounded-full bg-white" />Transformational identity mentoring
           </p>
-          <h1 className="mt-7 font-display text-[clamp(38px,min(5vw,9.4vh),76px)] font-bold leading-[1.02] tracking-[-0.025em]">
+          <h1 className="mt-7 font-display text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">
             <Line d={0.1}>Knowing better</Line>
             <Line d={0.22}>and doing better</Line>
             <Line d={0.34} className={`text-[1.08em] text-[#e9e6e0] ${accent}`}>are not the same thing.</Line>

@@ -9,7 +9,7 @@ export type Photo = { src: string; alt: string; credit?: string };
 const u = (id: string, alt: string): Photo => ({ src: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`, alt, credit: "Unsplash" });
 
 export const PHOTOS = {
-  mentor: { src: "/nitienaa-rao.webp", alt: "Nitienaa Rao, Transformational Identity Mentor" },
+  mentor: { src: "/nitienaa-rao.webp", alt: "Nitienaa Rao, Transformational Identity and Leadership Coach" },
 
   workshopRoom: u("photo-1524178232363-1fb2b075b655", "Learners in a bright classroom facing a projector screen"),
   facilitator: u("photo-1664382953481-141e97ad9825", "A facilitator explaining an idea to a small group"),

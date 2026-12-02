@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site/facts";
 import SiteForm from "@/components/site/SiteForm";
 import { H1, Label, Section } from "@/components/site/ui";
 import { siteData } from "@/lib/site/data";
@@ -5,7 +6,8 @@ import { DEFAULT_CONSENT } from "@/lib/growth/model";
 
 import { Head, Steps, Checks } from "@/components/site/blocks";
 
-export const metadata = { title: "Free resource" };
+export const metadata = {
+  alternates: { canonical: `${SITE.url}/pattern-check` }, title: "Free resource" };
 
 export default async function FreeResource() {
   const { g } = await siteData();

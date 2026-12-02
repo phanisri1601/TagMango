@@ -35,6 +35,7 @@
     ".next-kyc/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
+    ".next-check/types/**/*.ts"
   ],
   "exclude": [
     ".agent-data",
