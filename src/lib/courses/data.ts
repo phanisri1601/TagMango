@@ -1,6 +1,7 @@
 import "server-only";
 import { store } from "../db";
 import { siteGrowth } from "../site/data";
+import { isExample } from "../site/facts";
 import { CATEGORY_LIST, STATIC_COURSES, type CategoryKey, type Course, type Level } from "./catalog";
 
 const LEVELS: Level[] = ["Beginner", "Intermediate", "Advanced", "All levels"];
@@ -10,7 +11,7 @@ export async function allCourses(): Promise<Course[]> {
   try {
     const g = await siteGrowth();
     if (!g) return STATIC_COURSES;
-    const rows = (await store.find("courses", [["userId", g.userId]])).filter((c) => c.published);
+    const rows = (await store.find("courses", [["userId", g.userId]])).filter((c) => c.published && !isExample(c.title));
     const coach = String(g.coachName || "Nitienaa Rao");
     const db: Course[] = rows.map((c) => {
       const chapters = ((c.sections as { chapters?: unknown[] }[]) || []).reduce((n, s) => n + (s.chapters?.length || 0), 0);

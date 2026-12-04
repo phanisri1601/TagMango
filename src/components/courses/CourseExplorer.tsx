@@ -51,7 +51,7 @@ export default function CourseExplorer({ courses, initialCategory }: { courses: 
   return (
     <div>
       {/* controls */}
-      <div className="sticky top-[72px] z-30 -mx-5 border-b border-line bg-paper/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 xl:-mx-10 xl:px-10">
+      <div className="sticky top-[var(--header-h)] z-30 -mx-5 border-b border-line bg-paper/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 xl:-mx-10 xl:px-10">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <label className="relative flex-1">
             <span className="sr-only">Search courses</span>

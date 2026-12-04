@@ -30,7 +30,7 @@ export default async function Stories() {
     <>
       {/* 1 — Hero: the three questions every story answers */}
       <section aria-labelledby="stories-title" className="relative overflow-hidden bg-paper">
-        <div className="ds-container grid gap-14 pb-20 pt-14 lg:min-h-[calc(100vh-72px)] lg:grid-cols-12 lg:items-center">
+        <div className="ds-container grid gap-14 pb-20 pt-14 lg:min-h-[calc(100vh-var(--header-h))] lg:grid-cols-12 lg:items-center">
           <InView className="lg:col-span-7" threshold={0}>
             <Kicker n="—" className="m-up">Stories</Kicker>
             <Display id="stories-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">

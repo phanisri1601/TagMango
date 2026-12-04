@@ -2,6 +2,7 @@ import "server-only";
 import { store } from "../db";
 import { siteData, siteMasterclasses, sitePosts, siteStories } from "../site/data";
 import { readingMinutes } from "../site/blog";
+import { isExample } from "../site/facts";
 import { MENTOR } from "./content";
 
 export type HomeCourse = {
@@ -47,7 +48,7 @@ export async function homeData(): Promise<{ courses: HomeCourse[]; stories: Home
     const price = mango ? (mango.type === "Free" ? 0 : Number(mango.discountPrice || mango.price || 0)) : null;
     courses.push({
       id: "programme",
-      title: mango ? s(mango.title) : programme,
+      title: mango && !isExample(mango.title) ? s(mango.title) : programme,
       desc: mango?.description ? s(mango.description).split("\n")[0].slice(0, 160) : "A six-week programme to see the pattern that runs your choices and build a different response.",
       href: "/programme",
       instructor,

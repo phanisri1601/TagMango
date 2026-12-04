@@ -276,7 +276,7 @@ export default function Stories({ stories }: { stories: HomeStory[] }) {
           <div ref={heading} className="text-center will-change-transform">{title}</div>
         </div>
 
-        <ul className="pointer-events-none absolute inset-x-0 bottom-0 top-[72px]">
+        <ul className="pointer-events-none absolute inset-x-0 bottom-0 top-[var(--header-h)]">
           {cards.map((c, i) => (
             <li
               key={c.id}

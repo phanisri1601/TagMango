@@ -33,7 +33,7 @@ export default function HumanOS() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Course", name: SITE.programme, description: "A six-week live leadership cohort for senior professionals stuck in a pattern.", provider: { "@type": "Person", name: SITE.name, url: SITE.url }, offers: { "@type": "Offer", price: PRICE.inr, priceCurrency: "INR", url: `${SITE.url}/the-human-os` } }} />
       <Hero
         eyebrow="Six weeks · 20 to 25 seats · By application"
-        title={<span className="whitespace-nowrap">{SITE.programme}</span>}
+        title={<span className="whitespace-nowrap [font-size:min(1em,8.4vw)]">{SITE.programme}</span>}
         sub="A six-week leadership cohort for people who are good at their jobs and feeling stuck in a senior role anyway. Find the one pattern running your week, give it a name, and change what happens next."
         aside={<div className="space-y-6"><Art src="facilitator" ratio="aspect-[16/10]" /><Facts rows={[["Price", PRICE.text], ["Next cohort", COHORT.start], ["Seats left", seats], ["Applications close", COHORT.applyBy]]} /></div>}
       >

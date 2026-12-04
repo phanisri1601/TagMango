@@ -122,7 +122,7 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
                     <span className="mt-1 block max-w-2xl text-[15px] text-white/60">{p.desc}</span>
                   </span>
                   <span className={cx("inline-flex items-center gap-2 justify-self-start rounded-full px-4 py-2 text-[13px] font-semibold sm:justify-self-end", p.status === "open" ? "bg-white text-ink" : "border border-white/25 text-white/80")}>
-                    {p.status === "open" ? "Enrolling" : "Register interest"} <ArrowRight className="h-4 w-4" />
+                    {p.cta} <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>
               </li>

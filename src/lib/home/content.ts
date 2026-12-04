@@ -1,4 +1,5 @@
 import type { PhotoKey } from "../media";
+import { SITE, WHATSAPP_URL } from "@/lib/site/facts";
 /**
  * Homepage copy in one place. Numbers on the page never come from here: course counts, learner totals and
  * testimonials are read from the database (see ./data.ts) and hidden when there is nothing real to show.
@@ -61,16 +62,13 @@ export const JOURNEY = [
   { title: "Achieve your goals", desc: "Finish with a verifiable certificate and a clear next step.", meta: "Certificate · Next step" },
 ] as const;
 
-/**
- * Learning paths. `href` + `status: "open"` for paths that are live on the platform; the others invite people to
- * register interest through the application form until they launch. Edit freely.
- */
-export const PATHS: { title: string; desc: string; skills: string[]; status: "open" | "soon"; href: string; cover: number; photo: PhotoKey }[] = [
-  { title: "Full Stack Development", desc: "From the first line of HTML to shipping a working web application, one layer at a time.", skills: ["Front end", "APIs", "Databases", "Deployment"], status: "soon", href: "/apply", cover: 1, photo: "headphonesLearner" },
-  { title: "UI/UX Design", desc: "Research, wireframe, prototype and test interfaces people find easy to use.", skills: ["Research", "Wireframes", "Prototyping", "Usability"], status: "soon", href: "/apply", cover: 0, photo: "stickyWall" },
-  { title: "Digital Marketing", desc: "Plan campaigns, write copy that converts and read the numbers behind them.", skills: ["Strategy", "Content", "Paid media", "Analytics"], status: "soon", href: "/apply", cover: 2, photo: "presentationScreen" },
-  { title: "Data Analytics", desc: "Ask better questions of data, clean it, analyse it and present what it means.", skills: ["Spreadsheets", "SQL", "Visualisation", "Storytelling"], status: "soon", href: "/apply", cover: 3, photo: "studyTogether" },
-  { title: "Business Skills", desc: "Communicate, decide and lead with clarity, starting with the patterns that run your choices.", skills: ["Self-awareness", "Decisions", "Leadership", "Communication"], status: "open", href: "/programme", cover: 4, photo: "tableMeeting" },
+/** The ways in, listed as journeys. `cta` is the label on each row; `status: "open"` highlights it. */
+export const PATHS: { title: string; desc: string; skills: string[]; status: "open" | "soon"; cta: string; href: string; cover: number; photo: PhotoKey }[] = [
+  { title: "THE HUMAN OS™", desc: "A six-week leadership cohort: find the pattern running your week, name it and change what happens next.", skills: ["Six weeks", "Live cohort", "Written feedback"], status: "open", cta: "Apply", href: "/the-human-os", cover: 4, photo: "tableMeeting" },
+  { title: "Private Mentorship", desc: "One to one, for when a room is too public.", skills: ["One to one", "Online", "Confidential"], status: "open", cta: "By application", href: "/private-mentorship", cover: 1, photo: "mentorWindow" },
+  { title: "Workshops", desc: "One pattern, one sitting, a small room.", skills: ["Small group", "One sitting", "Guided exercise"], status: "soon", cta: "See dates", href: "/workshops", cover: 0, photo: "stickyWall" },
+  { title: "For Organisations", desc: "For leadership teams that are stuck, not short on skill.", skills: ["Offsites", "In-house cohort", "Talks"], status: "soon", cta: "Start a conversation", href: "/for-organisations", cover: 2, photo: "presentationScreen" },
+  { title: "The Pattern Check", desc: "A free PDF. Five minutes. Mildly uncomfortable.", skills: ["Free", "PDF", "Five minutes"], status: "soon", cta: "Get it free", href: "/pattern-check", cover: 3, photo: "studyTogether" },
 ];
 
 /** Only features that exist in the product today (learner portal, course player, certificates). */
@@ -85,12 +83,13 @@ export const FEATURES = [
 ] as const;
 
 /** Add profile URLs to show the icons in the footer. Empty entries are hidden. */
-export const SOCIALS: { name: "Instagram" | "LinkedIn" | "YouTube" | "X" | "Facebook"; href: string }[] = [
-  { name: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "" },
-  { name: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL || "" },
-  { name: "YouTube", href: "" },
-  { name: "X", href: "" },
-  { name: "Facebook", href: "" },
+export const SOCIALS: { name: "Instagram" | "LinkedIn" | "YouTube" | "X" | "Facebook" | "WhatsApp"; href: string }[] = [
+  { name: "Instagram", href: SITE.instagram },
+  { name: "LinkedIn", href: SITE.linkedin },
+  { name: "YouTube", href: SITE.youtube },
+  { name: "X", href: SITE.x },
+  { name: "Facebook", href: SITE.facebook },
+  { name: "WhatsApp", href: WHATSAPP_URL },
 ];
 
 export const FOOTER_COLUMNS = [

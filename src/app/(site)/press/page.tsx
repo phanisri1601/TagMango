@@ -12,7 +12,7 @@ export default async function Press() {
   return (
     <>
     <Section>
-      <Label>Footer and utility</Label>
+      <Label>Media</Label>
       <H1 className="mt-4">Press and media</H1>
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         <Card strong><h2 className="text-[clamp(20px,1.9vw,24px)] font-semibold leading-[1.15] tracking-[-0.015em]" style={serif}>Short bio</h2><p className="mt-3 text-[16px] font-light leading-relaxed text-[#5c5a55]">{coach} is a {SITE.title} with more than {SITE.years} years of experience in {SITE.background}. She works with capable senior professionals who are stuck in a pattern they can see but can&apos;t stop. Her six-week leadership cohort, {g?.programme || SITE.programme}, runs by application.</p></Card>

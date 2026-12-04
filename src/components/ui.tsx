@@ -8,20 +8,24 @@ export function Logo({
   dark = false,
   href = "/",
   src = "/tagmango/NR%20-%20Logo%20(2).png",
+  width = 2170,
+  height = 725,
 }: {
   className?: string;
   imageClassName?: string;
   dark?: boolean;
   href?: string;
   src?: string;
+  width?: number;
+  height?: number;
 }) {
   return (
     <Link href={href} className={`inline-flex shrink-0 items-center ${className}`} aria-label={`${BRAND} home`}>
       <Image
         src={src}
         alt=""
-        width={2170}
-        height={725}
+        width={width}
+        height={height}
         className={`block h-auto w-[120px] max-w-full object-contain ${dark ? "invert" : ""} ${imageClassName}`}
       />
     </Link>

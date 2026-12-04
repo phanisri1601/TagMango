@@ -92,7 +92,7 @@
 }
 
 html {
-  scroll-padding-top: 88px;
+  scroll-padding-top: calc(var(--header-h) + 16px);
   scroll-behavior: smooth;
 }
 
@@ -563,3 +563,7 @@ em .m-wordwrap { padding-inline: 0.06em 0.16em; margin-inline: -0.06em -0.16em; 
 .theme-brand .font-display { font-size-adjust: 0.5; }
 
 @keyframes fc-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Height of the fixed site header. Pages and menus that sit under it read this value. */
+:root { --header-h: 76px; }
+@media (min-width: 1024px) { :root { --header-h: 88px; } }

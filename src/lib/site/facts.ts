@@ -17,12 +17,20 @@ export const SITE = {
   url: (env("NEXT_PUBLIC_APP_URL") || "https://tag-mango-olive.vercel.app").replace(/\/$/, ""),
   email: env("NEXT_PUBLIC_CONTACT_EMAIL"),
   pressEmail: env("NEXT_PUBLIC_PRESS_EMAIL") || env("NEXT_PUBLIC_CONTACT_EMAIL"),
-  linkedin: env("NEXT_PUBLIC_LINKEDIN_URL"),
-  instagram: env("NEXT_PUBLIC_INSTAGRAM_URL"),
+  linkedin: env("NEXT_PUBLIC_LINKEDIN_URL") || "https://www.linkedin.com/in/nitienaa-rao/",
+  instagram: env("NEXT_PUBLIC_INSTAGRAM_URL") || "https://www.instagram.com/nitienaa.rao",
+  youtube: env("NEXT_PUBLIC_YOUTUBE_URL") || "https://www.youtube.com/@NitienaaRao",
+  facebook: env("NEXT_PUBLIC_FACEBOOK_URL"),
+  x: env("NEXT_PUBLIC_X_URL"),
+  /** WhatsApp number with country code, e.g. 919876543210. */
+  whatsapp: env("NEXT_PUBLIC_WHATSAPP_NUMBER"),
   city: env("NEXT_PUBLIC_CITY"),
   /** Link to book the short call once an application looks like a fit. */
   bookingUrl: env("NEXT_PUBLIC_BOOKING_URL"),
 };
+
+/** Dashboard entries titled "Example: …" are test records; public pages leave them out. */
+export const isExample = (title: unknown) => /^\s*example\s*:/i.test(String(title || ""));
 
 export const PRICE = { inr: 75000, text: "₹75,000 + GST", gst: "18% GST" };
 
@@ -48,7 +56,14 @@ export const CREDENTIALS = [
 export const SOCIALS = [
   { name: "LinkedIn", href: SITE.linkedin },
   { name: "Instagram", href: SITE.instagram },
+  { name: "YouTube", href: SITE.youtube },
+  { name: "Facebook", href: SITE.facebook },
+  { name: "X", href: SITE.x },
 ].filter((s) => s.href);
+
+/** Opens a WhatsApp chat with a short first message. Blank until the number is set. */
+const waDigits = SITE.whatsapp.replace(/\D/g, "");
+export const WHATSAPP_URL = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(`Hi ${SITE.name}, I found you through your website.`)}` : "";
 
 /** Used on every page's title and description, so they stay in step. */
 export const meta = (title: string, description: string, path = "") => ({

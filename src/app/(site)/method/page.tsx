@@ -22,7 +22,7 @@ export default function Method() {
     <>
       {/* Hero: the three steps as a staircase */}
       <section aria-labelledby="method-title" className="relative overflow-hidden bg-paper">
-        <div className="ds-container grid gap-14 pb-20 pt-14 lg:min-h-[calc(100vh-72px)] lg:grid-cols-2 lg:items-center">
+        <div className="ds-container grid gap-14 pb-20 pt-14 lg:min-h-[calc(100vh-var(--header-h))] lg:grid-cols-2 lg:items-center">
           <InView threshold={0}>
             <Kicker n="—" className="m-up">The method</Kicker>
             <Display id="method-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">

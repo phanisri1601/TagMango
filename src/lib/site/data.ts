@@ -2,6 +2,7 @@ import "server-only";
 import { store } from "../db";
 import { getGrowth, growthBySlug, type Growth } from "../growth/core";
 import { findMango } from "../public";
+import { isExample } from "./facts";
 import { BLOG_SAMPLES, type Post } from "./content";
 
 /** The creator whose website this is: SITE_SLUG, else the first one with a programme mango set. */
@@ -41,7 +42,7 @@ export async function siteStories(userId: string) {
 
 export async function siteMasterclasses(userId: string) {
   const all = await store.find("masterclasses", [["userId", userId]]);
-  return all.filter((m) => m.published !== false && new Date(String(m.startsAt)).getTime() + Number(m.duration || 120) * 60000 > Date.now()).sort((a, b) => String(a.startsAt).localeCompare(String(b.startsAt)));
+  return all.filter((m) => m.published !== false && !isExample(m.title) && new Date(String(m.startsAt)).getTime() + Number(m.duration || 120) * 60000 > Date.now()).sort((a, b) => String(a.startsAt).localeCompare(String(b.startsAt)));
 }
 
 export const siteOwner = async (userId: string) => getGrowth(userId);

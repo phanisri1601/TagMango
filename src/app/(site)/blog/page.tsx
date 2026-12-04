@@ -97,7 +97,7 @@ export default async function Blog() {
             <Photo k="mentor" className="h-full w-full" sizes="(min-width: 1024px) 40vw, 100vw" imgClassName="object-[50%_18%]" />
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <Heading kicker="Expert perspective" id="perspective-title" title={<>Written by someone who has <Em className="text-graphite">been in the room</Em></>} lead={`${author} spent 20+ years in brand and communications and raised ₹170 Cr+ as a co-founder. Now she writes about the patterns that keep capable people stuck.`} />
+            <Heading kicker="Expert perspective" id="perspective-title" title={<>Written by someone who has <Em className="text-graphite">been in the room</Em></>} lead={`${author} has spent ${SITE.years} years in ${SITE.background}. Now she writes about the patterns that keep capable people stuck.`} />
             <InView className="mt-10 border-l-2 border-ink pl-6">
               {cards.some((c) => c.slug === "the-pattern-behind-the-pattern") ? (
                 <>

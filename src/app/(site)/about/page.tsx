@@ -63,7 +63,7 @@ export default async function About() {
       {/* 1 — Cinematic brand hero: magazine cover */}
       <section aria-labelledby="about-title" className="relative overflow-hidden bg-paper">
         <div aria-hidden className="pointer-events-none absolute -left-10 top-6 select-none font-display text-[34vw] font-bold leading-none tracking-[-0.06em] text-ink/[0.035] lg:text-[26vw]">About</div>
-        <div className="ds-container relative grid gap-12 pb-16 pt-12 lg:min-h-[calc(100vh-72px)] lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-20">
+        <div className="ds-container relative grid gap-12 pb-16 pt-12 lg:min-h-[calc(100vh-var(--header-h))] lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-20">
           <InView className="lg:col-span-7" threshold={0}>
             <Kicker n="01" className="m-up">About the platform</Kicker>
             <Display id="about-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">

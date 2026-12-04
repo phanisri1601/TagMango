@@ -96,7 +96,7 @@ function Portrait() {
 export default function HomeHero({ programme }: { programme: string }) {
   const stage = useDepth();
   return (
-    <section ref={stage} aria-labelledby="hero-title" className="relative overflow-hidden bg-paper pt-[72px]">
+    <section ref={stage} aria-labelledby="hero-title" className="relative overflow-hidden bg-paper pt-[var(--header-h)]">
       {/* background composition: dotted field, slowly rotating orbit rings */}
       <div aria-hidden data-depth="-10" className="ds-dots pointer-events-none absolute inset-0 transition-[translate] duration-700 ease-out [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_10%,transparent_75%)]" />
       <div aria-hidden className="m-spin-slow pointer-events-none absolute -right-[20%] top-[-30%] h-[900px] w-[900px] rounded-full border border-dashed border-line-strong" />

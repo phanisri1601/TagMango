@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site/facts";
+import { SITE, isExample } from "@/lib/site/facts";
 import { store } from "@/lib/db";
 import { siteData, siteMasterclasses } from "@/lib/site/data";
 import { Button, cx } from "@/components/home/primitives";
@@ -37,10 +37,10 @@ export default async function Events() {
   const upcoming = g ? await siteMasterclasses(g.userId) : [];
   const [allMcs, workshopRows] = g ? await Promise.all([store.find("masterclasses", [["userId", g.userId]]), store.find("workshops", [["userId", g.userId]])]) : [[], []];
   const past = allMcs
-    .filter((m) => m.published !== false && new Date(String(m.startsAt)).getTime() + Number(m.duration || 120) * 60000 <= Date.now())
+    .filter((m) => m.published !== false && !isExample(m.title) && new Date(String(m.startsAt)).getTime() + Number(m.duration || 120) * 60000 <= Date.now())
     .sort((a, b) => String(b.startsAt).localeCompare(String(a.startsAt)))
     .slice(0, 8);
-  const workshops = workshopRows.filter((w) => w.active !== false);
+  const workshops = workshopRows.filter((w) => w.active !== false && !isExample(w.title));
   const reserve = g ? `/m/${g.slug}` : undefined;
 
   const [next, ...later] = upcoming;
@@ -54,7 +54,7 @@ export default async function Events() {
     <>
       {/* 1 — Hero */}
       <section aria-labelledby="events-title" className="relative overflow-hidden bg-paper">
-        <div className="ds-container grid gap-14 pb-20 pt-14 lg:min-h-[calc(100vh-72px)] lg:grid-cols-12 lg:items-center">
+        <div className="ds-container grid gap-14 pb-20 pt-14 lg:min-h-[calc(100vh-var(--header-h))] lg:grid-cols-12 lg:items-center">
           <InView className="lg:col-span-7" threshold={0}>
             <Kicker n="—" className="m-up">Events and workshops</Kicker>
             <Display id="events-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">

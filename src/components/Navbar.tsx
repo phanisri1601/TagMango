@@ -44,8 +44,8 @@ export default function Navbar({ light = false }: { light?: boolean }) {
   return (
     <header className={cx("fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300", solid ? "border-b border-line bg-white/95 shadow-[0_10px_30px_-18px_rgba(20,20,19,0.25)] backdrop-blur-xl" : "border-b border-transparent bg-transparent")}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
-      <nav aria-label="Main" className="ds-container flex h-[72px] items-center gap-6">
-        <Logo dark src="/NR%20-%20Logo%20(2)-Photoroom.png" imageClassName="w-[124px] sm:w-[140px]" />
+      <nav aria-label="Main" className="ds-container flex h-[var(--header-h)] items-center gap-6">
+        <Logo dark src="/nr-logo.png" width={1376} height={552} imageClassName="w-[120px] min-[360px]:w-[128px] sm:w-[150px] lg:w-[160px]" />
 
         <ul className="mx-auto hidden items-center gap-1 lg:flex">
           {NAV.map((n) => {
@@ -84,7 +84,7 @@ export default function Navbar({ light = false }: { light?: boolean }) {
         </ul>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <Link href="/apply" className="m-sheen inline-flex items-center gap-1.5 rounded-[10px] bg-ink px-5 py-2.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-black">
+          <Link href="/apply" className="m-sheen inline-flex items-center gap-1.5 rounded-[10px] bg-ink px-3.5 py-2.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-black min-[360px]:px-5">
             Apply <ArrowRight className="h-4 w-4" />
           </Link>
           <button ref={menuBtn} type="button" aria-label={drawer ? "Close menu" : "Open menu"} aria-expanded={drawer} aria-controls="mobile-nav" onClick={() => setDrawer((v) => !v)} className="grid h-11 w-11 place-items-center rounded-[10px] text-ink transition-colors hover:bg-ink/[0.06] lg:hidden">
@@ -97,7 +97,7 @@ export default function Navbar({ light = false }: { light?: boolean }) {
         </div>
       </nav>
 
-      <div id="mobile-nav" className={cx("absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-line bg-white transition-[opacity,transform,visibility] duration-300 lg:hidden", drawer ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0")}>
+      <div id="mobile-nav" className={cx("absolute inset-x-0 top-full h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-t border-line bg-white transition-[opacity,transform,visibility] duration-300 lg:hidden", drawer ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0")}>
         <div className="ds-container py-3">
           <ul className="divide-y divide-line">
             {NAV.map((n) => {

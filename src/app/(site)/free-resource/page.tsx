@@ -15,7 +15,7 @@ export default async function FreeResource() {
     <>
     <Section className="grid gap-12 sm:grid-cols-[1.1fr_1fr]">
       <div>
-        <Label>Resources · Lead magnet</Label>
+        <Label>Free guide</Label>
         <H1 className="mt-4">{String(g?.resourceTitle || "A short guide to noticing your pattern")}</H1>
         <p className="mt-6 max-w-lg text-[18px] font-light leading-relaxed text-[#5c5a55]">Enter your details and it arrives by email right away, with an optional WhatsApp note. We never share your details.</p>
       </div>
