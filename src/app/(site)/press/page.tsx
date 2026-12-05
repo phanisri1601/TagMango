@@ -12,17 +12,19 @@ export default async function Press() {
   return (
     <>
     <Section>
-      <Label>Media</Label>
-      <H1 className="mt-4">Press and media</H1>
+      <Label>Press and media</Label>
+      <H1 className="mt-4">Conversations that go beyond the surface</H1>
+      <p className="mt-6 max-w-2xl text-[18px] font-light leading-relaxed text-[#5c5a55]">I welcome opportunities to speak about leadership, identity, behavioural patterns and high performance. For interviews, speaking engagements and media enquiries, please share your brief.</p>
+      <div className="mt-7 flex flex-wrap gap-3"><Button href="/contact?topic=speaking">Enquire about speaking</Button><Button href="/contact?topic=media" variant="outline">Request media kit</Button></div>
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         <Card strong><h2 className="text-[clamp(20px,1.9vw,24px)] font-semibold leading-[1.15] tracking-[-0.015em]" style={serif}>Short bio</h2><p className="mt-3 text-[16px] font-light leading-relaxed text-[#5c5a55]">{coach} is a {SITE.title} with more than {SITE.years} years of experience in {SITE.background}. She works with capable senior professionals who are stuck in a pattern they can see but can&apos;t stop. Her six-week leadership cohort, {g?.programme || SITE.programme}, runs by application.</p></Card>
         <Card strong><h2 className="text-[clamp(20px,1.9vw,24px)] font-semibold leading-[1.15] tracking-[-0.015em]" style={serif}>For interviews and speaking</h2><p className="mt-3 text-[16px] font-light leading-relaxed text-[#5c5a55]">Podcasts, articles, panels and talks are welcome. Use the contact page with a short note about the format and audience.</p><div className="mt-5"><Button href="/contact">Contact</Button></div></Card>
       </div>
     </Section>
-      <Section><Head label="Topics" title="What the coach can talk about" /><Checks items={["Why the same situation keeps repeating", "Patterns at work: saying yes, staying silent, chasing approval", "Why good advice does not stick", "Coaching versus therapy, and where the line is", "Building a pause between trigger and response", "Designing a short, practical coaching programme"]} /></Section>
+      <Section><Head label="Topics" title="What I can talk about" /><Checks items={["Why the same situation keeps repeating", "Patterns at work: saying yes, staying silent, chasing approval", "Why good advice does not stick", "Coaching versus therapy, and where the line is", "Building a pause between trigger and response", "Designing a short, practical coaching programme"]} /></Section>
       <Section><Head label="Facts" title="At a glance" /><Cards cols={4} items={[{ t: "Programme", d: "THE HUMAN OS™" }, { t: "Length", d: "Six weeks" }, { t: "Format", d: "Live classes, lessons, assignments" }, { t: "Free entry points", d: "Pattern Check and live masterclass" }]} /></Section>
       <Section>
-        <Head label="Long bio" title="About Nitienaa" />
+        <Head label="Long bio" title="Speaker biography" />
         <p className="mt-6 max-w-3xl text-[17px] font-light leading-relaxed text-[#5c5a55]">{coach} is a {SITE.title}. She has spent more than {SITE.years} years in {SITE.background}, in rooms where senior people make big decisions, and has watched the most capable of them stall. Rarely for lack of skill. Usually because of a response they had run for so long they no longer saw it. Her work sits where behavioural psychology, leadership and high performance meet. She studied at {[...new Set(CREDENTIALS.map((c) => c.place))].join(", ")}, and works with clients in India, the Gulf and beyond.</p>
       </Section>
       <Section>

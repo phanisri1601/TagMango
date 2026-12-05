@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Logo } from "./ui";
-import { InView, Magnetic, Words } from "./home/motion";
+import { InView, Magnetic } from "./home/motion";
 import { idx } from "./home/stagger";
 import FooterNewsletter from "./nav/FooterNewsletter";
 import { BRAND } from "@/lib/brand";
@@ -9,7 +9,7 @@ import { SITE, WHATSAPP_URL } from "@/lib/site/facts";
 import SocialIcon from "./SocialIcon";
 import { FOOTER_COLUMNS, LEGAL, MENTOR, SOCIALS } from "@/lib/home/content";
 
-/** Site footer shared by every public page: newsletter band, brand + three link columns, wordmark, legal bar. */
+/** Site footer shared by every public page: newsletter band, brand + three link columns, signature logo, legal bar. */
 export default function Footer() {
   const socials = SOCIALS.filter((s) => s.href);
   return (
@@ -24,7 +24,7 @@ export default function Footer() {
             <p className="mt-3 font-display text-[32px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[40px]">
               One note a fortnight. <em className="font-serif font-medium italic text-mist">Unsubscribe whenever.</em>
             </p>
-            <p className="mt-3 max-w-md text-[15.5px] leading-relaxed text-white/60">Sign up and get The Pattern Check, then the occasional note from Nitienaa.</p>
+            <p className="mt-3 max-w-md text-[15.5px] leading-relaxed text-white/60">I share notes on leadership, identity and the patterns we rarely stop to question. Sign up and I&rsquo;ll send you The Pattern Check too.</p>
           </div>
           <div className="m-up lg:col-span-6 lg:col-start-7" style={idx(1)}>
             <FooterNewsletter />
@@ -33,15 +33,16 @@ export default function Footer() {
       </div>
 
       {/* 1–4 — Brand + columns */}
-      <InView step={90} className="ds-container grid gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-8">
+      <InView step={90} className="ds-container grid gap-12 pb-6 pt-16 lg:grid-cols-12 lg:gap-8">
         <div className="m-up lg:col-span-4">
           <Logo src="/nr-logo.png" width={1376} height={552} imageClassName="w-[220px] sm:w-[240px]" />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/60">
-            {SITE.name}, {SITE.title}. Working with capable senior professionals who are stuck in a pattern they can see but can&apos;t stop.
+            I&apos;m {SITE.name}, a {SITE.title}. I work with capable professionals who feel caught in a pattern they can see but can&apos;t stop.
           </p>
-          <div className="mt-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 pr-5">
-            <Image src={MENTOR.photo} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover object-top grayscale" />
-            <p className="text-[13.5px] leading-snug text-white/70"><span className="font-serif text-[16px] italic text-white">&ldquo;When a pattern has a name, it loses some of its grip.&rdquo;</span><br />{MENTOR.name}</p>
+          <p className="mt-3 text-[12px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-white/45">{SITE.positioning}</p>
+          <div className="mt-7 flex w-fit max-w-full items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 pr-7">
+            <Image src={MENTOR.photo} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full object-cover object-top grayscale" />
+            <p className="text-[13.5px] leading-snug text-white/70"><span className="block whitespace-nowrap font-serif text-[16px] italic text-white">&ldquo;When a pattern has a name,</span><span className="block whitespace-nowrap font-serif text-[16px] italic text-white">it loses some of its grip.&rdquo;</span><span className="mt-2 block">{MENTOR.name}</span></p>
           </div>
           {SITE.email && <p className="mt-5 text-[15px]"><a href={`mailto:${SITE.email}`} className="underline underline-offset-4 hover:text-white/80">{SITE.email}</a></p>}
           {socials.length > 0 && (
@@ -57,7 +58,7 @@ export default function Footer() {
           )}
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8 lg:pl-12">
+        <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-10 sm:grid-cols-3 lg:col-span-8 lg:pl-12">
           {FOOTER_COLUMNS.map((col, ci) => (
             <div key={col.title} className="m-up" style={idx(ci + 1)}>
               <h3 className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-white/45">{col.title}</h3>
@@ -76,11 +77,9 @@ export default function Footer() {
         </nav>
       </InView>
 
-      {/* oversized wordmark */}
-      <InView aria-hidden className="ds-container overflow-hidden" threshold={0.3}>
-        <p className="select-none whitespace-nowrap font-display text-[13.2vw] font-bold leading-[0.85] tracking-[-0.05em] text-white/[0.06] xl:text-[176px]">
-          <Words>{BRAND}</Words>
-        </p>
+      {/* faint signature logo, centred; on wide screens it moves up into the free space and rises into view from below */}
+      <InView aria-hidden className="ds-container pointer-events-none overflow-hidden pb-8 xl:-mt-24" threshold={0.25}>
+        <Image src="/nr-logo.png" alt="" width={1376} height={552} sizes="(min-width: 768px) 520px, 100vw" className="m-rise mx-auto h-auto w-full max-w-[520px] select-none opacity-[0.1]" />
       </InView>
 
       {/* Bottom bar */}

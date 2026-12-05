@@ -2,10 +2,21 @@
  * Words for the public website. Pages read the coach's real name, programme name and price from the dashboard;
  * everything else here is draft copy for the coach to replace (the scope says copy is "drafted from your content and approved by you").
  */
-export type Post = { slug: string; title: string; excerpt: string; body: string; date: string; image?: string; directAnswer?: string; tryThis?: string; faq?: [string, string][] };
+export type Post = { slug: string; title: string; excerpt: string; body: string; date: string; image?: string; directAnswer?: string; tryThis?: string; faq?: [string, string][]; category?: string; illustrative?: boolean };
 
-/** Sample articles are no longer shown on the public site. Real articles come from Website > Journal in the dashboard. */
-export const BLOG_SAMPLES: Post[] = [];
+/** Shown only until a first article is published from Website > Journal. The copy is from the content document and awaits approval. */
+export const BLOG_SAMPLES: Post[] = [
+  {
+    slug: "why-do-we-keep-saying-yes",
+    title: "Why do we keep saying yes when we mean no?",
+    excerpt: "You know the feeling. You agree to one more thing and spend the rest of the day wondering why.",
+    body: "Before you ask how to say no, ask what saying yes is protecting.",
+    date: "2026-12-05",
+    category: "Patterns",
+    tryThis: "This week, notice the moment you agree before you have considered your own capacity.",
+    illustrative: true,
+  },
+];
 
 export const METHOD_STEPS = [
   { n: "01", t: "Notice", d: "Spot the situation where you keep reacting the same way. We begin with the Pattern Check, then a live masterclass." },

@@ -1,10 +1,10 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { Award, Button, Check, Em, Play, Video, cx } from "./primitives";
+import { Award, Button, Check, Em, TextLink, Video, cx } from "./primitives";
 import { InView, Magnetic, Words, usePointerVars } from "./motion";
 import { idx } from "./stagger";
-import { MENTOR, START_HREF } from "@/lib/home/content";
+import { MENTOR } from "@/lib/home/content";
 
 const HIGHLIGHTS = [
   { k: "6-week", v: "structured programme" },
@@ -111,28 +111,25 @@ export default function HomeHero({ programme }: { programme: string }) {
             {programme}, a live cohort programme
           </p>
 
-          <h1 id="hero-title" className="mt-7 font-display text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]" style={{ ["--m-base" as string]: "150ms" }}>
+          <h1 id="hero-title" className="mt-7 font-display text-ink text-[clamp(30px,3.5vw,46px)] font-semibold leading-[1.12] tracking-[-0.025em]" style={{ ["--m-base" as string]: "150ms" }}>
             <Words>
-              Learn today.
+              You know better.
               <br />
-              <Em className="text-graphite">Build</Em> tomorrow.
+              What keeps you from <Em className="text-graphite">doing better?</Em>
             </Words>
           </h1>
 
           <p className="m-blur mt-6 max-w-[520px] text-[17px] leading-relaxed text-graphite sm:text-[19px]" style={{ ["--m-base" as string]: "500ms" }}>
-            Discover new skills, explore expert-led programmes and build the knowledge you need to achieve your goals.
+            I&rsquo;m {MENTOR.name}, a {MENTOR.role}. I help capable professionals recognise the patterns that shape their decisions, leadership and lives, and practise a different way of responding.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row" style={{ ["--m-base" as string]: "650ms" }}>
             <span className="m-up" style={idx(0)}>
-              <Magnetic className="w-full sm:w-auto"><Button href="#ways-in" size="lg" arrow className="m-sheen w-full">Explore Courses</Button></Magnetic>
+              <Magnetic className="w-full sm:w-auto"><Button href="/the-human-os" size="lg" arrow className="m-sheen w-full">Explore {programme}</Button></Magnetic>
             </span>
             <span className="m-up" style={idx(1)}>
               <Magnetic className="w-full sm:w-auto">
-                <Button href={START_HREF} size="lg" variant="secondary" className="w-full">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:scale-110"><Play className="h-3 w-3" /></span>
-                  Start Learning
-                </Button>
+                <Button href="/about" size="lg" variant="secondary" arrow className="w-full">Get to know me</Button>
               </Magnetic>
             </span>
           </div>
@@ -170,7 +167,16 @@ export default function HomeHero({ programme }: { programme: string }) {
         </InView>
       </div>
 
-      {/* credentials + platform facts, as an endless marquee */}
+      {/* credentials strip: what informs the work, then the endless marquee */}
+      <div className="relative border-t border-line bg-white/70">
+        <InView className="ds-container flex flex-col gap-3 py-6 md:flex-row md:items-center md:justify-between md:gap-10" threshold={0.2}>
+          <div className="m-up">
+            <h2 className="font-display text-[clamp(19px,1.8vw,23px)] font-semibold leading-snug tracking-[-0.01em] text-ink">Experience that informs my work</h2>
+            <p className="mt-1 text-[14.5px] leading-relaxed text-graphite">More than 25 years in brand, PR and communications. Learning shaped by Harvard Business School, IIM Bangalore and Symbiosis.</p>
+          </div>
+          <div className="m-up shrink-0" style={idx(1)}><TextLink href="/about#story">Know more about my journey</TextLink></div>
+        </InView>
+      </div>
       <div className="relative overflow-hidden border-t border-line bg-white/50 py-5 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <p className="sr-only">Learning led by a mentor educated at {MENTOR.institutions.join(", ")}.</p>
         <div aria-hidden className="m-marquee flex w-max items-center" style={{ ["--marquee-s" as string]: "38s" }}>

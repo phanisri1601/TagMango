@@ -56,7 +56,7 @@ export function Hero({ eyebrow, title, sub, children, aside }: { eyebrow?: strin
       <Wrap className={cx("relative", !!aside && "grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]")}>
         <InView className="max-w-[820px]" threshold={0}>
           {eyebrow && <div className="m-up"><Eyebrow>{eyebrow}</Eyebrow></div>}
-          <h1 className="mt-6 font-display text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em] text-ink" style={{ ["--m-base" as string]: "120ms" }}><Words>{title}</Words></h1>
+          <h1 className="mt-6 font-display text-[clamp(30px,3.5vw,46px)] font-semibold leading-[1.12] tracking-[-0.025em] text-ink" style={{ ["--m-base" as string]: "120ms" }}><Words>{title}</Words></h1>
           {sub && <p className="m-blur mt-6 max-w-2xl text-[18px] leading-relaxed text-graphite" style={{ ["--m-base" as string]: "450ms" }}>{sub}</p>}
           {children && <div className="m-up mt-9 flex flex-wrap items-center gap-3" style={{ ["--m-base" as string]: "650ms" }}>{children}</div>}
         </InView>

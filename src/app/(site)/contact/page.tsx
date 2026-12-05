@@ -12,8 +12,8 @@ export default function Contact() {
     <Section className="grid gap-12 sm:grid-cols-[1fr_1.1fr]">
       <div>
         <Label>Get in touch</Label>
-        <H1 className="mt-4">Contact</H1>
-        <p className="mt-6 max-w-md text-[18px] font-light leading-relaxed text-[#5c5a55]">Questions about the programme, an order or a refund? Write here and we reply within two working days.</p>
+        <H1 className="mt-4">Let&apos;s start a conversation.</H1>
+        <p className="mt-6 max-w-md text-[18px] font-light leading-relaxed text-[#5c5a55]">If you have a question about my work, a programme or a possible collaboration, tell me what you have in mind.</p>
       </div>
       <div className="border border-[#141413] bg-[#ffffff] p-6"><SiteForm kind="contact" done={<p className="text-[20px]">Message sent. I will reply within two working days.</p>} /></div>
     </Section>

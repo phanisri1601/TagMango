@@ -56,7 +56,7 @@ export default function FooterNewsletter() {
       </label>
       {err && <p role="alert" className="text-[13.5px] text-[#ffb4a8]">{err}</p>}
       <button disabled={state === "busy"} className={cx("m-sheen inline-flex h-12 w-full items-center justify-center rounded-[10px] bg-white px-6 text-[15px] font-semibold text-ink transition hover:bg-paper disabled:opacity-60 sm:w-auto")}>
-        {state === "busy" ? "Subscribing…" : "Subscribe"}
+        {state === "busy" ? "Sending…" : "Enquiry"}
       </button>
     </form>
   );

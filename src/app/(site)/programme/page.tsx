@@ -33,7 +33,7 @@ export default async function Programme() {
           {PROGRAMME_WEEKS.map((w) => <Card key={w}><p className="text-[22px] leading-snug" style={serif}>{w}</p></Card>)}
         </div>
         <ul className="mt-10 grid gap-3 text-[15px] font-light sm:grid-cols-2">
-          {["Live classes with a join link in your portal", "Weekly lessons and assignments", "Written feedback from your coach", "A certificate on completion", "Replays if you miss a class", "A retest to see how far you have moved"].map((x) => <li key={x} className="border-b border-[#e9e6e0] pb-2">{x}</li>)}
+          {["Live classes with a join link in your portal", "Weekly lessons and assignments", "Written feedback from me", "A certificate on completion", "Replays if you miss a class", "A retest to see how far you have moved"].map((x) => <li key={x} className="border-b border-[#e9e6e0] pb-2">{x}</li>)}
         </ul>
       </Section>
     </>

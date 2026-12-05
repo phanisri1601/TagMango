@@ -96,19 +96,19 @@ export default function FinalCta() {
       <div ref={words} data-in={wordsIn} className="relative z-[1] mx-auto mt-10 flex max-w-[640px] flex-col items-center px-5 text-center lg:mt-[calc(-1.62*(min(100vw-80px,1205px)-96px)/9)]">
         <p className="fc-rise inline-flex items-center gap-2 rounded-md bg-white/15 px-3.5 py-2 font-mono text-[12px] font-semibold uppercase tracking-[0.08em]" style={{ ["--fc-d" as string]: "0.2s" }}>
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" /></svg>
-          Learn, practise, change
+          Notice, name, choose
         </p>
         <h2 id="cta-title" className="fc-rise mt-5 font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]" style={{ ["--fc-d" as string]: "0.3s" }}>
-          The pattern isn&apos;t going <br className="hidden sm:block" />to name itself.
+          What is the pattern you <br className="hidden sm:block" />are ready to look at?
         </h2>
-        <p className="fc-rise mt-5 max-w-[440px] text-[16px] leading-relaxed text-white/85" style={{ ["--fc-d" as string]: "0.4s" }}>Spot it. Call it what it is. Change what happens next.</p>
+        <p className="fc-rise mt-5 max-w-[440px] text-[16px] leading-relaxed text-white/85" style={{ ["--fc-d" as string]: "0.4s" }}>Start with a simple reflection or apply to work with me.</p>
         <div className="fc-rise mt-9 flex flex-col items-center gap-6 sm:flex-row sm:gap-8" style={{ ["--fc-d" as string]: "0.5s" }}>
           <Link href="/apply" className="group/b inline-flex items-center gap-3 rounded-md bg-white px-6 py-4 text-[15px] font-semibold text-ink transition-colors hover:bg-paper">
-            <Roll>Apply</Roll>
+            <Roll>Apply to work with me</Roll>
             <Hook />
           </Link>
           <Link href="/pattern-check" className="group/b inline-flex items-center gap-3 border-b border-white/60 pb-1 font-mono text-[13px] font-semibold uppercase tracking-[0.1em] transition-colors hover:border-white">
-            <Roll>Start with the Pattern Check</Roll>
+            <Roll>Get The Pattern Check</Roll>
             <Hook />
           </Link>
         </div>

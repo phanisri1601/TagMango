@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Icon from "./icon";
-import { Award, Check, Em, Message, Play, SectionHeader, Video, cx } from "./primitives";
+import { Award, Button, Check, Em, Message, Play, SectionHeader, Video, cx } from "./primitives";
 import { InView, useInView } from "./motion";
 import { idx } from "./stagger";
 import { FEATURES } from "@/lib/home/content";
@@ -35,9 +35,10 @@ export default function PlatformFeatures() {
           <SectionHeader
             id="features-title"
             eyebrow="Platform features"
-            title={<>Everything you need to <Em className="text-graphite">keep going</Em></>}
-            description="A personal programme portal that keeps lessons, live classes, feedback and progress in one place."
+            title={<>Everything you need to <Em className="text-graphite">stay with the work</Em></>}
+            description="Your dashboard brings together sessions, recordings, assignments, feedback, resources, progress and completion certificates where applicable."
           />
+          <div className="mt-8"><Button href="/programme" variant="secondary" arrow>Explore the learning experience</Button></div>
           <InView as="ul" step={70} base={300} className="mt-10 space-y-1" role="tablist" aria-label="Platform features" aria-orientation="vertical">
             {FEATURES.map((f, i) => {
               const on = i === active;

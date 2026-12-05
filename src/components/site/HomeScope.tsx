@@ -14,7 +14,7 @@ import { CREDENTIALS, COHORT, SITE } from "@/lib/site/facts";
 const STATS = [
   { k: `${SITE.years}`, v: "years in brand, PR and communications" },
   { k: "3", v: "institutions: Harvard, IIM Bangalore, Symbiosis" },
-  { k: "6", v: "weeks to see it, name it and change it" },
+  { k: "6", v: "weeks in THE HUMAN OS™ live cohort" },
 ];
 
 /** The document's headline and sub-line, with the two main buttons, on a dark band with the credentials as tiles. */
@@ -26,13 +26,12 @@ export function PlateauIntro() {
       <InView className="ds-container relative" threshold={0.15}>
         <p className="m-up flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-white/60"><span aria-hidden className="h-px w-10 bg-white/60" />{SITE.name} · {SITE.title}</p>
         <h2 id="plateau-title" className="mt-6 max-w-5xl font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">
-          <Words>Stuck in a senior role? You know better.</Words>{" "}
-          <em className="font-display font-semibold italic text-mist"><Words>You keep doing it anyway.</Words></em>
+          <Words>Success doesn&rsquo;t always mean</Words>{" "}
+          <em className="font-display font-semibold italic text-mist"><Words>you feel unstuck.</Words></em>
         </h2>
-        <p className="m-blur mt-8 max-w-2xl text-[18px] leading-relaxed text-white/70" style={{ ["--m-base" as string]: "600ms" }}>Because apparently knowing better and doing better are not the same thing. I work with capable senior professionals who have hit a career plateau they can explain perfectly well, and still can&apos;t move past.</p>
+        <p className="m-blur mt-8 max-w-2xl text-[18px] leading-relaxed text-white/70" style={{ ["--m-base" as string]: "600ms" }}>You can be good at what you do and still find yourself repeating the same response. My work begins with the gap between what you know and what you actually do.</p>
         <div className="m-up mt-10 flex flex-wrap gap-3" style={{ ["--m-base" as string]: "800ms" }}>
-          <Btn href="/apply" variant="light">Apply for {SITE.programme}</Btn>
-          <Btn href="/pattern-check" variant="light-outline">Get the free Pattern Check</Btn>
+          <Btn href="/method" variant="light">Discover my approach</Btn>
         </div>
         <dl className="mt-16 grid gap-px overflow-hidden rounded-[24px] border border-white/15 bg-white/15 sm:grid-cols-3">
           {STATS.map((x, i) => (
@@ -71,13 +70,13 @@ export function Boardroom() {
         </InView>
         <InView className="lg:col-span-7 lg:pl-8" threshold={0.15}>
           <p className="m-up flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-graphite"><span aria-hidden className="h-px w-10 bg-ink" />About</p>
-          <h2 id="boardroom-title" className="m-up mt-5 font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]" style={idx(1)}>A leadership mentor who has <em className="font-display font-semibold italic text-graphite">sat in the boardroom</em></h2>
-          <p className="m-up mt-6 max-w-xl text-[18px] leading-relaxed text-graphite" style={idx(2)}>I&apos;m {SITE.name}. I&apos;ve spent {SITE.years} years in rooms where smart people make big decisions, and I&apos;ve watched the most capable of them stall. Rarely for lack of skill. Usually because of a response they&apos;d been running so long they&apos;d stopped seeing it.</p>
+          <h2 id="boardroom-title" className="m-up mt-5 font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]" style={idx(1)}>I&apos;m {SITE.name}. <em className="font-display font-semibold italic text-graphite">Here&apos;s why I do this work.</em></h2>
+          <p className="m-up mt-6 max-w-xl text-[18px] leading-relaxed text-graphite" style={idx(2)}>More than {SITE.years.replace("+", "")} years in {SITE.background} have given me a close view of how people make decisions under pressure. Today, I bring that experience into my work on identity, leadership and behavioural change.</p>
           <p className="m-up mt-4 max-w-xl font-display text-[26px] font-semibold italic leading-snug text-ink" style={idx(3)}>I know the feeling. I&apos;ve had one or two of my own.</p>
           <ul className="m-up mt-8 flex flex-wrap gap-2.5" style={idx(4)}>
             {[...new Set(CREDENTIALS.map((c) => c.place))].map((n) => <li key={n} className="rounded-full border border-ink/20 bg-white px-4 py-2 text-[13.5px] font-medium">{n}</li>)}
           </ul>
-          <div className="m-up mt-9" style={idx(5)}><Btn href="/about">About Nitienaa</Btn></div>
+          <div className="m-up mt-9" style={idx(5)}><Btn href="/about">Know more about me</Btn></div>
         </InView>
       </div>
     </section>
@@ -90,5 +89,5 @@ export function WaysIn() {
 
 export function ClosingBand() {
   const line = COHORT.start || COHORT.seatsLeft ? `The next ${SITE.programme} cohort starts ${COHORT.start || "soon"}.${COHORT.seatsLeft ? ` ${COHORT.seatsLeft} of ${COHORT.seats} seats left.` : ""}` : undefined;
-  return <Close title="The pattern isn't going to name itself." text={line} primary={["Apply", "/apply"]} secondary={["Start with the Pattern Check", "/pattern-check"]} />;
+  return <Close title="What is the pattern you are ready to look at?" text={line} primary={["Apply to work with me", "/apply"]} secondary={["Get The Pattern Check", "/pattern-check"]} />;
 }

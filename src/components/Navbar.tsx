@@ -2,13 +2,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "./ui";
+import { HEADER_LOGO, Logo } from "./ui";
 import { ArrowRight, ChevronDown, cx } from "./home/primitives";
 import { NAV } from "@/lib/site/facts";
 
 /**
- * Site header: five items and one Apply button, as in the scope of work. Programmes and Insights open a short
- * menu on hover, focus or tap. Below 1024px everything moves into a drawer. `light` is kept for older call sites.
+ * Site header: the sitemap groups (About, Programme, Resources, Apply and enrol, Learner login) and one Apply button. Each group
+ * opens a short menu on hover, focus or tap. Below 1024px everything moves into a drawer. `light` is kept for older call sites.
  */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function Navbar({ light = false }: { light?: boolean }) {
@@ -44,22 +44,22 @@ export default function Navbar({ light = false }: { light?: boolean }) {
   return (
     <header className={cx("fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300", solid ? "border-b border-line bg-white/95 shadow-[0_10px_30px_-18px_rgba(20,20,19,0.25)] backdrop-blur-xl" : "border-b border-transparent bg-transparent")}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
-      <nav aria-label="Main" className="ds-container flex h-[var(--header-h)] items-center gap-6">
-        <Logo dark src="/nr-logo.png" width={1376} height={552} imageClassName="w-[120px] min-[360px]:w-[128px] sm:w-[150px] lg:w-[160px]" />
+      <nav aria-label="Main" className="ds-container flex h-[var(--header-h)] items-center gap-3 xl:gap-6">
+        <Logo dark imageClassName={HEADER_LOGO} />
 
-        <ul className="mx-auto hidden items-center gap-1 lg:flex">
+        <ul className="mx-auto hidden items-center lg:flex xl:gap-1">
           {NAV.map((n) => {
             const sub = "items" in n ? n.items : null;
             const current = on(n.href) || (sub?.some(([, h]) => on(h)) ?? false);
             return (
               <li key={n.label} className="relative" onMouseEnter={() => hold(sub ? n.label : null)} onMouseLeave={() => hold(null)}>
                 <div className="flex items-center">
-                  <Link href={n.href} aria-current={current ? "page" : undefined} className={cx("relative rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors", current ? "text-ink" : "text-graphite hover:text-ink")}>
+                  <Link href={n.href} aria-current={current ? "page" : undefined} className={cx("relative whitespace-nowrap rounded-lg px-2 py-2 text-[14px] font-medium transition-colors xl:px-3.5 xl:text-[15px]", current ? "text-ink" : "text-graphite hover:text-ink")}>
                     {n.label}
-                    <span aria-hidden className={cx("absolute inset-x-3.5 -bottom-[2px] h-[2px] origin-left bg-ink transition-transform duration-300", current ? "scale-x-100" : "scale-x-0")} />
+                    <span aria-hidden className={cx("absolute inset-x-2 -bottom-[2px] xl:inset-x-3.5 h-[2px] origin-left bg-ink transition-transform duration-300", current ? "scale-x-100" : "scale-x-0")} />
                   </Link>
                   {sub && (
-                    <button type="button" aria-label={`${n.label} menu`} aria-expanded={open === n.label} onClick={() => setOpen(open === n.label ? null : n.label)} className="-ml-2 grid h-8 w-6 place-items-center text-graphite hover:text-ink">
+                    <button type="button" aria-label={`${n.label} menu`} aria-expanded={open === n.label} onClick={() => setOpen(open === n.label ? null : n.label)} className="-ml-2 grid h-8 w-5 place-items-center xl:w-6 text-graphite hover:text-ink">
                       <ChevronDown className={cx("h-3.5 w-3.5 transition-transform duration-300", open === n.label && "rotate-180")} />
                     </button>
                   )}

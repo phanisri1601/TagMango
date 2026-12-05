@@ -2,14 +2,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { BRAND } from "@/lib/brand";
 
+/** The logo size in every header, matching the site navbar. */
+export const HEADER_LOGO = "w-[120px] min-[360px]:w-[128px] sm:w-[150px] lg:w-[132px] xl:w-[160px]";
+
 export function Logo({
   className = "",
   imageClassName = "",
   dark = false,
   href = "/",
-  src = "/tagmango/NR%20-%20Logo%20(2).png",
-  width = 2170,
-  height = 725,
+  src = "/nr-logo.png",
+  width = 1376,
+  height = 552,
 }: {
   className?: string;
   imageClassName?: string;

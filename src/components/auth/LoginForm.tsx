@@ -141,8 +141,8 @@ export default function LoginForm() {
   /* ---- main screen: password or one-time code ---- */
   return (
     <div className="max-w-[400px]">
-      <h1 className="text-[30px] font-semibold leading-tight">{admin ? "Admin sign-in" : "Continue to Nitienaa Rao"}</h1>
-      <p className="mt-2 text-[14px] text-ink/80">{admin ? "For the platform administrator only." : "Welcome back! Please enter your details."}</p>
+      <h1 className="text-[30px] font-semibold leading-tight">{admin ? "Admin sign-in" : "Welcome back. Let’s continue the work."}</h1>
+      <p className="mt-2 text-[14px] text-ink/80">{admin ? "For the platform administrator only." : "Return to your sessions, resources, assignments and feedback whenever you are ready."}</p>
       {notice && <p className="mt-4 rounded-md bg-[#e9e6e0] px-3 py-2 text-[13px]">{notice}</p>}
 
       <div className="mt-8 grid grid-cols-2 gap-1 rounded-lg bg-[#f0eee9] p-1 text-[13.5px]" role="tablist">
@@ -163,7 +163,7 @@ export default function LoginForm() {
               <input className={`${inputCls} pr-16`} type={show ? "text" : "password"} autoComplete="current-password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
               <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] text-ink/70 underline">{show ? "Hide" : "Show"}</button>
             </div>
-            <button type="button" className="mt-2 text-[12.5px] text-[#141413] underline" onClick={() => { setStage("forgot"); setError(undefined); setNotice(undefined); }}>Forgot password?</button>
+            <button type="button" className="mt-2 text-[12.5px] text-[#141413] underline" onClick={() => { setStage("forgot"); setError(undefined); setNotice(undefined); }}>Reset password</button>
           </div>
         )}
         <ErrorText>{error}</ErrorText>

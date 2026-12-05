@@ -8,7 +8,8 @@ const Contact = () => SITE.email ? <a className="underline" href={`mailto:${SITE
 export default function Privacy() {
   return (
     <Policy title="Privacy policy">
-      <p>This explains what {SITE.name} collects when you use our forms, the Pattern Check, masterclass registration, call booking and learning portal, and how we use it.</p>
+      <p>Your privacy matters. This policy explains how personal information is collected, used, stored and shared when you interact with this website.</p>
+      <p>It covers what {SITE.name} collects through the website forms, the Pattern Check, masterclass registration, call booking and the learning portal.</p>
       <h2>What we collect</h2>
       <ul><li>Your name, email address and, if you give it, your WhatsApp number.</li><li>What you write in the Apply and Contact forms, and your Pattern Check answers and scores.</li><li>Your masterclass registration, call booking, attendance and programme progress.</li><li>Which link or page brought you here.</li><li>Anonymous visit statistics, only if you accept analytics cookies.</li></ul>
       <h2>How we use it</h2>

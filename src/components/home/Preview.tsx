@@ -39,9 +39,9 @@ export default function Preview() {
       <div className="ds-container">
         <div className="text-center">
           <h2 id="preview-title" className="pv-title font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">
-            See it<br /><span className="font-serif font-medium italic tracking-normal text-mist">before you buy it.</span>
+            A closer look<br /><span className="font-serif font-medium italic tracking-normal text-mist">at how I work.</span>
           </h2>
-          <p className="pv-title mt-5 text-[16px] text-white/60" style={{ ["--pv-d" as string]: "0.12s" }}>No email required. Just press play.</p>
+          <p className="pv-title mt-5 text-[16px] text-white/60" style={{ ["--pv-d" as string]: "0.12s" }}>Before you decide, take a moment to hear my approach in my own words.</p>
         </div>
 
         {/* wider than the page text, but never taller than the screen under the menu */}
@@ -50,10 +50,10 @@ export default function Preview() {
             <video ref={video} className="h-full w-full object-cover" src="/preview.mp4" poster="/preview-poster.jpg" muted loop playsInline preload="none" controls={playing} aria-label="Preview of the programme" />
             {!playing && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/20">
-                <button type="button" onClick={press} aria-label="Play the preview" className="grid h-16 w-16 place-items-center rounded-full bg-white text-ink shadow-2xl transition-[transform] duration-300 hover:scale-110 sm:h-20 sm:w-20">
+                <button type="button" onClick={press} aria-label="Watch the preview" className="grid h-16 w-16 place-items-center rounded-full bg-white text-ink shadow-2xl transition-[transform] duration-300 hover:scale-110 sm:h-20 sm:w-20">
                   <svg viewBox="0 0 24 24" className="ml-1 h-8 w-8" fill="currentColor" aria-hidden><path d="M8 5.5v13l11-6.5z" /></svg>
                 </button>
-                <p className="rounded-full bg-ink/85 px-4 py-2 text-[11px] font-black uppercase tracking-[0.14em] sm:text-[12px]">Free preview · 26 sec</p>
+                <p className="rounded-full bg-ink/85 px-4 py-2 text-[11px] font-black uppercase tracking-[0.14em] sm:text-[12px]">Watch the preview · 26 sec</p>
               </div>
             )}
           </div>

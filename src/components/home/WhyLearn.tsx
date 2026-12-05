@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Icon from "./icon";
-import { Em, SectionHeader } from "./primitives";
+import { Button, Em, SectionHeader } from "./primitives";
 import { InView, Parallax, Spot } from "./motion";
 import { idx } from "./stagger";
 import { BENEFITS, MENTOR } from "@/lib/home/content";
@@ -18,10 +18,12 @@ export default function WhyLearn() {
         <SectionHeader
           id="why-title"
           inverse
-          eyebrow="Why learn with us"
-          title={<>Learning that is <Em className="text-mist">designed</Em>, not just delivered</>}
-          description="Every programme is built around a mentor, a structure and real practice, so what you learn shows up in what you do."
+          eyebrow="Why work with me"
+          title={<>Insight matters. <Em className="text-mist">What you do with it matters more.</Em></>}
+          description="My approach combines lived leadership experience, structured reflection, practical exercises, flexible access, real-world application and visible progress."
         />
+
+        <div className="mt-8"><Button href="/method" variant="inverse" arrow>Discover how I work</Button></div>
 
         <InView step={100} className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-4">
           <div className="m-scale group relative min-h-[440px] overflow-hidden rounded-[24px] border border-white/10 bg-dark lg:col-span-2 lg:row-span-2">

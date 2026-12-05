@@ -45,21 +45,21 @@ export const CATEGORIES = [
 ] as const;
 
 export const BENEFITS = [
-  { title: "Expert-led learning", desc: "Taught by practitioners with decades in the rooms they teach about, not by generic content.", icon: "user" },
-  { title: "Structured learning journeys", desc: "Week-by-week programmes with a clear start, middle and finish.", icon: "layers" },
-  { title: "Practical skill development", desc: "Weekly assignments you submit and get written feedback on.", icon: "target" },
-  { title: "Flexible learning", desc: "Join live, or catch the replay in your portal when life gets in the way.", icon: "calendar" },
-  { title: "Career-focused education", desc: "Learning designed around the decisions you make at work and in life.", icon: "briefcase" },
-  { title: "Progress tracking", desc: "See lessons completed, classes attended and how far you have moved.", icon: "chart" },
+  { title: "Lived leadership experience", desc: "More than 25 years in brand, PR and communications, close to how people decide under pressure.", icon: "user" },
+  { title: "Structured reflection", desc: "Week by week, with a clear start, middle and finish.", icon: "layers" },
+  { title: "Practical exercises", desc: "A short practice each week, with my written feedback on your work.", icon: "target" },
+  { title: "Flexible access", desc: "Join me live, or catch the replay in your portal when life gets in the way.", icon: "calendar" },
+  { title: "Real-world application", desc: "You practise in the decisions you already face at work and in life.", icon: "briefcase" },
+  { title: "Visible progress", desc: "See lessons completed, sessions attended and how far you have moved.", icon: "chart" },
 ] as const;
 
 export const JOURNEY = [
-  { title: "Discover your interests", desc: "Start with a free masterclass or resource and see what fits where you are now.", meta: "Free masterclass · Free resource" },
-  { title: "Choose your programme", desc: "Pick a structured programme with a clear outcome, schedule and price.", meta: "Programme page · Apply" },
-  { title: "Learn from expert instructors", desc: "Live classes with a mentor who has done the work, plus short weekly lessons.", meta: "Live classes · Weekly lessons" },
-  { title: "Practise your skills", desc: "Apply each week's idea in a real assignment and get written feedback on it.", meta: "Assignments · Feedback" },
-  { title: "Track your progress", desc: "Your programme portal shows what is done, what is next and what you missed.", meta: "Programme portal · Reminders" },
-  { title: "Achieve your goals", desc: "Finish with a verifiable certificate and a clear next step.", meta: "Certificate · Next step" },
+  { title: "Begin with a resource", desc: "Start with The Pattern Check or a live masterclass and notice what feels familiar.", meta: "The Pattern Check · Masterclass" },
+  { title: "Choose the right programme", desc: "Look at the format, schedule and fee, then pick the starting point that suits you.", meta: "Programme page · Apply" },
+  { title: "Join me live", desc: "Work with me in live sessions, with short lessons between them.", meta: "Live sessions · Weekly lessons" },
+  { title: "Practise in real situations", desc: "Take one small response into your own week and try it where it matters.", meta: "Practice · Feedback" },
+  { title: "Reflect on your progress", desc: "Your portal shows what is done, what is next and what you noticed.", meta: "Learning portal · Reflection" },
+  { title: "Carry the work forward", desc: "Leave with a practice you can keep using, and a certificate where applicable.", meta: "Certificate · Next step" },
 ] as const;
 
 /** The ways in, listed as journeys. `cta` is the label on each row; `status: "open"` highlights it. */
@@ -73,10 +73,10 @@ export const PATHS: { title: string; desc: string; skills: string[]; status: "op
 
 /** Only features that exist in the product today (learner portal, course player, certificates). */
 export const FEATURES = [
-  { title: "Personal participant dashboard", desc: "One portal for your programme: this week's lesson, live classes, assignments and updates from your mentor.", icon: "grid" },
+  { title: "Personal participant dashboard", desc: "One portal for your programme: this week's lesson, live classes, assignments and updates from me.", icon: "grid" },
   { title: "Progress tracking", desc: "Lessons completed, classes attended and an overall progress bar, saved as you go.", icon: "chart" },
   { title: "Live classes & replays", desc: "Join from your portal. Missed one? The recording is waiting for you.", icon: "video" },
-  { title: "Assignments with feedback", desc: "Submit your work each week and read written feedback from your mentor.", icon: "message" },
+  { title: "Assignments with feedback", desc: "Submit your work each week and read my written feedback.", icon: "message" },
   { title: "Verifiable certificates", desc: "Finish the programme and receive a certificate anyone can verify online.", icon: "award" },
   { title: "Learning resources", desc: "Lesson notes, videos and files sit next to each week's work.", icon: "book" },
   { title: "Mobile-friendly learning", desc: "The portal and programme player work on any phone, tablet or laptop.", icon: "phone" },
@@ -93,12 +93,13 @@ export const SOCIALS: { name: "Instagram" | "LinkedIn" | "YouTube" | "X" | "Face
 ];
 
 export const FOOTER_COLUMNS = [
-  { title: "Programmes", links: [["THE HUMAN OS™", "/the-human-os"], ["Private Mentorship", "/private-mentorship"], ["Workshops", "/workshops"], ["For Organisations", "/for-organisations"]] },
-  { title: "Explore", links: [["About", "/about"], ["Method", "/method"], ["Proof", "/proof"], ["Journal", "/journal"], ["The Pattern Check", "/pattern-check"]] },
-  { title: "Contact", links: [["Contact", "/contact"], ["Press and Media", "/press"], ["Apply", "/apply"]] },
+  { title: "Programme", links: [["THE HUMAN OS™", "/the-human-os"], ["The method", "/method"], ["Events and workshops", "/workshops"], ["Private Mentorship", "/private-mentorship"], ["For Organisations", "/for-organisations"]] },
+  { title: "Explore", links: [["About Nitienaa", "/about"], ["Stories and proof", "/proof"], ["Journal", "/journal"], ["The Pattern Check", "/pattern-check"], ["Learner login", "/portal"]] },
+  { title: "Contact", links: [["Contact", "/contact"], ["Press and Media", "/press"], ["Apply", "/apply"], ["Enrol and pay", "/enrol"]] },
 ] as const;
 
 export const LEGAL = [
   ["Privacy", "/privacy"],
-  ["Terms and Refunds", "/terms"],
+  ["Terms", "/terms"],
+  ["Refund policy", "/refund-policy"],
 ] as const;

@@ -15,7 +15,7 @@ export default async function PatternCheck() {
   const { g } = await siteData();
   return (
     <>
-      <Hero aside={<Art src="deskNotebook" ratio="aspect-[4/3]" badge={["5 min", "one PDF, no sales call"]} />} eyebrow="Free · PDF" title="The Pattern Check" sub="A free PDF. Five minutes. Mildly uncomfortable." />
+      <Hero aside={<Art src="deskNotebook" ratio="aspect-[4/3]" badge={["5 min", "one PDF, no sales call"]} />} eyebrow="The Pattern Check · Free PDF" title="Start by noticing what keeps repeating." sub="I created this free five-minute resource to help you reflect on the responses you may be running on autopilot. It is a starting point, not a diagnosis." />
       <Band tone="white">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
           <Reveal>
@@ -26,7 +26,7 @@ export default async function PatternCheck() {
           </Reveal>
           <Reveal delay={0.08}>
             <FormBox>
-              <SiteForm kind="resource" done={<><p className="font-display text-[26px] font-semibold">It&apos;s on its way to your inbox.</p><p className="mt-3 text-graphite">When you&apos;ve done it, the next step is a <Link href="/workshops" className="underline">workshop</Link> or <Link href="/the-human-os" className="underline">THE HUMAN OS™</Link>, depending on how uncomfortable it got.</p></>} />
+              <SiteForm kind="resource" done={<><p className="font-display text-[26px] font-semibold">Your resource is ready. Check your inbox for the link.</p><p className="mt-3 text-graphite">When you&apos;ve done it, the next step is a <Link href="/workshops" className="underline">workshop</Link> or <Link href="/the-human-os" className="underline">THE HUMAN OS™</Link>, depending on how uncomfortable it got.</p></>} />
             </FormBox>
           </Reveal>
         </div>

@@ -31,7 +31,7 @@ export async function sitePosts(userId?: string): Promise<{ posts: Post[]; sampl
   return {
     sample: false,
     posts: rows.sort((a, b) => String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt))).map((p) => ({
-      slug: String(p.slug), title: String(p.title), excerpt: String(p.excerpt || ""), body: String(p.body || ""), date: String(p.date || p.createdAt).slice(0, 10), image: p.image ? String(p.image) : undefined, directAnswer: p.directAnswer ? String(p.directAnswer) : undefined, tryThis: p.tryThis ? String(p.tryThis) : undefined, faq: parseFaq(p.faqText),
+      slug: String(p.slug), title: String(p.title), excerpt: String(p.excerpt || ""), body: String(p.body || ""), date: String(p.date || p.createdAt).slice(0, 10), image: p.image ? String(p.image) : undefined, directAnswer: p.directAnswer ? String(p.directAnswer) : undefined, tryThis: p.tryThis ? String(p.tryThis) : undefined, faq: parseFaq(p.faqText), category: p.category ? String(p.category) : undefined,
     })),
   };
 }

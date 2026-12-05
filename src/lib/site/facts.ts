@@ -13,6 +13,7 @@ export const SITE = {
   years: "25+",
   background: "brand, PR and communications",
   programme: "THE HUMAN OS™",
+  positioning: "Behavioural psychology × Leadership × High performance",
   /** Public address, used for canonical links, the sitemap and schema. */
   url: (env("NEXT_PUBLIC_APP_URL") || "https://tag-mango-olive.vercel.app").replace(/\/$/, ""),
   email: env("NEXT_PUBLIC_CONTACT_EMAIL"),
@@ -23,7 +24,7 @@ export const SITE = {
   facebook: env("NEXT_PUBLIC_FACEBOOK_URL"),
   x: env("NEXT_PUBLIC_X_URL"),
   /** WhatsApp number with country code, e.g. 919876543210. */
-  whatsapp: env("NEXT_PUBLIC_WHATSAPP_NUMBER"),
+  whatsapp: env("NEXT_PUBLIC_WHATSAPP_NUMBER") || "918247339055",
   city: env("NEXT_PUBLIC_CITY"),
   /** Link to book the short call once an application looks like a fit. */
   bookingUrl: env("NEXT_PUBLIC_BOOKING_URL"),
@@ -76,25 +77,36 @@ export const meta = (title: string, description: string, path = "") => ({
 
 /** The four ways in, in the order the site lists them. */
 export const OFFERS = [
-  { key: "pattern-check", name: "The Pattern Check", href: "/pattern-check", what: "A free PDF. Five minutes. Mildly uncomfortable.", price: "Free", cta: "Get the PDF" },
-  { key: "workshops", name: "Workshops", href: "/workshops", what: "One pattern, one sitting, a small room.", price: "See dates", cta: "See dates" },
-  { key: "human-os", name: SITE.programme, href: "/the-human-os", what: "A six-week leadership cohort, 20 to 25 seats.", price: PRICE.text, cta: "Apply" },
-  { key: "mentorship", name: "Private Mentorship", href: "/private-mentorship", what: "One to one, for when a room is too public.", price: "By application", cta: "Apply" },
-  { key: "organisations", name: "For Organisations", href: "/for-organisations", what: "For leadership teams that are stuck, not short on skill.", price: "By application", cta: "Start a conversation" },
+  { key: "pattern-check", name: "The Pattern Check", href: "/pattern-check", what: "Begin with a free reflection.", price: "Free", cta: "Get the PDF" },
+  { key: "workshops", name: "Workshops", href: "/workshops", what: "Explore one pattern in a focused session.", price: "See dates", cta: "See dates" },
+  { key: "human-os", name: SITE.programme, href: "/the-human-os", what: "Work with me over six weeks.", price: PRICE.text, cta: "Apply" },
+  { key: "mentorship", name: "Private Mentorship", href: "/private-mentorship", what: "Explore your challenges one to one.", price: "By application", cta: "Apply" },
+  { key: "organisations", name: "For Organisations", href: "/for-organisations", what: "Bring this work into your leadership team.", price: "By application", cta: "Start a conversation" },
 ];
 
 export const NAV = [
-  { label: "About", href: "/about" },
-  { label: "Method", href: "/method" },
-  { label: "Programmes", href: "/programmes", items: [
+  { label: "About", href: "/about", items: [
+    ["About Nitienaa", "/about", "Why I do this work"],
+    ["Stories and proof", "/proof", "What change looks like"],
+  ] },
+  { label: "Programme", href: "/the-human-os", items: [
     [SITE.programme, "/the-human-os", "Six-week leadership cohort"],
+    ["The method", "/method", "Notice, name, choose"],
+    ["Events and workshops", "/workshops", "One pattern, one sitting"],
     ["Private Mentorship", "/private-mentorship", "One to one"],
-    ["Workshops", "/workshops", "One pattern, one sitting"],
     ["For Organisations", "/for-organisations", "For leadership teams"],
   ] },
-  { label: "Proof", href: "/proof" },
-  { label: "Insights", href: "/journal", items: [
-    ["Journal", "/journal", "Notes on patterns and plateaus"],
-    ["The Pattern Check", "/pattern-check", "Free PDF"],
+  { label: "Resources", href: "/journal", items: [
+    ["Blog", "/journal", "The Journal index"],
+    ["Article", "/journal/latest", "Read the latest note"],
+    ["Free resource", "/pattern-check", "The Pattern Check"],
+  ] },
+  { label: "Apply and enrol", href: "/apply", items: [
+    ["Apply", "/apply", "Tell me where you are"],
+    ["Enrol and pay", "/enrol", "Once you are accepted"],
+    ["Confirmation", "/confirmation", "With receipt"],
+  ] },
+  { label: "Learner login", href: "/portal", items: [
+    ["Learning portal", "/portal", "Sessions, practice and feedback"],
   ] },
 ] as const;

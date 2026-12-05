@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./icon";
 import { Button, Em, SectionHeader, cx } from "./primitives";
-import { JOURNEY, START_HREF } from "@/lib/home/content";
+import { JOURNEY } from "@/lib/home/content";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ICONS = ["compass", "layers", "user", "target", "chart", "award"];
@@ -108,9 +108,9 @@ export default function Journey() {
         <SectionHeader
           id="journey-title"
           align="center"
-          eyebrow="Your learning journey"
-          title={<>Six steps from <Em className="text-graphite">curious</Em> to capable</>}
-          description="A clear path from the first free session to a finished programme and a certificate."
+          eyebrow="Learning journey"
+          title={<>From noticing to <Em className="text-graphite">choosing differently</Em></>}
+          description="Six steps, from a first resource to work you carry forward."
         />
 
         {/* floating progress pill (desktop) */}
@@ -256,9 +256,9 @@ export default function Journey() {
         </ol>
 
         <div className="mt-16 flex flex-col items-center gap-4 text-center">
-          <p key={done ? "d" : "n"} className="jr-in text-[15px] text-graphite">{done ? "That's the whole journey. Ready for step one?" : "Every journey starts with a single free session."}</p>
+          <p key={done ? "d" : "n"} className="jr-in text-[15px] text-graphite">{done ? "That's the whole journey. Ready for step one?" : "Every journey starts with one first step."}</p>
           <div className={cx("rounded-[10px] transition-transform duration-500", done && "jr-comet scale-105")}>
-            <Button href={START_HREF} size="lg" arrow>Begin your journey</Button>
+            <Button href="/programmes" size="lg" arrow>Find your starting point</Button>
           </div>
         </div>
       </div>

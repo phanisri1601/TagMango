@@ -11,9 +11,9 @@ const loadRzp = () => new Promise<boolean>((res) => {
   document.body.appendChild(el);
 });
 
-type Props = { mangoId: string; title: string; price: number; type: string; cycle?: string; terms?: string; successText?: string; successButton?: string; redirectUrl?: string; accent?: string };
+type Props = { mangoId: string; title: string; price: number; type: string; cycle?: string; terms?: string; successText?: string; successButton?: string; redirectUrl?: string; accent?: string; submitLabel?: string; failureText?: string };
 
-export default function CheckoutBox({ mangoId, title, price, type, cycle, terms, successText, successButton, redirectUrl, accent = "#141413" }: Props) {
+export default function CheckoutBox({ mangoId, title, price, type, cycle, terms, successText, successButton, redirectUrl, accent = "#141413", submitLabel, failureText }: Props) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -76,12 +76,12 @@ export default function CheckoutBox({ mangoId, title, price, type, cycle, terms,
             paid = true;
             const v = await fetch("/api/public/checkout/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ saleId: r.saleId, ...resp }) }).then((x) => x.json()).catch(() => ({ error: "Network error" }));
             setBusy(false);
-            if (v.error) return setMsg({ t: `${v.error}. If money was deducted, it is held and will be matched automatically. Contact us with order ${String(r.saleId).toUpperCase()}.`, ok: false });
+            if (v.error) return setMsg({ t: failureText ? `${failureText} Order ${String(r.saleId).toUpperCase()}.` : `${v.error}. If money was deducted, it is held and will be matched automatically. Contact us with order ${String(r.saleId).toUpperCase()}.`, ok: false });
             setDone({ price: v.price, saleId: r.saleId });
           },
           modal: { ondismiss: () => { if (!paid) { setBusy(false); setMsg({ t: "Payment not completed. You can try again; we have saved your details.", ok: false }); fail("Window closed"); } } },
         });
-        box.on("payment.failed", (e) => { setMsg({ t: e.error?.description || "Payment failed. Please try again.", ok: false }); fail(e.error?.description || "Payment failed"); });
+        box.on("payment.failed", (e) => { setMsg({ t: failureText || e.error?.description || "Payment failed. Please try again.", ok: false }); fail(e.error?.description || "Payment failed"); });
         box.open();
       }}
     >
@@ -110,7 +110,7 @@ export default function CheckoutBox({ mangoId, title, price, type, cycle, terms,
       ) : null}
       {msg && <p className={`text-[13px] ${msg.ok ? "text-[#00a400]" : "text-[#ff4d4f]"}`}>{msg.t}</p>}
       <button disabled={busy} style={{ background: accent }} className="w-full rounded-lg py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-60">
-        {busy ? "Processing…" : final ? `Proceed to pay ₹${final.toLocaleString("en-IN")}` : "Get access"}
+        {busy ? "Processing…" : final ? `${submitLabel || "Proceed to pay"} ₹${final.toLocaleString("en-IN")}` : "Get access"}
       </button>
       <p className="text-center text-[11px] text-[#9b9bab]">Payments are processed securely by Razorpay. In test mode no real money moves.</p>
     </form>

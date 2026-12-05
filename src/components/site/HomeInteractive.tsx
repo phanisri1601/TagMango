@@ -11,10 +11,10 @@ const Eyebrow = ({ children, light = false }: { children: React.ReactNode; light
 );
 
 const PATTERNS = [
-  { t: "The Why-Bother Wall", d: "You used to care this much. Now you mostly manage it." },
-  { t: "The Quiet Ceiling", d: "Nobody is blocking you. You've just stopped going up." },
-  { t: "The Yes Reflex", d: "You agree first and check your calendar later." },
-  { t: "The Rehearsal", d: "You've had that hard conversation forty times. All of them in your head." },
+  { t: "The Why-Bother Wall", d: "You get things done, but the enthusiasm has faded." },
+  { t: "The Quiet Ceiling", d: "You have stopped asking what comes next." },
+  { t: "The Yes Reflex", d: "You agree before considering the cost." },
+  { t: "The Rehearsal", d: "You keep preparing for a conversation you never have." },
 ];
 
 /** Sticky heading on the left, an index of patterns on the right. A row opens on hover, focus or tap. */
@@ -25,9 +25,9 @@ export function SoundFamiliar() {
       <div className="ds-container grid gap-12 lg:grid-cols-12 lg:gap-16">
         <InView className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" threshold={0.2}>
           <div className="m-up"><Eyebrow>Sound familiar?</Eyebrow></div>
-          <h2 id="patterns-title" className="m-up mt-5 font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]" style={idx(1)}>Career plateau? <em className="font-display font-semibold italic text-graphite">It&apos;s usually a pattern.</em></h2>
-          <p className="m-up mt-6 max-w-md text-[18px] leading-relaxed text-graphite" style={idx(2)}>None of this is a character flaw. It&apos;s a pattern. Patterns can be changed. Rarely by reading another book about them.</p>
-          <div className="m-up mt-8" style={idx(3)}><Link href="/pattern-check" className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-black">Find yours: the Pattern Check <ArrowUpRight className="h-4 w-4" /></Link></div>
+          <h2 id="patterns-title" className="m-up mt-5 font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]" style={idx(1)}>What keeps showing up <em className="font-display font-semibold italic text-graphite">in your life?</em></h2>
+          <p className="m-up mt-6 max-w-md text-[18px] leading-relaxed text-graphite" style={idx(2)}>None of this is a character flaw. It is a response that keeps repeating, and you can learn to notice it.</p>
+          <div className="m-up mt-8" style={idx(3)}><Link href="/pattern-check" className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-black">Find your pattern <ArrowUpRight className="h-4 w-4" /></Link></div>
         </InView>
 
         <InView as="ul" step={90} className="lg:col-span-7" threshold={0.1}>
@@ -53,13 +53,13 @@ export function SoundFamiliar() {
 }
 
 const STEPS = [
-  { w: "Spot it.", d: "Patterns hide in plain sight, usually inside a sentence that starts with “I always” or “I just”. We find the exact moment yours switches on.", tags: ["The meeting", "The email", "The family WhatsApp group"] },
+  { w: "Spot it.", d: "Patterns hide in plain sight, usually inside a sentence that starts with “I always” or “I just”. I help you find the moment yours switches on.", tags: ["The meeting", "The email", "The family WhatsApp group"] },
   { w: "Call it what it is.", d: "A pattern with a name loses some of its grip. Not a diagnosis. A plain, slightly unflattering, accurate name you'll recognise next time.", tags: ["Plain", "Accurate", "No blame"] },
   { w: "Change what happens next.", d: "Not your personality. Just the next move. One small response, practised weekly in real situations until it's the new default.", tags: ["One small response", "Practised weekly", "Checked after six weeks"] },
 ];
 
 /** A dark panel: three steps on the left, the active step explained on the right. Cycles by itself until you touch it. */
-export function MethodSteps() {
+export function MethodSteps({ onMethodPage = false }: { onMethodPage?: boolean }) {
   const [on, setOn] = useState(0);
   const [held, setHeld] = useState(false);
   useEffect(() => {
@@ -73,10 +73,11 @@ export function MethodSteps() {
       <div className="ds-container">
         <InView className="flex flex-wrap items-end justify-between gap-6" threshold={0.2}>
           <div>
-            <div className="m-up"><Eyebrow>The method</Eyebrow></div>
-            <h2 id="method3-title" className="m-up mt-5 font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]" style={idx(1)}>The method, <em className="font-display font-semibold italic text-graphite">in three lines</em></h2>
+            <div className="m-up"><Eyebrow>How change happens</Eyebrow></div>
+            <h2 id="method3-title" className="m-up mt-5 max-w-3xl font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.15] tracking-[-0.02em]" style={idx(1)}>Notice the moment. Name the pattern. <em className="font-display font-semibold italic text-graphite">Choose your next move.</em></h2>
+            <p className="m-up mt-4 max-w-2xl text-[17px] leading-relaxed text-graphite" style={idx(2)}>I help you identify the response that keeps repeating, understand what drives it and practise an alternative in everyday situations.</p>
           </div>
-          <Link href="/method" className="m-up inline-flex items-center gap-2 rounded-full border border-ink px-7 py-3.5 text-[15px] font-semibold text-ink transition hover:bg-ink hover:text-white" style={idx(2)}>See how it works <ArrowUpRight className="h-4 w-4" /></Link>
+          {!onMethodPage && <Link href="/method" className="m-up inline-flex items-center gap-2 rounded-full border border-ink px-7 py-3.5 text-[15px] font-semibold text-ink transition hover:bg-ink hover:text-white" style={idx(2)}>Explore my method <ArrowUpRight className="h-4 w-4" /></Link>}
         </InView>
 
         <InView className="m-up on-dark mt-12 grid overflow-hidden rounded-[32px] bg-ink text-white lg:grid-cols-[1fr_1fr]" threshold={0.15}>
@@ -95,7 +96,7 @@ export function MethodSteps() {
               ))}
             </ol>
           </div>
-          <div className="relative flex min-h-[280px] flex-col justify-between p-6 sm:p-10" aria-live="polite">
+          <div className="relative flex min-h-[280px] flex-col justify-center p-6 sm:p-10" aria-live="polite">
             <span aria-hidden className="pointer-events-none absolute right-6 top-2 select-none font-display text-[180px] font-semibold italic leading-none text-white/[0.06] [font-variant-numeric:lining-nums]">{on + 1}</span>
             <p key={on} className="relative max-w-md text-[19px] leading-relaxed text-white/85 animate-soft-fade">{s.d}</p>
             <ul key={`t${on}`} className="relative mt-8 flex flex-wrap gap-2.5">

@@ -15,23 +15,24 @@ import { CREDENTIALS, SITE } from "@/lib/site/facts";
 export const metadata = meta("About Nitienaa Rao | Identity and Leadership Coach", "Nitienaa Rao is a Transformational Identity and Leadership Coach with 25+ years of experience, working with senior professionals stuck in a pattern.", "/about");
 
 const BELIEFS = [
-  { t: "A pattern is not a flaw.", d: "It formed for a good reason and kept running. Seeing it clearly is not blame. It is the first step to choosing a different response." },
-  { t: "Small repeats beat big resolutions.", d: "Change comes from a gap you widen a little each week, not from one dramatic decision." },
-  { t: "Coaching, not therapy.", d: "The programme supports reflection and growth. When something needs a clinician, you are pointed to one. That is a promise, not a footnote." },
+  { t: "Awareness without blame.", d: "A pattern formed for a reason. I help you see it clearly, so you can choose a different response." },
+  { t: "Practice over theory.", d: "Insight is the start. What you try in your own week is where the work happens." },
+  { t: "Honest feedback.", d: "I read your work and reply plainly, so the next step starts from where you actually are." },
+  { t: "Privacy.", d: "You decide what to share, and your story is yours." },
 ];
 
 const VALUES = [
-  { t: "Clarity over noise", d: "One pattern at a time: the one that is strongest for you, not a long list of everything that could change." },
-  { t: "Practice over theory", d: "Each week ends with something small to try at work or at home, and a short note on what happened." },
-  { t: "Honest feedback", d: "Your coach reads your work and replies in writing, so the next week starts from where you actually are." },
-  { t: "Measured, not guessed", d: "The Pattern Check at the start and again at the end makes the change visible." },
-  { t: "Your pace, your privacy", d: "You never have to share more than you choose to." },
+  { t: "Clarity over noise", d: "I work on one pattern at a time: the one that is strongest for you, not a long list of everything that could change." },
+  { t: "Small repeats", d: "Each week ends with something small to try at work or at home, and a short note on what happened." },
+  { t: "Written replies", d: "I answer your work in writing, so you can come back to it." },
+  { t: "Measured, not guessed", d: "The Pattern Check at the start and again at the end helps you see what has shifted." },
+  { t: "Your pace", d: "You never have to share more than you choose to." },
 ];
 
 const DIFFERENT = [
   { k: "01", t: "A method, not motivation", d: "Five moves in order (notice, name, map, change, hold), each small enough for a working week." },
-  { k: "02", t: "Live, with replays", d: "Small live classes with a join link in your portal. Missed one? The replay is there." },
-  { k: "03", t: "Written feedback", d: "Assignments come back with written notes from your coach, not a score." },
+  { k: "02", t: "Live, with replays", d: "Small live sessions with a join link in your portal. Missed one? The replay is there." },
+  { k: "03", t: "Written feedback", d: "Your assignments come back with written notes from me, not a score." },
   { k: "04", t: "Gentle reminders", d: "Email and WhatsApp nudges before classes and when work is due." },
   { k: "05", t: "Proof of progress", d: "A retest of the Pattern Check and a certificate when you complete the six weeks." },
 ];
@@ -51,10 +52,10 @@ export default async function About() {
   const programme = g?.programme || "THE HUMAN OS™";
 
   const CHAPTERS = [
-    { k: "Foundations", t: "Educated at Harvard, IIM Bangalore and Symbiosis", d: "Three institutions that shaped how she thinks about people, brands and decisions." },
-    { k: "25+ years", t: "25+ years in brand, PR and communications", d: "Boardrooms and high-performance rooms, where the same human patterns show up under pressure." },
-    { k: "The shift", t: `${coach}, ${MENTOR.role}`, d: "Helping capable people see the pattern that keeps them stuck, and change it." },
-    { k: "Today", t: programme, d: "A six-week path from seeing the pattern to changing how you respond, with live classes, practice and feedback." },
+    { k: "Foundations", t: "Educated at Harvard, IIM Bangalore and Symbiosis", d: "Three institutions that shaped how I think about people, brands and decisions." },
+    { k: "25+ years", t: "25+ years in brand, PR and communications", d: "Boardrooms and high-performance rooms, where I have watched the same human patterns show up under pressure." },
+    { k: "The shift", t: `${coach}, ${MENTOR.role}`, d: "I help capable people see the pattern that keeps them stuck, and practise a different response." },
+    { k: "Today", t: programme, d: "My six-week live cohort: from seeing the pattern to practising a different response, with feedback." },
   ];
 
   return (
@@ -65,13 +66,15 @@ export default async function About() {
         <div aria-hidden className="pointer-events-none absolute -left-10 top-6 select-none font-display text-[34vw] font-bold leading-none tracking-[-0.06em] text-ink/[0.035] lg:text-[26vw]">About</div>
         <div className="ds-container relative grid gap-12 pb-16 pt-12 lg:min-h-[calc(100vh-var(--header-h))] lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-20">
           <InView className="lg:col-span-7" threshold={0}>
-            <Kicker n="01" className="m-up">About the platform</Kicker>
-            <Display id="about-title" className="mt-7 text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]">
-              Learning that <Em className="text-graphite">changes</Em> how you respond.
+            <Kicker n="01" className="m-up">About Nitienaa</Kicker>
+            <Display id="about-title" className="mt-7 text-ink text-[clamp(30px,3.5vw,46px)] font-semibold leading-[1.12] tracking-[-0.025em]">
+              I&apos;m {coach}. <Em className="text-graphite">I work with the person behind the role.</Em>
             </Display>
             <p className="m-blur mt-8 max-w-[520px] text-[18px] leading-relaxed text-graphite" style={{ ["--m-base" as string]: "600ms" }}>
-              {coach} helps capable people see the pattern that keeps them stuck, and change it, through a structured programme of live classes, practice and written feedback.
+              My career in brand, PR and communications has shown me that expertise and self-awareness do not always translate into different behaviour. I now work with professionals who want to understand the responses they have outgrown. My approach is practical, personal and rooted in reflection.
             </p>
+            <p className="m-up mt-6 text-[12px] font-semibold uppercase tracking-[0.18em] text-graphite" style={{ ["--m-base" as string]: "700ms" }}>{SITE.positioning}</p>
+            <div className="m-up mt-7" style={{ ["--m-base" as string]: "750ms" }}><Button href="/method" arrow>Explore my method</Button></div>
             <div className="m-up mt-12 flex flex-wrap items-center gap-8" style={{ ["--m-base" as string]: "800ms" }}>
               <ScrollCue />
               <span className="text-[13px] text-graphite">{coach} · {MENTOR.role}</span>
@@ -102,7 +105,7 @@ export default async function About() {
               <h2 id="intro-title" className="m-up font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink lg:col-span-7" style={idx(1)}>
                 Most of what we call personality is a set of <Em className="text-graphite">patterns</Em> that formed for good reasons and now run without a vote.
               </h2>
-              <p className="m-up self-end border-l-2 border-ink pl-6 text-[17px] leading-relaxed text-graphite lg:col-span-5" style={idx(2)}>{coach} works with people who are capable, well-liked and still stuck in a loop: the same reaction, the same regret, a different day.</p>
+              <p className="m-up self-end border-l-2 border-ink pl-6 text-[17px] leading-relaxed text-graphite lg:col-span-5" style={idx(2)}>I work with people who are capable, well-liked and still stuck in a loop: the same reaction, the same regret, a different day.</p>
             </div>
           </InView>
 
@@ -110,7 +113,7 @@ export default async function About() {
             {[
               ["Capable, and still stuck", "Not a lack of skill. A response run so often it stopped being a choice."],
               ["A name loosens the grip", "Plain, accurate and without blame. A named pattern loses some of its hold."],
-              ["A six-week path", `${programme}: from seeing the pattern to changing how you respond.`],
+              ["A six-week path", `${programme}: from seeing the pattern to practising a different response.`],
             ].map(([t, d], i) => (
               <li key={t} className="m-up border-b border-ink/15 p-7 last:border-b-0 md:border-b-0" style={idx(i)}>
                 <span className="font-display text-[15px] font-semibold text-graphite [font-variant-numeric:lining-nums]">{String(i + 1).padStart(2, "0")}</span>
@@ -127,7 +130,7 @@ export default async function About() {
         <div className="ds-container grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <Heading n="03" kicker="Our story" id="story-title" title={<>From boardrooms to <Em className="text-graphite">breakthroughs</Em></>} />
+              <Heading n="03" kicker="My journey" id="story-title" title={<>From boardrooms to <Em className="text-graphite">breakthroughs</Em></>} />
               <div className="mt-10 hidden lg:block">
                 <EditorialImage src={MENTOR.photo} alt="" className="aspect-[5/4] rounded-[20px] grayscale" imgClassName="object-cover object-[50%_25%]" parallax={0.06} />
               </div>
@@ -158,7 +161,7 @@ export default async function About() {
             <div aria-hidden className="m-spin-slow pointer-events-none absolute -bottom-40 -right-40 h-[420px] w-[420px] rounded-full border border-dashed border-white/15" />
             <Kicker n="04" inverse className="m-up">Mission</Kicker>
             <p className="m-blur relative mt-10 font-display text-[34px] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[48px]" style={{ ["--m-base" as string]: "200ms" }}>
-              Help capable people see the pattern that keeps them stuck, and <Em className="text-mist">change it.</Em>
+              To help you see the pattern that keeps you stuck, and <Em className="text-mist">practise a different response.</Em>
             </p>
           </InView>
           <InView className="relative overflow-hidden bg-paper px-6 py-20 sm:px-12 sm:py-28 lg:px-16" base={150}>
@@ -175,9 +178,9 @@ export default async function About() {
       <section id="approach" aria-labelledby="approach-title" className="scroll-mt-24 overflow-hidden bg-paper py-24 sm:py-32">
         <div className="ds-container grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <Heading kicker="Our approach" id="approach-title" title={<>Live, practical and <Em className="text-graphite">personal</Em></>} lead="Learning happens in three places: in a live class, in your week, and in the feedback that closes the loop." />
+            <Heading kicker="My approach" id="approach-title" title={<>Live, practical and <Em className="text-graphite">personal</Em></>} lead="The work happens in three places: in a live conversation, in your week, and in the feedback that closes the loop." />
             <InView as="ol" className="mt-10 space-y-6" step={110}>
-              {[["In the room", "Small live classes with your mentor, and a replay if you miss one."], ["In your week", "A short practice to try at work or at home, then a note on what happened."], ["In the feedback", "Written replies on your work, so next week starts where you actually are."]].map(([t, d], i) => (
+              {[["Live conversations", "Small live sessions with me, and a replay if you miss one."], ["Real-world practice", "A short practice to try at work or at home, then a note on what happened."], ["Feedback", "My written replies on your work, so next week starts where you actually are."]].map(([t, d], i) => (
                 <li key={t} className="m-up grid grid-cols-[44px_1fr] gap-4" style={idx(i)}>
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-ink font-serif text-[18px] italic text-white">{i + 1}</span>
                   <span><span className="block text-[18px] font-semibold text-ink">{t}</span><span className="mt-1 block text-[15.5px] leading-relaxed text-graphite">{d}</span></span>
@@ -196,7 +199,7 @@ export default async function About() {
       {/* 5 — Philosophy: oversized lines that open on hover/focus */}
       <section id="philosophy" aria-labelledby="philosophy-title" className="scroll-mt-24 bg-white py-24 sm:py-32">
         <div className="ds-container">
-          <Heading n="05" kicker="Our philosophy" id="philosophy-title" title="What we believe about learning" />
+          <Heading n="05" kicker="My beliefs" id="philosophy-title" title="What I believe" />
           <InView as="ul" className="mt-16 border-t border-ink" step={120}>
             {BELIEFS.map((b, i) => (
               <li key={b.t} className="m-up group border-b border-line" style={idx(i)}>
@@ -275,8 +278,8 @@ export default async function About() {
       <section id="community" aria-labelledby="community-title" className="scroll-mt-24 overflow-hidden bg-paper py-24 sm:py-32">
         <div className="ds-container grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Heading n="08" kicker="Learning community" id="community-title" title={<>People who are capable and <Em className="text-graphite">still stuck</Em> in a loop</>} lead="You do well at work and for others. The same reaction keeps coming back anyway. You are in good company." />
-            <div className="mt-10"><Button href="/stories" variant="secondary" arrow>Read their stories</Button></div>
+            <Heading n="08" kicker="Learning community" id="community-title" title={<>For people who are capable and <Em className="text-graphite">still stuck</Em> in a loop</>} lead="You do well at work and for others. The same reaction keeps coming back anyway. You are in good company." />
+            <div className="mt-10"><Button href="/proof" variant="secondary" arrow>Read participant stories</Button></div>
             <InView aria-hidden className="mt-12 grid grid-cols-2 gap-3" step={140}>
               <div className="m-clip group relative aspect-[4/5] overflow-hidden rounded-[20px]"><Photo k="mentorWindow" alt="" className="h-full w-full" sizes="(min-width: 1024px) 20vw, 50vw" /></div>
               <div className="m-clip group relative mt-10 aspect-[4/5] overflow-hidden rounded-[20px]" style={{ ["--m-base" as string]: "200ms" }}><Photo k="casualTalk" alt="" className="h-full w-full" sizes="(min-width: 1024px) 20vw, 50vw" /></div>
@@ -297,12 +300,12 @@ export default async function About() {
       </section>
 
       {/* Platform highlights */}
-      <SectionNav items={[{ id: "story", label: "Story" }, { id: "mission", label: "Mission" }, { id: "approach", label: "Approach" }, { id: "philosophy", label: "Philosophy" }, { id: "values", label: "Values" }, { id: "difference", label: "Difference" }, { id: "community", label: "Community" }]} />
+      <SectionNav items={[{ id: "story", label: "Journey" }, { id: "mission", label: "Mission" }, { id: "approach", label: "Approach" }, { id: "philosophy", label: "Beliefs" }, { id: "values", label: "Values" }, { id: "difference", label: "Difference" }, { id: "community", label: "Community" }]} />
 
       {/* Added from the scope review: credentials and beliefs */}
-      <Band label="Background" title="Credentials"><Lines items={[`${SITE.years} years in ${SITE.background}`, ...CREDENTIALS.map((c) => `${c.place}: ${c.what}${c.when ? `, ${c.when}` : ""}`)]} /></Band>
+      <Band label="Background" title="My credentials" id="credentials"><Lines items={[`${SITE.years} years in ${SITE.background}`, ...CREDENTIALS.map((c) => `${c.place}: ${c.what}${c.when ? `, ${c.when}` : ""}`)]} /><p className="mt-6 max-w-2xl text-[16px] text-graphite">Coaching is not therapy or clinical care. When something needs a clinician, I will point you to one.</p></Band>
       {/* 9 — Final CTA */}
-      <PageCta kicker="Begin" title={<>Start by naming your <Em className="text-mist">pattern</Em>.</>} text="The free Pattern Check takes five minutes. Or apply for the programme and we will be in touch." primary={["Get the free resource", "/free-resource"]} secondary={["Apply", "/apply"]} />
+      <PageCta kicker="Begin" title={<>Start by naming your <Em className="text-mist">pattern</Em>.</>} text="The free Pattern Check takes five minutes. Or apply to work with me." primary={["Get The Pattern Check", "/pattern-check"]} secondary={["Apply", "/apply"]} />
     </>
   );
 }

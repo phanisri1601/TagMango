@@ -21,8 +21,8 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
         <div className="ds-container grid gap-10 lg:grid-cols-12 lg:gap-14">
           <InView className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start" threshold={0}>
             <p className="m-up flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-graphite"><span aria-hidden className="h-px w-10 bg-ink" />Apply</p>
-            <h1 className="m-up mt-5 font-display text-ink text-[clamp(32px,4.2vw,54px)] font-semibold leading-[1.04] tracking-[-0.025em]" style={idx(1)}>Apply. It&apos;s free, <em className="font-display font-semibold italic text-graphite">and I read every one.</em></h1>
-            <p className="m-up mt-5 text-[17px] leading-relaxed text-graphite" style={idx(2)}>Tell me a little about where you&apos;re stuck. You&apos;ll hear back within two working days. If I&apos;m not the right coach for you, I&apos;ll say so.</p>
+            <h1 className="m-up mt-5 font-display text-ink text-[clamp(30px,3.5vw,46px)] font-semibold leading-[1.12] tracking-[-0.025em]" style={idx(1)}>Let&apos;s find out if this work <em className="font-display font-semibold italic text-graphite">is right for you.</em></h1>
+            <p className="m-up mt-5 text-[17px] leading-relaxed text-graphite" style={idx(2)}>Tell me a little about where you are, what keeps repeating and what you would like to change. Your application helps me understand whether the programme is a good fit. Applying is free.</p>
             <ol className="m-up mt-8 hidden border-t border-ink/20 lg:block" style={idx(3)}>
               {NEXT.map(([t, d], i) => (
                 <li key={t} className="flex gap-4 border-b border-ink/15 py-4">
@@ -35,7 +35,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
 
           <InView className="lg:col-span-8" threshold={0}>
             <div className="m-up rounded-[28px] border border-ink bg-white p-6 sm:p-9" style={idx(2)}>
-              <SiteForm kind="apply" wide defaultFor={forWhat} done={<><p className="font-display text-[26px] font-semibold">Application received.</p><p className="mt-3 text-[16px] text-graphite">A confirmation is on its way. I will read yours within two working days.{SITE.bookingUrl ? <> If it looks like a fit, <a className="underline" href={SITE.bookingUrl}>book a short call here</a>.</> : null}</p></>} />
+              <SiteForm kind="apply" wide defaultFor={forWhat} done={<><p className="font-display text-[26px] font-semibold">Thank you for sharing your application.</p><p className="mt-3 text-[16px] text-graphite">You will hear from us about the next step.{SITE.bookingUrl ? <> If it looks like a fit, <a className="underline" href={SITE.bookingUrl}>book a short call here</a>.</> : null}</p></>} />
             </div>
           </InView>
         </div>

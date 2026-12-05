@@ -28,12 +28,12 @@ export function PlatformIntro() {
           </div>
         </InView>
         <div className="lg:col-span-5 lg:col-start-8">
-          <SectionHeader id="intro-title" eyebrow="The learning platform" title={<>A place to learn <Em className="text-graphite">with structure</Em>, not just content</>} description="Live classes with a mentor, weekly practice you actually do, written feedback on your work, and a portal that keeps it all in one place." />
+          <SectionHeader id="intro-title" eyebrow="The learning platform" title={<>The work continues <Em className="text-graphite">beyond our sessions</Em></>} description="Join live, revisit recordings, practise in your own week and receive written feedback. Your portal keeps your materials and progress together." />
           <InView as="ul" className="mt-10 space-y-5" step={110} base={300}>
             {[
-              ["Learn live", "Small live classes, with the replay waiting if you miss one."],
-              ["Practise weekly", "A short assignment each week, applied to a real situation."],
-              ["Get feedback", "Written notes from your mentor, and a certificate when you finish."],
+              ["Join live", "Small live sessions with me, with the replay waiting if you miss one."],
+              ["Practise in your week", "A short assignment each week, applied to a real situation."],
+              ["Receive feedback", "Written notes from me, and a certificate when you finish."],
             ].map(([t, d], i) => (
               <li key={t} className="m-up flex gap-4 border-t border-line pt-5" style={idx(i)}>
                 <span className="font-serif text-[24px] italic text-graphite">{String(i + 1).padStart(2, "0")}</span>
@@ -41,6 +41,7 @@ export function PlatformIntro() {
               </li>
             ))}
           </InView>
+          <div className="mt-9"><Button href="/the-human-os" arrow>Explore the programme</Button></div>
         </div>
       </div>
     </section>
@@ -58,7 +59,7 @@ export function Community() {
   return (
     <section aria-labelledby="community-title" className="ds-section bg-white">
       <div className="ds-container">
-        <SectionHeader id="community-title" eyebrow="Learning community" title={<>Learn <Em className="text-graphite">alongside</Em> people who want to grow</>} description="Capable people, working on the same kind of change, in live classes and conversations." action={<TextLink href="/about#community">Who it is for</TextLink>} />
+        <SectionHeader id="community-title" eyebrow="Community" title={<>Growth is personal. <Em className="text-graphite">It need not be solitary.</Em></>} description="Work alongside people who are willing to examine their own responses and learn from one another." action={<TextLink href="/about#community">See who this is for</TextLink>} />
         <InView className="mt-12 grid auto-rows-[200px] gap-4 sm:grid-cols-4 sm:auto-rows-[220px]" step={110}>
           {tiles.map((t, i) => (
             <div key={t.k} className={cx("m-clip group relative overflow-hidden rounded-[22px]", t.cls)} style={{ ["--m-base" as string]: `${i * 120}ms` }}>
@@ -127,7 +128,7 @@ export function HomeArticles({ posts, sample }: { posts: HomePost[]; sample: boo
   return (
     <section aria-labelledby="articles-title" className="ds-section bg-paper">
       <div className="ds-container">
-        <SectionHeader id="articles-title" eyebrow="Latest articles" title={<>Ideas for <Em className="text-graphite">learning and growth</Em></>} description={sample ? "Sample articles, replaced automatically when you publish your own." : undefined} action={<TextLink href="/blog">Read the blog</TextLink>} />
+        <SectionHeader id="articles-title" eyebrow="Latest articles" title={<>Notes on the things <Em className="text-graphite">we rarely question</Em></>} description={sample ? "Sample articles, replaced automatically when you publish your own." : undefined} action={<TextLink href="/blog">Read the blog</TextLink>} />
         <InView className="mt-12 grid gap-8 lg:grid-cols-12" step={120}>
           <article className="m-up group relative lg:col-span-7">
             <Cover post={lead} className="aspect-[16/10] rounded-[24px]" />

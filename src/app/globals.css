@@ -567,3 +567,23 @@ em .m-wordwrap { padding-inline: 0.06em 0.16em; margin-inline: -0.06em -0.16em; 
 /* Height of the fixed site header. Pages and menus that sit under it read this value. */
 :root { --header-h: 76px; }
 @media (min-width: 1024px) { :root { --header-h: 88px; } }
+
+/* Justified body copy across the public website. Headings, labels, large serif lines and centred text keep their own
+   alignment, and phones stay left-aligned because justifying a narrow column leaves wide gaps between words. */
+@media (min-width: 768px) {
+  .theme-brand p:not(.text-center, .text-center p, .text-right, .whitespace-nowrap, .font-display, .font-serif, .uppercase) {
+    text-align: justify;
+    hyphens: auto;
+    hyphenate-limit-chars: 8 4 4;
+  }
+}
+
+/* One line spacing for every title on the public website. Cormorant needs more room than the tight values set on
+   individual headings, or lines crowd each other. Single-line figures and the oversized footer wordmark are left alone. */
+.theme-brand :is(h1, h2, h3, p.font-display):not(.leading-none, .whitespace-nowrap) { line-height: 1.18; }
+
+/* Footer signature logo: rises from below its own clipped box. Opacity stays on the element's utility class. */
+@keyframes m-rise { from { transform: translateY(105%); } to { transform: none; } }
+[data-in="false"] .m-rise { transform: translateY(105%); }
+[data-in="true"] .m-rise { animation: m-rise 1.4s var(--ease-out-expo) 120ms both; }
+@media (prefers-reduced-motion: reduce) { [data-in] .m-rise { animation: none; transform: none; } }

@@ -1,4 +1,4 @@
-import { Band, Close, Faq, Hero, Lines, Points, Art, Split } from "@/components/site/pg";
+import { Band, Btn, Close, Faq, Hero, Lines, Points, Art, Split } from "@/components/site/pg";
 import { SITE, meta } from "@/lib/site/facts";
 
 export const metadata = meta(
@@ -23,7 +23,9 @@ const FAQ: [string, string][] = [
 export default function Orgs() {
   return (
     <>
-      <Hero aside={<Art src="teamWorkshop" ratio="aspect-[4/3]" />} eyebrow="For Organisations" title="Your best people aren't short on skill. They're stuck." sub="You've funded the training. They've done the courses. They still go quiet in the meeting that matters, say yes to everything, or quietly stop pushing. Burnout in high performers rarely looks like burnout. It looks like a pattern, and patterns are the work I do." />
+      <Hero aside={<Art src="teamWorkshop" ratio="aspect-[4/3]" />} eyebrow="For Organisations" title="The way a team leads begins with the patterns it repeats." sub="I work with leadership teams to explore recurring behaviours that influence decisions, communication and ownership. Together, we identify the right format for your organisation.">
+        <Btn href="/apply?for=organisation">Discuss your organisation&apos;s needs</Btn>
+      </Hero>
       <Band label="What it looks like" title="Burnout in high performers rarely looks like burnout">
         <Points cols={3} items={[
           { t: "They go quiet", d: "In the meeting that matters." },
@@ -31,7 +33,7 @@ export default function Orgs() {
           { t: "They quietly stop pushing", d: "Nothing is wrong. Nothing is moving, either." },
         ]} />
       </Band>
-      <Band label="What I offer teams" title="What I offer teams" tone="white"><Points items={OFFERS} cols={2} /></Band>
+      <Band label="For your team" title="What I offer teams" tone="white"><Points items={OFFERS} cols={2} /></Band>
       <Band label="How it starts" title="Three steps, no surprises">
         <Points items={[
           { t: "You send a short brief", d: "The team, the problem, in a few lines." },
@@ -42,8 +44,8 @@ export default function Orgs() {
       <Split image="whiteboardPair" label="What to expect" title="What you can expect" flip tone="paper">
         <Lines items={["A short brief from you", "A proposal in plain words, with a price", "A clear before-and-after measure for the group"]} />
       </Split>
-      <Band label="Questions" title="Questions" tone="white"><Faq items={FAQ} /></Band>
-      <Close title="Tell me about the team and the problem, in a few lines." primary={["Start a conversation", "/apply?for=organisation"]} />
+      <Band label="Before you write" title="Questions" tone="white"><Faq items={FAQ} /></Band>
+      <Close title="Tell me about the team and the problem, in a few lines." primary={["Discuss your organisation’s needs", "/apply?for=organisation"]} />
     </>
   );
 }

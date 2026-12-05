@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HomeHero from "@/components/home/HomeHero";
 // import CourseDiscovery from "@/components/home/CourseDiscovery";
-import { Community, HomeArticles, HomeEvents, PlatformIntro } from "@/components/home/HomeExtras";
+import { Community, HomeArticles, PlatformIntro } from "@/components/home/HomeExtras";
 import WhyLearn from "@/components/home/WhyLearn";
 import Journey from "@/components/home/Journey";
 import PlatformFeatures from "@/components/home/PlatformFeatures";
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [{ stories, stats, programme, events, posts, samplePosts }, catalog] = await Promise.all([homeData(), allCourses()]);
+  const [{ stories, stats, programme, posts, samplePosts }, catalog] = await Promise.all([homeData(), allCourses()]);
   return (
     <div className="theme-brand bg-paper text-ink">
       <JsonLd data={[personSchema, orgSchema]} />
@@ -55,7 +55,6 @@ export default async function Home() {
         <Community />
         <PlatformFeatures />
         <Stories stories={stories} />
-        <HomeEvents events={events} />
         <HomeArticles posts={posts} sample={samplePosts} />
         <Stats stats={stats} />
         <FinalCta />

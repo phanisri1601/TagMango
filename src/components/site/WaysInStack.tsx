@@ -54,12 +54,12 @@ function Card({ o, n, total }: { o: (typeof OFFERS)[number]; n: number; total: n
       </div>
 
       <div className="p-2.5 lg:p-3">
-        <div className={cx("flex h-full min-h-[200px] flex-col justify-between rounded-[20px] p-6 sm:p-8", t.panel)}>
+        <div className={cx("flex h-full min-h-[200px] flex-col justify-center rounded-[20px] p-6 sm:p-8", t.panel)}>
           <div>
             <p className={cx("text-[11px] font-semibold uppercase tracking-[0.18em]", t.label)}>Price</p>
             <p className="mt-2 font-display text-[clamp(30px,3.4vw,44px)] font-semibold leading-none">{o.price}</p>
           </div>
-          <ul className="mt-6 space-y-2.5">
+          <ul className={cx("mt-6 space-y-3 border-t pt-6", t.rule)}>
             {d.points.map((p) => (
               <li key={p} className="flex items-start gap-2.5 text-[14.5px] leading-snug">
                 <svg viewBox="0 0 24 24" className="mt-1 h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
@@ -108,9 +108,9 @@ export default function WaysInStack() {
     <section id="ways-in" aria-labelledby="ways-title" className="ds-section bg-paper">
       <div className="ds-container">
         <div className="max-w-2xl">
-          <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-graphite"><span aria-hidden className="h-px w-10 bg-ink" />Ways in</p>
-          <h2 id="ways-title" className="mt-5 font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Ways in</h2>
-          <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-graphite">Five ways to work with Nitienaa, from a free PDF to a six-week cohort. Scroll to look through them.</p>
+          <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-graphite"><span aria-hidden className="h-px w-10 bg-ink" />Work with me</p>
+          <h2 id="ways-title" className="mt-5 font-display text-ink text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Different starting points. One intention.</h2>
+          <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-graphite">Five ways to work with me, from a free reflection to a six-week cohort. Scroll to look through them.</p>
         </div>
         <ol ref={list} className="mt-10 flex flex-col gap-8 lg:mt-14 lg:gap-[12vh]">
           {OFFERS.map((o, i) => (
@@ -119,6 +119,7 @@ export default function WaysInStack() {
             </li>
           ))}
         </ol>
+        <div className="mt-12 flex justify-center"><Link href="/programmes" className="inline-flex items-center gap-2 rounded-full border border-ink px-7 py-3.5 text-center text-[15px] font-semibold text-ink transition hover:bg-ink hover:text-white">Explore the ways we can work together <ArrowUpRight className="h-4 w-4 shrink-0" /></Link></div>
       </div>
     </section>
   );

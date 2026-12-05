@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/ui";
+import { HEADER_LOGO, Logo } from "@/components/ui";
 
 function MiniDashboard() {
   const side = ["Get Started", "Analytics", "Mangoes", "Products", "Courses", "Workshops", "Sales", "Page Builder", "Customers", "Marketing", "Automation"];
@@ -43,25 +43,49 @@ function MiniDashboard() {
   );
 }
 
+const INSIDE = ["My programme", "Upcoming session", "Replay", "This week’s practice", "Feedback", "Progress", "Certificate"];
+
+/** Beside the sign-in form: what waits inside the learning portal. */
+function LearnerPanel() {
+  return (
+    <div className="relative hidden overflow-hidden bg-[#141413] text-white lg:flex lg:items-center">
+      <div aria-hidden className="m-spin-slow pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full border border-dashed border-white/15" />
+      <div className="relative mx-auto grid w-full max-w-[860px] items-center gap-10 px-12 py-16 xl:grid-cols-2">
+        <div className="animate-rise">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-white/55">Learning portal</p>
+          <h2 className="mt-4 text-[26px] font-semibold leading-snug">Inside your dashboard</h2>
+          <ul className="mt-7 divide-y divide-white/10 border-y border-white/10">
+            {INSIDE.map((x, i) => <li key={x} className="flex gap-4 py-3 text-[15px]"><span className="w-6 text-white/40">{String(i + 1).padStart(2, "0")}</span>{x}</li>)}
+          </ul>
+        </div>
+        <div className="animate-rise relative hidden aspect-[4/5] overflow-hidden rounded-[24px] xl:block" style={{ ["--delay" as string]: "0.15s" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/nitienaa-rao.webp" alt="Nitienaa Rao" className="h-full w-full object-cover object-top grayscale" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function AuthLayout({ children, step }: { children: React.ReactNode; step?: 1 | 2 }) {
   return (
     <div className="font-app grid min-h-screen bg-white text-ink lg:grid-cols-[minmax(420px,37%)_1fr]">
-      <div className="relative flex flex-col px-6 py-6 sm:px-12 lg:px-[4.5vw]">
-        <Logo dark imageClassName="w-[132px] sm:w-[150px]" />
+      <div className="relative flex flex-col px-6 pb-6 sm:px-12 lg:px-[4.5vw]">
+        <div className="flex h-[var(--header-h)] shrink-0 items-center"><Logo dark imageClassName={HEADER_LOGO} /></div>
         <div className="flex flex-1 flex-col justify-center py-10">{children}</div>
         {!step && (
           <div className="text-[11px] text-ink/60">
             <p>Nitienaa Rao {new Date().getFullYear()}. All rights reserved.</p>
             <div className="mt-2 flex gap-6">
-              <Link href="#" className="hover:text-ink">Terms of Service</Link>
-              <Link href="#" className="hover:text-ink">Privacy Policy</Link>
-              <Link href="#" className="hover:text-ink">Help Centre</Link>
+              <Link href="/terms" className="hover:text-ink">Terms</Link>
+              <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+              <Link href="/contact" className="hover:text-ink">Help</Link>
             </div>
           </div>
         )}
       </div>
 
-      <div className="relative hidden overflow-hidden bg-[#f4f2ed] lg:block">
+      {!step ? <LearnerPanel /> : <div className="relative hidden overflow-hidden bg-[#f4f2ed] lg:block">
         {/* square grid */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(251,138,27,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(251,138,27,0.12)_1px,transparent_1px)] bg-[size:28px_28px]" />
         {step && (
@@ -86,7 +110,7 @@ export default function AuthLayout({ children, step }: { children: React.ReactNo
             <MiniDashboard />
           </div>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

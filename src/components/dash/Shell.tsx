@@ -6,7 +6,7 @@ import { MeContext, api, useCollection, useMe, type Me } from "@/lib/client";
 import { Icon } from "./icons";
 import { dash, isGroup, isLocked, sidebar, topTabs, type NavGroup, type NavLeaf } from "./nav";
 import Toaster from "./Toaster";
-import { Logo } from "@/components/ui";
+import { HEADER_LOGO, Logo } from "@/components/ui";
 
 function useClickOutside(cb: () => void) {
   const ref = useRef<HTMLDivElement>(null);
@@ -39,10 +39,10 @@ function Header({ onMenu }: { onMenu: () => void }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-[60px] items-center border-b border-[#e1e1e1] bg-white">
+    <header className="sticky top-0 z-30 flex h-[var(--header-h)] items-center border-b border-[#e1e1e1] bg-white">
       <div className="flex h-full w-auto shrink-0 items-center px-4 lg:w-[320px] lg:px-6">
         <button className="mr-3 lg:hidden" onClick={onMenu} aria-label="Open menu"><Icon name="menu" className="h-6 w-6" /></button>
-        <Logo href={dash("getstarted")} dark imageClassName="w-[100px] sm:w-[112px]" />
+        <Logo href={dash("getstarted")} dark imageClassName={HEADER_LOGO} />
       </div>
       <nav className="mx-auto hidden h-full md:flex">
         {topTabs.map((t) => {
@@ -183,7 +183,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <>
       {open && <div className="fixed inset-0 z-40 bg-black/30 lg:hidden" onClick={onClose} />}
-      <aside className={`fixed inset-y-0 left-0 z-50 flex w-[300px] flex-col border-r border-[#ededed] bg-white transition-transform duration-300 lg:sticky lg:top-[60px] lg:z-10 lg:h-[calc(100vh-60px)] lg:w-[320px] lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
+      <aside className={`fixed inset-y-0 left-0 z-50 flex w-[300px] flex-col border-r border-[#ededed] bg-white transition-transform duration-300 lg:sticky lg:top-[var(--header-h)] lg:z-10 lg:h-[calc(100vh-var(--header-h))] lg:w-[320px] lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
         <div className="border-b border-[#ededed] px-4 py-4">
           <label className="flex h-10 items-center gap-2.5 rounded-md border border-[#e1e1e1] px-3 focus-within:border-[#141413]">
             <Icon name="search" className="h-4 w-4 text-[#4a4a59]" />

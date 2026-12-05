@@ -1,4 +1,4 @@
-import { SectionHeader, cx } from "./primitives";
+import { Button, SectionHeader, cx } from "./primitives";
 import { CountUp, InView } from "./motion";
 import { idx } from "./stagger";
 import { MENTOR } from "@/lib/home/content";
@@ -11,12 +11,12 @@ import type { HomeStat } from "@/lib/home/data";
 export default function Stats({ stats }: { stats: HomeStat[] }) {
   const groups = [
     ...(stats.length ? [{ title: "On the platform", note: "Live figures, updated automatically", items: stats }] : []),
-    { title: "Behind the teaching", note: `${MENTOR.name}'s track record`, items: MENTOR.facts },
+    { title: "Behind the work", note: "My background", items: MENTOR.facts },
   ];
   return (
     <section aria-labelledby="stats-title" className="ds-section bg-white">
       <div className="ds-container">
-        <SectionHeader id="stats-title" eyebrow="Statistics & achievements" title="Experience you can verify" description="We only show numbers we can stand behind." />
+        <SectionHeader id="stats-title" eyebrow="Achievements" title="The experience behind my approach" description="More than 25 years in brand, PR and communications, alongside executive learning and academic experience." />
         <div className="mt-12 space-y-12 lg:mt-16">
           {groups.map((g) => (
             <InView key={g.title} step={140}>
@@ -40,6 +40,7 @@ export default function Stats({ stats }: { stats: HomeStat[] }) {
             </InView>
           ))}
         </div>
+        <div className="mt-10"><Button href="/about#story" variant="secondary" arrow>Explore my background</Button></div>
       </div>
     </section>
   );
